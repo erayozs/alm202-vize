@@ -1,0 +1,3398 @@
+[
+ {
+  "id": "L13-A",
+  "unit": "L13",
+  "title": "Lektion 13 · Test A",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Wie lernen Sie Deutsch? Ergänzen Sie die Verben in der richtigen Form.",
+      "hint": "Ayrılabilen fiillerde iki boşluk var: çekimli fiil + önek.",
+      "segments": [
+       "Verben: korrigieren · merken · mitsingen · nachsprechen · übersetzen · wiederholen · zeichnen\n\na) Im Audiotraining höre ich einen Satz und ",
+       {
+        "gap": true,
+        "answers": [
+         "spreche"
+        ]
+       },
+       " ihn dann laut ",
+       {
+        "gap": true,
+        "answers": [
+         "nach"
+        ]
+       },
+       ".\nb) Meine Lehrerin markiert meine Fehler und ich ",
+       {
+        "gap": true,
+        "answers": [
+         "korrigiere"
+        ]
+       },
+       " sie zu Hause.\nc) Neue Wörter ",
+       {
+        "gap": true,
+        "answers": [
+         "wiederhole"
+        ]
+       },
+       " ich jeden Abend zehn Minuten lang.\nd) Für schwierige Wörter ",
+       {
+        "gap": true,
+        "answers": [
+         "zeichne"
+        ]
+       },
+       " ich kleine Bilder auf meine Vokabelkärtchen.\ne) Unbekannte Wörter ",
+       {
+        "gap": true,
+        "answers": [
+         "übersetze"
+        ]
+       },
+       " ich mit dem Wörterbuch ins Türkische.\nf) Die Artikel kann ich mir leider nicht so gut ",
+       {
+        "gap": true,
+        "answers": [
+         "merken"
+        ]
+       },
+       "."
+      ],
+      "explain": "a) <i>nachsprechen</i> ayrılabilen fiil: çekimli kısım 2. pozisyonda (<b>spreche</b>), önek cümle sonunda (<b>nach</b>). b–e) Özne <i>ich</i> → fiil -e ile biter: <b>korrigiere, wiederhole, zeichne, übersetze</b> (mastar <i>übersetzen</i> yazmak yanlış). f) Modal fiil (<i>kann</i>) varsa ikinci fiil mastar hâlinde en sona gider: <b>merken</b> (<i>sich etwas merken</i>, burada <i>mir</i>). <i>mitsingen</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie Sätze mit als.",
+      "stem": "Ich war zwölf Jahre alt. Ich habe mein erstes deutsches Buch gelesen.<br><small>Als …</small>",
+      "tokens": [
+       "als",
+       "ich",
+       "zwölf Jahre alt",
+       "war",
+       "habe",
+       "ich",
+       "mein erstes deutsches Buch",
+       "gelesen"
+      ],
+      "accept": [
+       [
+        "als",
+        "ich",
+        "zwölf Jahre alt",
+        "war",
+        "habe",
+        "ich",
+        "mein erstes deutsches Buch",
+        "gelesen"
+       ],
+       [
+        "ich",
+        "habe",
+        "mein erstes deutsches Buch",
+        "gelesen",
+        "als",
+        "ich",
+        "zwölf Jahre alt",
+        "war"
+       ],
+       [
+        "mein erstes deutsches Buch",
+        "habe",
+        "ich",
+        "gelesen",
+        "als",
+        "ich",
+        "zwölf Jahre alt",
+        "war"
+       ],
+       [
+        "ich",
+        "habe",
+        "als",
+        "ich",
+        "zwölf Jahre alt",
+        "war",
+        "mein erstes deutsches Buch",
+        "gelesen"
+       ]
+      ],
+      "answerText": "Als ich zwölf Jahre alt war, habe ich mein erstes deutsches Buch gelesen.",
+      "explain": "Geçmişte bir dönem (12 yaşındayken) → <b>als</b>. Yan cümlede çekimli fiil sona gider (<i>… alt <b>war</b></i>). Yan cümle başta olduğu için ana cümle fiille başlar: <i><b>habe</b> ich … gelesen</i>."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie Sätze mit als.",
+      "stem": "Meine Eltern haben sich kennengelernt. Sie haben in Ankara studiert.<br><small>…, als …</small>",
+      "tokens": [
+       "meine Eltern",
+       "haben",
+       "sich",
+       "kennengelernt",
+       "als",
+       "sie",
+       "in Ankara",
+       "studiert",
+       "haben"
+      ],
+      "accept": [
+       [
+        "meine Eltern",
+        "haben",
+        "sich",
+        "kennengelernt",
+        "als",
+        "sie",
+        "in Ankara",
+        "studiert",
+        "haben"
+       ],
+       [
+        "als",
+        "sie",
+        "in Ankara",
+        "studiert",
+        "haben",
+        "haben",
+        "sich",
+        "meine Eltern",
+        "kennengelernt"
+       ],
+       [
+        "als",
+        "sie",
+        "in Ankara",
+        "studiert",
+        "haben",
+        "haben",
+        "meine Eltern",
+        "sich",
+        "kennengelernt"
+       ],
+       [
+        "meine Eltern",
+        "haben",
+        "sich",
+        "als",
+        "sie",
+        "in Ankara",
+        "studiert",
+        "haben",
+        "kennengelernt"
+       ]
+      ],
+      "answerText": "Meine Eltern haben sich kennengelernt, als sie in Ankara studiert haben.",
+      "explain": "Geçmişte tek seferlik olay → <b>als</b>. Perfekt'te yardımcı fiil yan cümlenin en sonuna gider: <i>als sie in Ankara studiert <b>haben</b></i>. Ana cümlede <i>sich</i> çekimli fiilden hemen sonra gelir: <i>Meine Eltern haben <b>sich</b> kennengelernt</i>."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie Sätze mit als.",
+      "stem": "Ich bin zum ersten Mal nach Deutschland geflogen. Ich hatte große Angst.<br><small>Als …</small>",
+      "tokens": [
+       "als",
+       "ich",
+       "zum ersten Mal nach Deutschland",
+       "geflogen",
+       "bin",
+       "hatte",
+       "ich",
+       "große Angst"
+      ],
+      "accept": [
+       [
+        "als",
+        "ich",
+        "zum ersten Mal nach Deutschland",
+        "geflogen",
+        "bin",
+        "hatte",
+        "ich",
+        "große Angst"
+       ],
+       [
+        "ich",
+        "hatte",
+        "große Angst",
+        "als",
+        "ich",
+        "zum ersten Mal nach Deutschland",
+        "geflogen",
+        "bin"
+       ],
+       [
+        "große Angst",
+        "hatte",
+        "ich",
+        "als",
+        "ich",
+        "zum ersten Mal nach Deutschland",
+        "geflogen",
+        "bin"
+       ],
+       [
+        "ich",
+        "hatte",
+        "als",
+        "ich",
+        "zum ersten Mal nach Deutschland",
+        "geflogen",
+        "bin",
+        "große Angst"
+       ]
+      ],
+      "answerText": "Als ich zum ersten Mal nach Deutschland geflogen bin, hatte ich große Angst.",
+      "explain": "<i>zum ersten Mal</i> → tek seferlik → <b>als</b>. <i>fliegen</i> Perfekt'te <b>sein</b> alır; yardımcı fiil yan cümlede en sonda: <i>geflogen <b>bin</b></i>. Ana cümle fiille başlar: <i><b>hatte</b> ich große Angst</i>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie als oder wenn.",
+      "segments": [
+       "Mein Semester in Graz\n",
+       {
+        "gap": true,
+        "answers": [
+         "Als"
+        ]
+       },
+       " ich im Oktober in Graz angekommen bin, war alles fremd für mich. Ich habe dort als Kellnerin in einem Café gearbeitet. Meine Chefin war sehr nett: Sie hat mir immer geholfen, ",
+       {
+        "gap": true,
+        "answers": [
+         "wenn"
+        ]
+       },
+       " ich ein Wort nicht verstanden habe. Ich habe fast geweint, ",
+       {
+        "gap": true,
+        "answers": [
+         "als"
+        ]
+       },
+       " ich im Februar wieder nach Hause geflogen bin. Heute denke ich oft an Graz, ",
+       {
+        "gap": true,
+        "answers": [
+         "wenn"
+        ]
+       },
+       " ich österreichische Musik höre."
+      ],
+      "explain": "1) Ekim'de bir kez varmak → <b>Als</b>. (<i>als Kellnerin</i> = garson olarak; bu bir zaman bağlacı değil.) 2) <i>immer</i> → geçmişte tekrar eden durum → <b>wenn</b>. 3) Şubat'taki tek seferlik dönüş → <b>als</b>. 4) Şimdiki zaman (<i>höre</i>) → her zaman <b>wenn</b>."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "● Wie lernst du eigentlich neue Wörter?\n▲ ",
+       {
+        "gap": true,
+        "answers": [
+         "Am liebsten"
+        ]
+       },
+       " schreibe ich Vokabelkärtchen und lese sie im Bus.\n● Und Grammatik? Löst du viele Grammatikaufgaben?\n▲ Ehrlich gesagt: Grammatikaufgaben helfen mir ",
+       {
+        "gap": true,
+        "answers": [
+         "gar nicht"
+        ]
+       },
+       ". Ich vergesse die Regeln sofort wieder.\n● Und was machst du für die Aussprache?\n▲ Es ",
+       {
+        "gap": true,
+        "answers": [
+         "hilft mir"
+        ]
+       },
+       " sehr, wenn ich deutsche Lieder mitsinge.\n● Und wie übst du das Sprechen?\n▲ Für mich gibt es ",
+       {
+        "gap": true,
+        "answers": [
+         "nur einen Weg"
+        ]
+       },
+       ": Ich spreche jeden Tag mit meinen Mitbewohnern Deutsch. Das finde ich ",
+       {
+        "gap": true,
+        "answers": [
+         "am allerwichtigsten"
+        ]
+       },
+       "."
+      ],
+      "box": [
+       "Am liebsten",
+       "hilft mir",
+       "am allerwichtigsten",
+       "nur einen Weg",
+       "gar nicht"
+      ],
+      "explain": "a) <b>Am liebsten</b> = en çok (severek); ardından fiil gelir (<i>schreibe ich</i>). b) <i>helfen mir</i> <b>gar nicht</b> = bana hiç yardımcı olmuyor. c) <i>Es</i> <b>hilft mir</b>, <i>wenn …</i> = …mak bana yardımcı oluyor. d) <i>Für mich gibt es</i> <b>nur einen Weg</b>: … e) <i>Das finde ich</i> <b>am allerwichtigsten</b> – <i>aller-</i> süperlatifi güçlendirir."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L13-B",
+  "unit": "L13",
+  "title": "Lektion 13 · Test B",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Wie lernen Sie Deutsch? Ergänzen Sie die Verben in der richtigen Form.",
+      "hint": "Ayrılabilen fiillerde iki boşluk var: çekimli fiil + önek.",
+      "segments": [
+       "Verben: anschauen · aufschreiben · hören · lesen · lösen · mitsingen · sprechen\n\na) Jeden Morgen ",
+       {
+        "gap": true,
+        "answers": [
+         "höre"
+        ]
+       },
+       " ich beim Frühstück die Nachrichten auf Deutsch.\nb) Am Wochenende ",
+       {
+        "gap": true,
+        "answers": [
+         "schaue"
+        ]
+       },
+       " ich deutsche Filme mit Untertiteln ",
+       {
+        "gap": true,
+        "answers": [
+         "an"
+        ]
+       },
+       ".\nc) Ich ",
+       {
+        "gap": true,
+        "answers": [
+         "löse"
+        ]
+       },
+       " jeden Tag zwei Grammatikaufgaben im Arbeitsbuch.\nd) Im Zug ",
+       {
+        "gap": true,
+        "answers": [
+         "lese"
+        ]
+       },
+       " ich oft deutsche Zeitschriften.\ne) Neue Wörter muss ich sofort ",
+       {
+        "gap": true,
+        "answers": [
+         "aufschreiben"
+        ]
+       },
+       ", sonst vergesse ich sie.\nf) Mit meiner Tandempartnerin ",
+       {
+        "gap": true,
+        "answers": [
+         "spreche"
+        ]
+       },
+       " ich jeden Mittwoch eine Stunde Deutsch."
+      ],
+      "explain": "a, c, d, f) Özne <i>ich</i> → <b>höre, löse, lese, spreche</b> (ich-formunda ünlü değişmez: <i>du sprichst, er liest</i> ama <i>ich spreche, ich lese</i>). b) <i>anschauen</i> ayrılabilir: <b>schaue</b> … <b>an</b>. e) Modal fiil <i>muss</i> → ikinci fiil mastar olarak sonda, ayrılabilen fiil bitişik yazılır: <b>aufschreiben</b>. <i>mitsingen</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie Sätze mit als.",
+      "stem": "Meine Oma war jung. Sie hat in einer Fabrik in Köln gearbeitet.<br><small>Als …</small>",
+      "tokens": [
+       "als",
+       "meine Oma",
+       "jung",
+       "war",
+       "hat",
+       "sie",
+       "in einer Fabrik in Köln",
+       "gearbeitet"
+      ],
+      "accept": [
+       [
+        "als",
+        "meine Oma",
+        "jung",
+        "war",
+        "hat",
+        "sie",
+        "in einer Fabrik in Köln",
+        "gearbeitet"
+       ],
+       [
+        "meine Oma",
+        "hat",
+        "in einer Fabrik in Köln",
+        "gearbeitet",
+        "als",
+        "sie",
+        "jung",
+        "war"
+       ],
+       [
+        "als",
+        "sie",
+        "jung",
+        "war",
+        "hat",
+        "meine Oma",
+        "in einer Fabrik in Köln",
+        "gearbeitet"
+       ],
+       [
+        "in einer Fabrik in Köln",
+        "hat",
+        "meine Oma",
+        "gearbeitet",
+        "als",
+        "sie",
+        "jung",
+        "war"
+       ],
+       [
+        "meine Oma",
+        "hat",
+        "als",
+        "sie",
+        "jung",
+        "war",
+        "in einer Fabrik in Köln",
+        "gearbeitet"
+       ]
+      ],
+      "answerText": "Als meine Oma jung war, hat sie in einer Fabrik in Köln gearbeitet.",
+      "explain": "Geçmişte bir dönem (gençken) → <b>als</b>; <i>sein</i> geçmişte genelde Präteritum: <i>als meine Oma jung <b>war</b></i>. Ana cümle fiille başlar: <i><b>hat</b> sie … gearbeitet</i>. Dikkat: <i>sie</i> (o, kadın) cümle ortasında küçük harfle yazılır; <i>Sie</i> = siz."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie Sätze mit als.",
+      "stem": "Wir haben uns im Deutschkurs kennengelernt. Wir waren 19 Jahre alt.<br><small>…, als …</small>",
+      "tokens": [
+       "wir",
+       "haben",
+       "uns",
+       "im Deutschkurs",
+       "kennengelernt",
+       "als",
+       "wir",
+       "19 Jahre alt",
+       "waren"
+      ],
+      "accept": [
+       [
+        "wir",
+        "haben",
+        "uns",
+        "im Deutschkurs",
+        "kennengelernt",
+        "als",
+        "wir",
+        "19 Jahre alt",
+        "waren"
+       ],
+       [
+        "als",
+        "wir",
+        "19 Jahre alt",
+        "waren",
+        "haben",
+        "wir",
+        "uns",
+        "im Deutschkurs",
+        "kennengelernt"
+       ],
+       [
+        "im Deutschkurs",
+        "haben",
+        "wir",
+        "uns",
+        "kennengelernt",
+        "als",
+        "wir",
+        "19 Jahre alt",
+        "waren"
+       ],
+       [
+        "wir",
+        "haben",
+        "uns",
+        "als",
+        "wir",
+        "19 Jahre alt",
+        "waren",
+        "im Deutschkurs",
+        "kennengelernt"
+       ]
+      ],
+      "answerText": "Wir haben uns im Deutschkurs kennengelernt, als wir 19 Jahre alt waren.",
+      "explain": "19 yaşındayken (geçmişte bir dönem) → <b>als</b>; yan cümlede fiil sonda: <i>als wir 19 Jahre alt <b>waren</b></i>. Dönüşlü zamir <i>uns</i> çekimli fiilden sonra gelir: <i>Wir haben <b>uns</b> … kennengelernt</i>."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie Sätze mit als.",
+      "stem": "Wir sind in Hamburg angekommen. Es hat stark geregnet.<br><small>Als …</small>",
+      "tokens": [
+       "als",
+       "wir",
+       "in Hamburg",
+       "angekommen",
+       "sind",
+       "hat",
+       "es",
+       "stark",
+       "geregnet"
+      ],
+      "accept": [
+       [
+        "als",
+        "wir",
+        "in Hamburg",
+        "angekommen",
+        "sind",
+        "hat",
+        "es",
+        "stark",
+        "geregnet"
+       ],
+       [
+        "es",
+        "hat",
+        "stark",
+        "geregnet",
+        "als",
+        "wir",
+        "in Hamburg",
+        "angekommen",
+        "sind"
+       ],
+       [
+        "es",
+        "hat",
+        "als",
+        "wir",
+        "in Hamburg",
+        "angekommen",
+        "sind",
+        "stark",
+        "geregnet"
+       ]
+      ],
+      "answerText": "Als wir in Hamburg angekommen sind, hat es stark geregnet.",
+      "explain": "Tek seferlik varış → <b>als</b>. Ayrılabilen fiil yan cümlede bitişik kalır, yardımcı fiil en sona gider: <i>angekommen <b>sind</b></i> (<i>ankommen</i> → Perfekt'te <b>sein</b>). Ana cümle fiille başlar: <i><b>hat</b> es stark geregnet</i>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie als oder wenn.",
+      "segments": [
+       "Ferien bei Oma und Opa\n",
+       {
+        "gap": true,
+        "answers": [
+         "Als"
+        ]
+       },
+       " ich ein Kind war, habe ich jeden Sommer bei meinen Großeltern auf dem Land verbracht. Immer ",
+       {
+        "gap": true,
+        "answers": [
+         "wenn"
+        ]
+       },
+       " es geregnet hat, haben wir zusammen Karten gespielt. Mein Opa war für mich mehr als ein Großvater, er war mein bester Freund. ",
+       {
+        "gap": true,
+        "answers": [
+         "Als"
+        ]
+       },
+       " ich 18 geworden bin, hat er mir sein altes Auto geschenkt. Heute besuche ich meine Großeltern oft, ",
+       {
+        "gap": true,
+        "answers": [
+         "wenn"
+        ]
+       },
+       " ich in den Ferien nach Hause fahre."
+      ],
+      "explain": "1) Çocukluk = geçmişte bir dönem → <b>Als</b>. 2) <i>Immer wenn</i> → geçmişte tekrar eden olay → <b>wenn</b>. (<i>mehr als</i> = -den daha fazla; karşılaştırma, zaman bağlacı değil.) 3) 18 yaşına girmek tek seferlik → <b>Als</b>. 4) Şimdiki zaman (<i>fahre</i>) → <b>wenn</b>."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "● Was ist für dich beim Deutschlernen ",
+       {
+        "gap": true,
+        "answers": [
+         "am allerwichtigsten"
+        ]
+       },
+       "?\n▲ Der Wortschatz! Ich schreibe jeden Tag zehn Vokabelkärtchen. ",
+       {
+        "gap": true,
+        "answers": [
+         "Ich finde es wichtig"
+        ]
+       },
+       ", dass man viele Wörter kennt.\n● Und schaust du auch deutsche Filme an?\n▲ Ja, aber ohne Untertitel verstehe ich sie ",
+       {
+        "gap": true,
+        "answers": [
+         "überhaupt nicht"
+        ]
+       },
+       ".\n● Hm. Für mich gibt es ",
+       {
+        "gap": true,
+        "answers": [
+         "nur einen Weg"
+        ]
+       },
+       ": Du musst die Sprache ",
+       {
+        "gap": true,
+        "answers": [
+         "so oft wie möglich"
+        ]
+       },
+       " sprechen. Komm doch mal mit ins Sprachcafé!"
+      ],
+      "box": [
+       "überhaupt nicht",
+       "so oft wie möglich",
+       "am allerwichtigsten",
+       "nur einen Weg",
+       "Ich finde es wichtig"
+      ],
+      "explain": "a) <i>Was ist …</i> <b>am allerwichtigsten</b>? = en önemli şey ne? b) <b>Ich finde es wichtig</b>, <i>dass …</i> (dass-cümlesinde fiil sonda: <i>kennt</i>). c) <b>überhaupt nicht</b> = hiç. d) <i>Für mich gibt es</i> <b>nur einen Weg</b>: … e) <b>so oft wie möglich</b> = mümkün olduğunca sık."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L14-A",
+  "unit": "L14",
+  "title": "Lektion 14 · Test A",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "hint": "Boşluktan önceki artikel/iyelik (zum, kein, eine, Ihre …) ismin cinsini gösterir.",
+      "segments": [
+       "a) ■ Wo kann ich das Paket abgeben?\n▲ Gehen Sie bitte zum ",
+       {
+        "gap": true,
+        "answers": [
+         "Schalter"
+        ]
+       },
+       " Nummer 3.\nb) ■ Für wen ist denn das Päckchen?\n▲ Keine Ahnung, da steht kein ",
+       {
+        "gap": true,
+        "answers": [
+         "Empfänger"
+        ]
+       },
+       " drauf.\nc) ■ Ich möchte diese Postkarte nach Spanien schicken.\n▲ Dann brauchen Sie noch eine ",
+       {
+        "gap": true,
+        "answers": [
+         "Briefmarke"
+        ]
+       },
+       " für 95 Cent.\nd) ■ Ist der Brief an die Uni fertig?\n▲ Fast. Ich muss noch meinen Namen und meine Adresse als ",
+       {
+        "gap": true,
+        "answers": [
+         "Absender"
+        ]
+       },
+       " auf den Umschlag schreiben.\ne) ■ Wo ist denn hier der nächste ",
+       {
+        "gap": true,
+        "answers": [
+         "Briefkasten"
+        ]
+       },
+       "? Ich möchte diese Karte einwerfen.\n▲ Gleich da vorne, neben der Bäckerei.\nf) ■ Kann ich das Formular so abgeben?\n▲ Nein, leider nicht. Ohne Ihre ",
+       {
+        "gap": true,
+        "answers": [
+         "Unterschrift"
+        ]
+       },
+       " ist es nicht gültig."
+      ],
+      "box": [
+       "Empfänger",
+       "Unterschrift",
+       "Briefkasten",
+       "Schalter",
+       "Absender",
+       "Briefmarke",
+       "Karton"
+      ],
+      "explain": "a) <i>zum</i> (= zu dem) → eril: <b>der Schalter</b> (postane gişesi). b) <i>kein</i> + eril; paketi alacak kişi: <b>der Empfänger</b> (alıcı). c) <i>eine</i> → dişil: <b>die Briefmarke</b> (pul). d) Kendi adın ve adresin = gönderen: <b>Absender</b>. e) <i>der nächste</i> → eril; kartın atıldığı kutu: <b>der Briefkasten</b>. f) <i>Ihre</i> → dişil: <b>die Unterschrift</b> (imza). <i>Karton</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Im Büro. Was wird alles gemacht? Schreiben Sie Sätze im Passiv.",
+      "hint": "Satzanfang verilmiş; cümlenin geri kalanını yazın.",
+      "segments": [
+       "a) die Post – sortieren\nAm Morgen ",
+       {
+        "gap": true,
+        "answers": [
+         "wird die Post sortiert"
+        ]
+       },
+       ".\nb) die Einladungen – verschicken\nDanach ",
+       {
+        "gap": true,
+        "answers": [
+         "werden die Einladungen verschickt"
+        ]
+       },
+       ".\nc) heute – reparieren\nDer Drucker ",
+       {
+        "gap": true,
+        "answers": [
+         "wird heute repariert"
+        ]
+       },
+       ".\nd) die Pakete – zur Post bringen\nUm 16 Uhr ",
+       {
+        "gap": true,
+        "answers": [
+         "werden die Pakete zur Post gebracht"
+        ]
+       },
+       ".\ne) vom Chef – unterschreiben\nDie Verträge ",
+       {
+        "gap": true,
+        "answers": [
+         "werden vom Chef unterschrieben"
+        ]
+       },
+       ".\nf) die Schreibtische – aufräumen\nAm Freitag ",
+       {
+        "gap": true,
+        "answers": [
+         "werden die Schreibtische aufgeräumt"
+        ]
+       },
+       "."
+      ],
+      "explain": "Passiv Präsens = <b>werden</b> (2. pozisyon) + <b>Partizip II</b> (en sonda). Tekil özne → <b>wird</b>, çoğul özne → <b>werden</b>. a) sortieren → <b>sortiert</b>, c) reparieren → <b>repariert</b> (-ieren: ge- yok). b) verschicken → <b>verschickt</b> (ver-: ge- yok). d) bringen → <b>gebracht</b>. e) unterschreiben → <b>unterschrieben</b>. f) aufräumen → <b>aufgeräumt</b> (ayrılabilen: -ge- ortada). Başta <i>Am Morgen / Danach</i> gibi bir ifade varsa özne <i>werden</i>'den hemen sonra gelir."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie.",
+      "hint": "Parantezdeki harfler eksik kelimelerin baş harfleri.",
+      "segments": [
+       "Liebe Oma,\n",
+       {
+        "gap": true,
+        "answers": [
+         "vielen Dank"
+        ]
+       },
+       " (v… D…) für Dein tolles Päckchen! ",
+       {
+        "gap": true,
+        "answers": [
+         "Schön, dass Du an mich gedacht hast",
+         "Schön dass Du an mich gedacht hast"
+        ]
+       },
+       " (S…, d… D… a… m… g… h…). Der warme Schal ",
+       {
+        "gap": true,
+        "answers": [
+         "hat mich sehr gefreut"
+        ]
+       },
+       " (h… m… s… g…), denn im Wohnheim ist es ziemlich kalt. Deine Nusskekse ",
+       {
+        "gap": true,
+        "answers": [
+         "mag ich besonders gern"
+        ]
+       },
+       " (m… i… b… g…) – sie sind schon fast alle weg! Und der Kinogutschein war ",
+       {
+        "gap": true,
+        "answers": [
+         "eine tolle Idee"
+        ]
+       },
+       " (e… t… I…): Am Samstag gehe ich mit Lena ins Kino. ",
+       {
+        "gap": true,
+        "answers": [
+         "Ich freue mich"
+        ]
+       },
+       " (I… f… m…) schon sehr auf die Sommerferien bei Dir!\nHerzliche Grüße\nDeine Elif"
+      ],
+      "explain": "Teşekkür/sevinç kalıpları: <b>vielen Dank</b> für … (hitap virgülle bittiği için küçük harfle devam edilir), <b>Schön, dass Du an mich gedacht hast</b>, <i>der Schal</i> (tekil) <b>hat mich sehr gefreut</b>, <b>mag ich besonders gern</b>, … war <b>eine tolle Idee</b>, <b>Ich freue mich</b> auf + Akk. (gelecekteki bir şeyi sevinçle beklemek). <i>Herzliche Grüße</i>'den sonra virgül yok."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L14-B",
+  "unit": "L14",
+  "title": "Lektion 14 · Test B",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "hint": "Boşluktan önceki artikel (keinen, die, den, eine, am) ismin cinsini gösterir.",
+      "segments": [
+       "a) ■ Ich habe einen Brief geschrieben, aber ich habe keinen ",
+       {
+        "gap": true,
+        "answers": [
+         "Briefumschlag"
+        ]
+       },
+       ".\n▲ In der Schublade liegen noch welche.\nb) ■ Kannst du die ",
+       {
+        "gap": true,
+        "answers": [
+         "Postkarte"
+        ]
+       },
+       " an Tante Eva bitte auch unterschreiben?\n▲ Klar, gib her!\nc) ■ Guten Tag, ich möchte dieses Päckchen nach Izmir schicken.\n▲ Dann füllen Sie bitte das Formular aus. Oben schreiben Sie den ",
+       {
+        "gap": true,
+        "answers": [
+         "Empfänger"
+        ]
+       },
+       ", also Name und Adresse von der Person in Izmir.\nd) ■ Entschuldigung, wo bekomme ich hier eine ",
+       {
+        "gap": true,
+        "answers": [
+         "Briefmarke"
+        ]
+       },
+       " für diesen Brief?\n▲ Am ",
+       {
+        "gap": true,
+        "answers": [
+         "Schalter"
+        ]
+       },
+       " oder am Automaten neben dem Eingang.\ne) ■ Mist, der neue Drucker funktioniert nicht!\n▲ Hast du schon die ",
+       {
+        "gap": true,
+        "answers": [
+         "Gebrauchsanweisung"
+        ]
+       },
+       " gelesen?"
+      ],
+      "box": [
+       "Briefkasten",
+       "Briefumschlag",
+       "Absender",
+       "Briefmarke",
+       "Postkarte",
+       "Empfänger",
+       "Gebrauchsanweisung",
+       "Schalter"
+      ],
+      "explain": "a) <i>keinen</i> → eril Akkusativ: <b>der Briefumschlag</b> (zarf). b) İmzalanıp Eva teyzeye gönderilen şey: <b>die Postkarte</b>. c) Paketi Izmir'de alan kişi = <b>der Empfänger</b> (alıcı); <i>Absender</i> = gönderen. d) <i>eine</i> + mektup için → <b>die Briefmarke</b>; pul postanede gişede satılır: <b>am Schalter</b>. e) Bir cihazın nasıl kullanıldığını anlatan metin: <b>die Gebrauchsanweisung</b>. <i>Absender</i> ve <i>Briefkasten</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Bei der Post. Was wird alles gemacht? Schreiben Sie Sätze im Passiv.",
+      "hint": "Satzanfang verilmiş; cümlenin geri kalanını yazın.",
+      "segments": [
+       "a) die Pakete – wiegen\nZuerst ",
+       {
+        "gap": true,
+        "answers": [
+         "werden die Pakete gewogen"
+        ]
+       },
+       ".\nb) die Briefmarke – aufkleben\nDann ",
+       {
+        "gap": true,
+        "answers": [
+         "wird die Briefmarke aufgeklebt"
+        ]
+       },
+       ".\nc) das Formular – ausfüllen\nAm Schalter ",
+       {
+        "gap": true,
+        "answers": [
+         "wird das Formular ausgefüllt"
+        ]
+       },
+       ".\nd) in den Briefkasten – werfen\nDie Briefe ",
+       {
+        "gap": true,
+        "answers": [
+         "werden in den Briefkasten geworfen"
+        ]
+       },
+       ".\ne) mit dem Auto – transportieren\nDie Päckchen ",
+       {
+        "gap": true,
+        "answers": [
+         "werden mit dem Auto transportiert"
+        ]
+       },
+       ".\nf) die Post – verteilen\nSchließlich ",
+       {
+        "gap": true,
+        "answers": [
+         "wird die Post verteilt"
+        ]
+       },
+       "."
+      ],
+      "explain": "Tekil özne → <b>wird</b>, çoğul özne → <b>werden</b>; Partizip II en sonda. a) wiegen → <b>gewogen</b> (düzensiz). b) aufkleben → <b>aufgeklebt</b>, c) ausfüllen → <b>ausgefüllt</b> (ayrılabilen: -ge- ortada). d) werfen → <b>geworfen</b>. e) transportieren → <b>transportiert</b> (-ieren: ge- yok). f) verteilen → <b>verteilt</b> (ver-: ge- yok). Başta <i>Zuerst / Dann / Schließlich</i> varsa özne <i>werden</i>'den sonra gelir."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie.",
+      "hint": "Parantezdeki harfler eksik kelimelerin baş harfleri.",
+      "segments": [
+       "Liebe Sarah,\ngestern ist Dein Päckchen aus Hamburg angekommen. ",
+       {
+        "gap": true,
+        "answers": [
+         "Vielen Dank"
+        ]
+       },
+       " (V… D…) für die tollen Geschenke! Das Kochbuch ",
+       {
+        "gap": true,
+        "answers": [
+         "kann ich gut gebrauchen"
+        ]
+       },
+       " (k… i… g… g…), denn ich koche jetzt jeden Tag selbst. Und die Tasse mit meinem Namen ",
+       {
+        "gap": true,
+        "answers": [
+         "ist super"
+        ]
+       },
+       " (i… s…)! Die Fotos von unserer Reise ",
+       {
+        "gap": true,
+        "answers": [
+         "haben mich sehr gefreut"
+        ]
+       },
+       " (h… m… s… g…). ",
+       {
+        "gap": true,
+        "answers": [
+         "Ich bin sehr froh"
+        ]
+       },
+       " (I… b… s… f…), dass wir so gute Freundinnen sind. ",
+       {
+        "gap": true,
+        "answers": [
+         "Ich freue mich"
+        ]
+       },
+       " (I… f… m…) schon auf Deinen Besuch im Mai!\nViele Grüße\nDeine Merve"
+      ],
+      "explain": "<b>Vielen Dank</b> für + Akk.; <b>kann ich gut gebrauchen</b> = işime çok yarar; <b>ist super</b>; özne çoğul (<i>die Fotos</i>) → <b>haben</b> mich sehr gefreut; <b>Ich bin sehr froh</b>, <i>dass …</i> (dass-cümlesinde fiil sonda: <i>sind</i>); <b>Ich freue mich</b> auf + Akk. (<i>auf Deinen Besuch</i>)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L15-A",
+  "unit": "L15",
+  "title": "Lektion 15 · Test A",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "Sonntagabend ist Krimiabend\nBei Familie Wagner ist der Sonntagabend heilig. Herr Wagner hat die ",
+       {
+        "gap": true,
+        "answers": [
+         "Fernbedienung"
+        ]
+       },
+       " in der Hand und sucht den richtigen Sender. Um 20.15 Uhr beginnt die neue ",
+       {
+        "gap": true,
+        "answers": [
+         "Folge"
+        ]
+       },
+       " von „Mord am Meer“. Die Serie läuft nicht bei einem ",
+       {
+        "gap": true,
+        "answers": [
+         "Privatsender"
+        ]
+       },
+       ", sondern im öffentlich-rechtlichen Fernsehen. Frau Wagner findet die ",
+       {
+        "gap": true,
+        "answers": [
+         "Darstellerin"
+        ]
+       },
+       " der Kommissarin toll, denn sie spielt sehr natürlich. Jede Woche sehen über acht Millionen ",
+       {
+        "gap": true,
+        "answers": [
+         "Zuschauer"
+        ]
+       },
+       " zu. Und wer am Sonntag keine Zeit hat, findet die Sendung danach in der ",
+       {
+        "gap": true,
+        "answers": [
+         "Mediathek"
+        ]
+       },
+       "."
+      ],
+      "box": [
+       "Fernbedienung",
+       "Mediathek",
+       "Regisseur",
+       "Privatsender",
+       "Zuschauer",
+       "Folge",
+       "Darstellerin"
+      ],
+      "explain": "a) Kanalı aramak için elde tutulan: <b>die Fernbedienung</b> (kumanda). b) Dizinin tek bölümü: <b>die Folge</b>. c) <i>einem</i> + eril, ARD/ZDF gibi değil → <b>der Privatsender</b> (özel kanal). d) <i>die</i> → dişil; rolü oynayan kadın: <b>die Darstellerin</b>. e) <i>acht Millionen</i> → çoğul: <b>die Zuschauer</b> (izleyiciler; çoğulu tekille aynı). f) Kaçırılan yayınları internetten izleme yeri: <b>die Mediathek</b>. <i>Regisseur</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Schreiben Sie Sätze.",
+      "hint": "Cümlenin eksik kısmını yazın; fiili doğru çekin.",
+      "segments": [
+       "a) den Gästen – empfehlen – die Suppe\nDer Kellner ",
+       {
+        "gap": true,
+        "answers": [
+         "empfiehlt den Gästen die Suppe"
+        ]
+       },
+       ".\nb) die Fotos von der Reise – zeigen – ihrem Freund\nLisa ",
+       {
+        "gap": true,
+        "answers": [
+         "zeigt ihrem Freund die Fotos von der Reise"
+        ]
+       },
+       ".\nc) den Schlüssel – geben – seiner Nachbarin\nMein Bruder ",
+       {
+        "gap": true,
+        "answers": [
+         "gibt seiner Nachbarin den Schlüssel"
+        ]
+       },
+       "."
+      ],
+      "explain": "İki isim varsa: <b>önce Dativ (kişi: wem?), sonra Akkusativ (şey: was?)</b>. Fiil çekimi: empfehlen → er <b>empfiehlt</b>, geben → er <b>gibt</b> (e → ie / i), zeigen → sie <b>zeigt</b>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie die Pronomen.",
+      "segments": [
+       "a) Hast du deinem Bruder das Fahrrad geliehen?\n– Ja, ich habe ",
+       {
+        "gap": true,
+        "answers": [
+         "es"
+        ]
+       },
+       " ",
+       {
+        "gap": true,
+        "answers": [
+         "ihm"
+        ]
+       },
+       " gestern geliehen.\nb) Kannst du uns den neuen Film empfehlen?\n– Ja, ich kann ",
+       {
+        "gap": true,
+        "answers": [
+         "ihn"
+        ]
+       },
+       " ",
+       {
+        "gap": true,
+        "answers": [
+         "euch"
+        ]
+       },
+       " wirklich empfehlen.\nc) Hast du deinen Eltern die Fotos schon gezeigt?\n– Nein, ich zeige ",
+       {
+        "gap": true,
+        "answers": [
+         "sie"
+        ]
+       },
+       " ",
+       {
+        "gap": true,
+        "answers": [
+         "ihnen"
+        ]
+       },
+       " heute Abend."
+      ],
+      "explain": "İki zamir varsa <b>önce Akkusativ, sonra Dativ</b>. a) das Fahrrad → <b>es</b>, deinem Bruder → <b>ihm</b>. b) den Film → <b>ihn</b>; soruda <i>uns</i> → cevapta <b>euch</b>. c) die Fotos → <b>sie</b> (Akk. çoğul), deinen Eltern → <b>ihnen</b> (Dat. çoğul)."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Wie oft seht ihr fern? Ordnen Sie zu.",
+      "segments": [
+       "Murat: Die Sportschau ",
+       {
+        "gap": true,
+        "answers": [
+         "ist meine Lieblingssendung"
+        ]
+       },
+       ". Ich sehe sie jeden Samstag. Meine Freunde und ich ",
+       {
+        "gap": true,
+        "answers": [
+         "treffen uns"
+        ]
+       },
+       " dann in einer Kneipe und gucken zusammen.\nLea: Ich sehe oft Serien, aber ich ",
+       {
+        "gap": true,
+        "answers": [
+         "habe keine feste Gewohnheit"
+        ]
+       },
+       ". Wenn ich am Abend keine Zeit habe, ",
+       {
+        "gap": true,
+        "answers": [
+         "sehe ich sie später in der Mediathek"
+        ]
+       },
+       ".\nHerr Berger: Ich sehe am liebsten Natursendungen. Manchmal ",
+       {
+        "gap": true,
+        "answers": [
+         "gucke ich allein"
+        ]
+       },
+       ", aber meistens sehe ich mit meiner Frau fern."
+      ],
+      "box": [
+       "sehe ich sie später in der Mediathek",
+       "gucke ich allein",
+       "ist meine Lieblingssendung",
+       "treffen uns",
+       "habe keine feste Gewohnheit"
+      ],
+      "explain": "a) <i>Die Sportschau</i> özne → <b>ist meine Lieblingssendung</b>. b) <i>Meine Freunde und ich</i> = wir → <b>treffen uns</b>. c) <i>ich</i>'den sonra çekimli fiil: <b>habe keine feste Gewohnheit</b>. d) <i>Wenn</i>-yan cümlesinden sonra ana cümle fiille başlar: <b>sehe ich sie später …</b> e) <i>Manchmal</i> 1. pozisyonda → devrik: <b>gucke ich allein</b>."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L15-B",
+  "unit": "L15",
+  "title": "Lektion 15 · Test B",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "Neu im ZDF\nKlaus Berger ist ein bekannter ",
+       {
+        "gap": true,
+        "answers": [
+         "Regisseur"
+        ]
+       },
+       ". Sein letzter ",
+       {
+        "gap": true,
+        "answers": [
+         "Spielfilm"
+        ]
+       },
+       " war im Kino ein großer Erfolg. Jetzt dreht er zum ersten Mal für das Fernsehen: Seine neue ",
+       {
+        "gap": true,
+        "answers": [
+         "Serie"
+        ]
+       },
+       " ist ein Krimi und hat zehn ",
+       {
+        "gap": true,
+        "answers": [
+         "Folgen"
+        ]
+       },
+       ". Sie läuft ab Montag im ZDF. Das ZDF ist kein Privatsender, es gehört zum öffentlich-rechtlichen ",
+       {
+        "gap": true,
+        "answers": [
+         "Rundfunk"
+        ]
+       },
+       ". Die Hauptrolle spielt Anna Roth. Viele ",
+       {
+        "gap": true,
+        "answers": [
+         "Zuschauer"
+        ]
+       },
+       " kennen sie schon aus anderen Krimis."
+      ],
+      "box": [
+       "Fernbedienung",
+       "Regisseur",
+       "Zuschauer",
+       "Serie",
+       "Rundfunk",
+       "Folgen",
+       "Spielfilm"
+      ],
+      "explain": "a) Film çeken kişi: <b>der Regisseur</b> (yönetmen). b) <i>Sein letzter</i> + eril, sinemada → <b>der Spielfilm</b> (sinema filmi). c) <i>Seine neue</i> + dişil, bölümleri var → <b>die Serie</b>. d) <i>zehn</i> → çoğul: <b>Folgen</b> (bölümler). e) <i>zum</i> (= zu dem) → <b>der Rundfunk</b>: <i>öffentlich-rechtlicher Rundfunk</i> = kamu yayıncılığı. f) <i>Viele</i> → çoğul: <b>Zuschauer</b>. <i>Fernbedienung</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Schreiben Sie Sätze.",
+      "hint": "Cümlenin eksik kısmını yazın; fiili doğru çekin.",
+      "segments": [
+       "a) eine Nachricht – schicken – ihrer Mutter\nEmma ",
+       {
+        "gap": true,
+        "answers": [
+         "schickt ihrer Mutter eine Nachricht"
+        ]
+       },
+       ".\nb) den Kindern – geben – ein Stück Kuchen\nDie Oma ",
+       {
+        "gap": true,
+        "answers": [
+         "gibt den Kindern ein Stück Kuchen"
+        ]
+       },
+       ".\nc) ein gutes Wörterbuch – empfehlen – uns\nUnsere Lehrerin ",
+       {
+        "gap": true,
+        "answers": [
+         "empfiehlt uns ein gutes Wörterbuch"
+        ]
+       },
+       "."
+      ],
+      "explain": "a, b) İki isim → <b>önce Dativ</b> (<i>ihrer Mutter</i>; <i>den Kindern</i> = Dativ çoğul: den + -n), <b>sonra Akkusativ</b>. c) Dativ zamir (<i>uns</i>) + Akkusativ isim → kısa olan zamir önce. empfehlen → sie <b>empfiehlt</b>, geben → sie <b>gibt</b>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie die Pronomen.",
+      "segments": [
+       "a) Hast du deiner Freundin die DVD schon zurückgegeben?\n– Ja, ich habe ",
+       {
+        "gap": true,
+        "answers": [
+         "sie"
+        ]
+       },
+       " ",
+       {
+        "gap": true,
+        "answers": [
+         "ihr"
+        ]
+       },
+       " gestern zurückgegeben.\nb) Bringst du mir bitte den Kaffee?\n– Klar, ich bringe ",
+       {
+        "gap": true,
+        "answers": [
+         "ihn"
+        ]
+       },
+       " ",
+       {
+        "gap": true,
+        "answers": [
+         "dir"
+        ]
+       },
+       " sofort.\nc) Zeigt ihr euren Großeltern das Hochzeitsvideo?\n– Ja, wir zeigen ",
+       {
+        "gap": true,
+        "answers": [
+         "es"
+        ]
+       },
+       " ",
+       {
+        "gap": true,
+        "answers": [
+         "ihnen"
+        ]
+       },
+       " am Sonntag."
+      ],
+      "explain": "İki zamir varsa <b>önce Akkusativ, sonra Dativ</b>. a) die DVD → <b>sie</b>, deiner Freundin → <b>ihr</b>. b) den Kaffee → <b>ihn</b>; soruda <i>mir</i> → cevapta <b>dir</b>. c) das Video → <b>es</b>, euren Großeltern → <b>ihnen</b>."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Wie oft seht ihr fern? Ordnen Sie zu.",
+      "segments": [
+       "Ömer: ",
+       {
+        "gap": true,
+        "answers": [
+         "Meine Lieblingsserie ist"
+        ]
+       },
+       " „Hafenkrimi“. Seit drei Jahren ",
+       {
+        "gap": true,
+        "answers": [
+         "verpasse ich keine Folge"
+        ]
+       },
+       ".\nFrau Koch: Ich lese lieber Bücher. Ich ",
+       {
+        "gap": true,
+        "answers": [
+         "sehe nur selten fern"
+        ]
+       },
+       ", vielleicht einmal pro Woche die Nachrichten.\nLukas: Unter der Woche ",
+       {
+        "gap": true,
+        "answers": [
+         "habe ich keine Zeit"
+        ]
+       },
+       ", weil ich abends arbeite. Aber am Sonntag kommt meine Schwester zu mir. Dann ",
+       {
+        "gap": true,
+        "answers": [
+         "gucken wir zusammen"
+        ]
+       },
+       " einen Film und essen Pizza."
+      ],
+      "box": [
+       "sehe nur selten fern",
+       "Meine Lieblingsserie ist",
+       "habe ich keine Zeit",
+       "gucken wir zusammen",
+       "verpasse ich keine Folge"
+      ],
+      "explain": "a) Cümle başı: <b>Meine Lieblingsserie ist</b> … b) <i>Seit drei Jahren</i> 1. pozisyonda → devrik: <b>verpasse ich keine Folge</b> (hiçbir bölümü kaçırmıyorum). c) <i>Ich</i> + fiil: <b>sehe nur selten fern</b> (<i>fernsehen</i> ayrılabilir). d) <i>Unter der Woche</i> → devrik: <b>habe ich keine Zeit</b>. e) <i>Dann</i> → devrik: <b>gucken wir zusammen</b>."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L16-A",
+  "unit": "L16",
+  "title": "Lektion 16 · Test A",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "Willkommen im Hotel „Seeblick“!\nUnser Hotel liegt direkt am Bodensee. Alle 40 ",
+       {
+        "gap": true,
+        "answers": [
+         "Doppelzimmer"
+        ]
+       },
+       " haben einen Balkon mit einer wunderbaren ",
+       {
+        "gap": true,
+        "answers": [
+         "Aussicht"
+        ]
+       },
+       " auf den See. Sie können bei uns mit Frühstück oder mit ",
+       {
+        "gap": true,
+        "answers": [
+         "Halbpension"
+        ]
+       },
+       " buchen. Dann bekommen Sie auch ein Abendessen in unserem ",
+       {
+        "gap": true,
+        "answers": [
+         "Restaurant"
+        ]
+       },
+       ". Im ",
+       {
+        "gap": true,
+        "answers": [
+         "Fitnessraum"
+        ]
+       },
+       " im Keller können Sie jeden Tag von 6 bis 22 Uhr trainieren. Danach können Sie sich in der ",
+       {
+        "gap": true,
+        "answers": [
+         "Sauna"
+        ]
+       },
+       " entspannen. Zeitungen und Getränke bekommen Sie an unserem ",
+       {
+        "gap": true,
+        "answers": [
+         "Kiosk"
+        ]
+       },
+       " neben dem Eingang. Und in der großen ",
+       {
+        "gap": true,
+        "answers": [
+         "Empfangshalle"
+        ]
+       },
+       " spielt jeden Abend ein Pianist."
+      ],
+      "box": [
+       "Empfangshalle",
+       "Aussicht",
+       "Doppelzimmer",
+       "Sauna",
+       "Halbpension",
+       "Kiosk",
+       "Fitnessraum",
+       "Parkplatz",
+       "Restaurant"
+      ],
+      "explain": "a) <i>Alle 40</i> → çoğul: <b>Doppelzimmer</b> (çoğulu aynı). b) <i>einer wunderbaren</i> + <i>auf den See</i> → <b>die Aussicht</b> (manzara). c) Kahvaltı + akşam yemeği: <b>die Halbpension</b>. d) Akşam yemeği yenen yer: <b>das Restaurant</b>. e) <i>Im</i> … trainieren → <b>der Fitnessraum</b>. f) <i>in der</i> + dinlenmek → <b>die Sauna</b>. g) Gazete ve içecek satılan küçük dükkân: <b>der Kiosk</b>. h) <i>in der großen</i> → <b>die Empfangshalle</b> (lobi). <i>Parkplatz</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Schreiben Sie Sätze.",
+      "hint": "Sadece virgülden sonraki yan cümleyi yazın.",
+      "segments": [
+       "a) Wann fährt der Bus zum Flughafen ab?\nKönnen Sie mir sagen, ",
+       {
+        "gap": true,
+        "answers": [
+         "wann der Bus zum Flughafen abfährt"
+        ]
+       },
+       "?\nb) Ist das Frühstück im Preis inklusive?\nDarf ich fragen, ",
+       {
+        "gap": true,
+        "answers": [
+         "ob das Frühstück im Preis inklusive ist"
+        ]
+       },
+       "?\nc) Wo kann ich mein Gepäck lassen?\nIch würde gern wissen, ",
+       {
+        "gap": true,
+        "answers": [
+         "wo ich mein Gepäck lassen kann"
+        ]
+       },
+       ".\nd) Gibt es im Hotel einen Parkplatz?\nWissen Sie, ",
+       {
+        "gap": true,
+        "answers": [
+         "ob es im Hotel einen Parkplatz gibt",
+         "ob es einen Parkplatz im Hotel gibt"
+        ]
+       },
+       "?"
+      ],
+      "explain": "W-sorusunda soru kelimesi kalır (<i>wann, wo</i>); evet/hayır sorusunda <b>ob</b> gelir. Çekimli fiil sona gider: a) ayrılabilen fiil birleşir → <b>abfährt</b>. b) <b>ist</b> sonda. c) özne <i>ich</i>; modal fiil en sonda: <b>lassen kann</b>. d) <i>Gibt es …?</i> → <b>ob es … gibt</b>. Ana cümle soru ise (<i>Können Sie …, Darf ich …, Wissen Sie …</i>) cümle <b>soru işaretiyle</b> biter."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was ist richtig? Kreuzen Sie an.",
+      "stem": "■ Entschuldigung, wo ist die Sauna?<br>▲ Gehen Sie zuerst durch ___ Flur.",
+      "choices": [
+       "dem",
+       "den",
+       "der"
+      ],
+      "answer": 1,
+      "explain": "<i>durch</i> her zaman Akkusativ alır: der Flur → <b>durch den Flur</b>."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was ist richtig? Kreuzen Sie an.",
+      "stem": "▲ Dann gehen Sie an ___ Rezeption vorbei.",
+      "choices": [
+       "die",
+       "der",
+       "den"
+      ],
+      "answer": 1,
+      "explain": "<i>an … vorbei</i> + Dativ: die Rezeption → <b>an der Rezeption vorbei</b>."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was ist richtig? Kreuzen Sie an.",
+      "stem": "▲ Die Sauna ist gegenüber ___ Schwimmbad.",
+      "choices": [
+       "von das",
+       "von die",
+       "vom"
+      ],
+      "answer": 2,
+      "explain": "<i>gegenüber von</i> + Dativ: das Schwimmbad → von dem = <b>vom Schwimmbad</b>."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "■ Guten Abend, kann ich Ihnen helfen?\n▲ Guten Abend. Haben Sie noch ein Zimmer frei?\n■ Ja. Möchten Sie ein ",
+       {
+        "gap": true,
+        "answers": [
+         "Einzel- oder ein Doppelzimmer"
+        ]
+       },
+       "?\n▲ Ein Einzelzimmer, bitte.\n■ Darf ich fragen, ",
+       {
+        "gap": true,
+        "answers": [
+         "wie lange"
+        ]
+       },
+       " Sie bleiben möchten?\n▲ Ich brauche das Zimmer ",
+       {
+        "gap": true,
+        "answers": [
+         "für vier Nächte"
+        ]
+       },
+       ".\n■ Gern. Möchten Sie das Zimmer nur ",
+       {
+        "gap": true,
+        "answers": [
+         "mit Frühstück"
+        ]
+       },
+       " oder mit Halbpension?\n▲ Nur mit Frühstück, bitte. Können Sie mir sagen, wo ",
+       {
+        "gap": true,
+        "answers": [
+         "der Frühstücksraum ist"
+        ]
+       },
+       "?\n■ Gleich hier rechts, gegenüber vom Restaurant. Hier ist Ihr Schlüssel. Ich wünsche Ihnen ",
+       {
+        "gap": true,
+        "answers": [
+         "einen angenehmen Aufenthalt"
+        ]
+       },
+       "!"
+      ],
+      "box": [
+       "wie lange",
+       "für vier Nächte",
+       "der Frühstücksraum ist",
+       "mit Frühstück",
+       "Einzel- oder ein Doppelzimmer",
+       "einen angenehmen Aufenthalt"
+      ],
+      "explain": "a) <i>ein</i> <b>Einzel- oder ein Doppelzimmer</b> = tek mi çift kişilik mi. b) <i>Darf ich fragen,</i> <b>wie lange</b> <i>Sie bleiben möchten?</i> (fiil sonda). c) Süre: <b>für vier Nächte</b>. d) <b>mit Frühstück</b> oder mit Halbpension. e) Dolaylı soru: <i>wo</i> <b>der Frühstücksraum ist</b> (fiil sonda). f) <i>Ich wünsche Ihnen</i> <b>einen angenehmen Aufenthalt</b> (Akk. eril: einen + -en)."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L16-B",
+  "unit": "L16",
+  "title": "Lektion 16 · Test B",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "Hotel „Alpenblick“ – für Urlaub und Geschäftsreisen\nUnser Hotel hat 25 ",
+       {
+        "gap": true,
+        "answers": [
+         "Einzelzimmer"
+        ]
+       },
+       " und 40 Doppelzimmer. Unsere ",
+       {
+        "gap": true,
+        "answers": [
+         "Rezeption"
+        ]
+       },
+       " ist rund um die Uhr für Sie da. Für Geschäftsreisende haben wir drei moderne ",
+       {
+        "gap": true,
+        "answers": [
+         "Konferenzräume"
+        ]
+       },
+       " für bis zu 80 Personen. Vor dem Hotel gibt es 30 kostenlose ",
+       {
+        "gap": true,
+        "answers": [
+         "Parkplätze"
+        ]
+       },
+       ". Das Frühstück servieren wir von 6.30 bis 10 Uhr in unserem hellen ",
+       {
+        "gap": true,
+        "answers": [
+         "Frühstücksraum"
+        ]
+       },
+       " im ersten Stock. Sie können bei uns auch mit ",
+       {
+        "gap": true,
+        "answers": [
+         "Vollpension"
+        ]
+       },
+       " buchen, dann sind alle drei Mahlzeiten inklusive. Am Abend können Sie in unserer ",
+       {
+        "gap": true,
+        "answers": [
+         "Bar"
+        ]
+       },
+       " einen Cocktail trinken. Wir wünschen Ihnen einen schönen ",
+       {
+        "gap": true,
+        "answers": [
+         "Aufenthalt"
+        ]
+       },
+       "!"
+      ],
+      "box": [
+       "Rezeption",
+       "Konferenzräume",
+       "Kiosk",
+       "Parkplätze",
+       "Einzelzimmer",
+       "Frühstücksraum",
+       "Vollpension",
+       "Aufenthalt",
+       "Bar"
+      ],
+      "explain": "a) <i>25</i> → çoğul: <b>Einzelzimmer</b> (çoğulu aynı). b) 24 saat açık resepsiyon: <b>die Rezeption</b>. c) <i>drei moderne</i> → çoğul: <b>Konferenzräume</b> (Raum → Räume). d) <i>30 kostenlose</i> → çoğul: <b>Parkplätze</b>. e) Kahvaltı servis edilen yer: <b>der Frühstücksraum</b>. f) Üç öğün dahil: <b>die Vollpension</b>. g) <i>in unserer</i> + kokteyl → <b>die Bar</b>. h) <i>einen schönen</i> + eril → <b>der Aufenthalt</b> (konaklama). <i>Kiosk</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Schreiben Sie Sätze.",
+      "hint": "Sadece virgülden sonraki yan cümleyi yazın.",
+      "segments": [
+       "a) Wie komme ich zum Bahnhof?\nKönnen Sie mir erklären, ",
+       {
+        "gap": true,
+        "answers": [
+         "wie ich zum Bahnhof komme"
+        ]
+       },
+       "?\nb) Hat das Schwimmbad auch am Sonntag geöffnet?\nIch möchte gern wissen, ",
+       {
+        "gap": true,
+        "answers": [
+         "ob das Schwimmbad auch am Sonntag geöffnet hat",
+         "ob das Schwimmbad am Sonntag auch geöffnet hat"
+        ]
+       },
+       ".\nc) Um wie viel Uhr kommt der Zug in Salzburg an?\nWissen Sie, ",
+       {
+        "gap": true,
+        "answers": [
+         "um wie viel Uhr der Zug in Salzburg ankommt"
+        ]
+       },
+       "?\nd) Kann man im Hotel Fahrräder leihen?\nDarf ich fragen, ",
+       {
+        "gap": true,
+        "answers": [
+         "ob man im Hotel Fahrräder leihen kann",
+         "ob man Fahrräder im Hotel leihen kann"
+        ]
+       },
+       "?"
+      ],
+      "explain": "a) Soru kelimesi <i>wie</i> kalır; özne <i>ich</i>, fiil sonda: <b>wie ich zum Bahnhof komme</b>. b) Evet/hayır sorusu → <b>ob</b>; <b>hat</b> en sonda. c) <i>um wie viel Uhr</i> kalır; ayrılabilen fiil birleşir: <b>ankommt</b>. d) <b>ob</b> …; modal fiil en sonda: <b>leihen kann</b>."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was ist richtig? Kreuzen Sie an.",
+      "stem": "Der Weg zum Konferenzraum: Gehen Sie zuerst durch ___ Restaurant.",
+      "choices": [
+       "dem",
+       "das",
+       "den"
+      ],
+      "answer": 1,
+      "explain": "<i>durch</i> + Akkusativ; <i>das Restaurant</i> nötr olduğu için Akkusativ'te değişmez: <b>durch das Restaurant</b>."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was ist richtig? Kreuzen Sie an.",
+      "stem": "Dann gehen Sie ___ Fitnessraum vorbei.",
+      "choices": [
+       "am",
+       "in den",
+       "an den"
+      ],
+      "answer": 0,
+      "explain": "<i>an … vorbei</i> + Dativ: der Fitnessraum → an dem = <b>am Fitnessraum vorbei</b>."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was ist richtig? Kreuzen Sie an.",
+      "stem": "Der Konferenzraum liegt gegenüber von ___ Bar.",
+      "choices": [
+       "dem",
+       "der",
+       "die"
+      ],
+      "answer": 1,
+      "explain": "<i>gegenüber von</i> + Dativ: die Bar → <b>von der Bar</b>."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "▲ Guten Abend. Die Dusche in Zimmer 214 funktioniert leider nicht.\n■ Oh, das tut mir leid. Ich ",
+       {
+        "gap": true,
+        "answers": [
+         "kümmere mich sofort darum"
+        ]
+       },
+       ".\n▲ Danke. Und könnten Sie ",
+       {
+        "gap": true,
+        "answers": [
+         "mich morgen um 6 Uhr wecken"
+        ]
+       },
+       "? Mein Zug fährt schon um sieben.\n■ Natürlich. Möchten Sie vorher noch frühstücken? Der Frühstücksraum ",
+       {
+        "gap": true,
+        "answers": [
+         "ist ab 6.30 Uhr geöffnet"
+        ]
+       },
+       ".\n▲ Das ist leider zu spät für mich.\n■ Kein Problem, wir können Ihnen gern ",
+       {
+        "gap": true,
+        "answers": [
+         "ein Lunchpaket vorbereiten"
+        ]
+       },
+       ".\n▲ Super, danke! Ach, und wo ist hier die Bar?\n■ Im Erdgeschoss, ",
+       {
+        "gap": true,
+        "answers": [
+         "gegenüber vom Restaurant"
+        ]
+       },
+       ".\n▲ Vielen Dank!\n■ Gern geschehen. Und ",
+       {
+        "gap": true,
+        "answers": [
+         "entschuldigen Sie bitte"
+        ]
+       },
+       " noch einmal den Ärger mit der Dusche!"
+      ],
+      "box": [
+       "mich morgen um 6 Uhr wecken",
+       "kümmere mich sofort darum",
+       "entschuldigen Sie bitte",
+       "ein Lunchpaket vorbereiten",
+       "ist ab 6.30 Uhr geöffnet",
+       "gegenüber vom Restaurant"
+      ],
+      "explain": "a) <i>sich kümmern um</i> = ilgilenmek: <b>Ich kümmere mich sofort darum</b>. b) <i>Könnten Sie</i> … mastar sonda: <b>mich … wecken</b>. c) Açılış saati: <b>ist ab 6.30 Uhr geöffnet</b>. d) <i>wir können Ihnen</i> … mastar sonda: <b>ein Lunchpaket vorbereiten</b>. e) Yer: <b>gegenüber vom Restaurant</b> (gegenüber von + Dat.). f) Özür: <b>entschuldigen Sie bitte</b> den Ärger."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L17-A",
+  "unit": "L17",
+  "title": "Lektion 17 · Test A",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "a) ■ Wann ist morgen die ",
+       {
+        "gap": true,
+        "answers": [
+         "Abfahrt"
+        ]
+       },
+       "? Ich möchte früh losfahren.\n▲ Um sechs Uhr. Aber vorher müssen wir noch zur ",
+       {
+        "gap": true,
+        "answers": [
+         "Tankstelle"
+        ]
+       },
+       ", der Tank ist fast leer.\nb) ■ Musstet ihr an der ",
+       {
+        "gap": true,
+        "answers": [
+         "Grenze"
+        ]
+       },
+       " zu Kroatien lange warten?\n▲ Nein, gar nicht. Und am Abend waren wir schon an der ",
+       {
+        "gap": true,
+        "answers": [
+         "Küste"
+        ]
+       },
+       " und haben das Meer gesehen.\nc) ■ Warum seid ihr so spät angekommen?\n▲ Wir hatten auf der Autobahn eine ",
+       {
+        "gap": true,
+        "answers": [
+         "Reifenpanne"
+        ]
+       },
+       ". Zum Glück war eine Kfz-",
+       {
+        "gap": true,
+        "answers": [
+         "Werkstatt"
+        ]
+       },
+       " ganz in der Nähe.\nd) ■ Wie seid ihr auf die Insel gekommen?\n▲ Mit der ",
+       {
+        "gap": true,
+        "answers": [
+         "Fähre"
+        ]
+       },
+       ". Die Fahrt hat nur 40 Minuten gedauert."
+      ],
+      "box": [
+       "Tankstelle",
+       "Motor",
+       "Grenze",
+       "Abfahrt",
+       "Reifenpanne",
+       "Werkstatt",
+       "Küste",
+       "Fähre"
+      ],
+      "explain": "a) Yola çıkış: <b>die Abfahrt</b>; depo boş → <b>zur Tankstelle</b> (benzinlik). b) İki ülke arası: <b>an der Grenze</b> (sınır); denizi görmek: <b>an der Küste</b> (sahil). c) Lastik patlaması: <b>die Reifenpanne</b>; tamirhane: <b>die Kfz-Werkstatt</b>. d) Adaya giden gemi: <b>mit der Fähre</b> (feribot). <i>Motor</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ferienende! Was ist richtig? Ergänzen Sie.",
+      "hint": "Parantezdeki iki seçenekten doğru olanı boşluğa yazın.",
+      "segments": [
+       "Forum: Was habt ihr in den Ferien gemacht?\nJana: Wir sind dieses Jahr (an den / an dem) ",
+       {
+        "gap": true,
+        "answers": [
+         "an den"
+        ]
+       },
+       " Bodensee gefahren. Wir haben (in ein / in einem) ",
+       {
+        "gap": true,
+        "answers": [
+         "in einem"
+        ]
+       },
+       " Zelt direkt (ans / am) ",
+       {
+        "gap": true,
+        "answers": [
+         "am",
+         "an dem"
+        ]
+       },
+       " See geschlafen. An einem Tag sind wir (in die / in der) ",
+       {
+        "gap": true,
+        "answers": [
+         "in die"
+        ]
+       },
+       " Schweiz gefahren – das ist ganz nah! Und am letzten Tag waren wir (auf die / auf der) ",
+       {
+        "gap": true,
+        "answers": [
+         "auf der"
+        ]
+       },
+       " Insel Mainau."
+      ],
+      "explain": "a) <i>fahren</i> → Wohin? → Akkusativ: der Bodensee → <b>an den</b>. b) <i>schlafen</i> → Wo? → Dativ: das Zelt → <b>in einem</b>. c) Wo? + su kenarı → an dem = <b>am See</b>. d) Artikelli ülke + yön: <b>in die Schweiz</b>. e) <i>waren</i> → Wo? → Dativ; ada için <i>auf</i>: <b>auf der Insel</b>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ferienende! Was ist richtig? Ergänzen Sie.",
+      "hint": "Parantezdeki iki seçenekten doğru olanı boşluğa yazın.",
+      "segments": [
+       "Can: Wir waren drei Wochen (in die / in den) ",
+       {
+        "gap": true,
+        "answers": [
+         "in den"
+        ]
+       },
+       " USA. Zuerst sind wir (nach / in) ",
+       {
+        "gap": true,
+        "answers": [
+         "nach"
+        ]
+       },
+       " New York geflogen. Dort haben wir eine Freundin (nach / in) ",
+       {
+        "gap": true,
+        "answers": [
+         "in"
+        ]
+       },
+       " Brooklyn besucht. Danach sind wir (an die / an der) ",
+       {
+        "gap": true,
+        "answers": [
+         "an die"
+        ]
+       },
+       " Westküste geflogen. In San Diego haben wir jeden Tag (am / ans) ",
+       {
+        "gap": true,
+        "answers": [
+         "am",
+         "an dem"
+        ]
+       },
+       " Strand gelegen."
+      ],
+      "explain": "a) <i>waren</i> → Wo? → die USA çoğul → Dativ: <b>in den USA</b>. b) Artikelsiz şehir + yön (<i>fliegen</i>) → <b>nach</b>. c) <i>besuchen</i> yön fiili değil → Wo? → <b>in Brooklyn</b>. d) <i>fliegen</i> → Wohin? → die Küste → <b>an die</b>. e) <i>liegen</i> → Wo? → an dem = <b>am Strand</b>."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "a) ■ Wir sind im Urlaub jeden Tag Kitesurfen gegangen.\n▲ Das hat ",
+       {
+        "gap": true,
+        "answers": [
+         "sicher Spaß gemacht"
+        ]
+       },
+       "!\nb) ■ Unser Zug hatte drei Stunden Verspätung, und wir haben die Fähre verpasst.\n▲ So ein Pech! Das ist ",
+       {
+        "gap": true,
+        "answers": [
+         "wirklich ärgerlich"
+        ]
+       },
+       "!\nc) ■ Schau mal, das ist unser Zelt direkt am Strand.\n▲ Das sieht ja ",
+       {
+        "gap": true,
+        "answers": [
+         "wunderschön"
+        ]
+       },
+       " aus!\nd) ■ Im Hotel in Rom habe ich meinen alten Deutschlehrer getroffen.\n▲ ",
+       {
+        "gap": true,
+        "answers": [
+         "Was für"
+        ]
+       },
+       " ein Zufall!\ne) ■ Der Flug nach Mallorca hat nur 19 Euro gekostet.\n▲ ",
+       {
+        "gap": true,
+        "answers": [
+         "Nicht zu glauben"
+        ]
+       },
+       "! So billig?"
+      ],
+      "box": [
+       "Was für",
+       "wirklich ärgerlich",
+       "sicher Spaß gemacht",
+       "Nicht zu glauben",
+       "wunderschön"
+      ],
+      "explain": "a) Tahmin: <i>Das hat</i> <b>sicher Spaß gemacht</b>. b) Teselli: <i>So ein Pech! Das ist</i> <b>wirklich ärgerlich</b>. c) Değerlendirme: <i>Das sieht ja</i> <b>wunderschön</b> <i>aus</i>. d) Şaşkınlık: <b>Was für</b> <i>ein Zufall!</i> (ne tesadüf!) e) İnanamamak: <b>Nicht zu glauben!</b>"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "L17-B",
+  "unit": "L17",
+  "title": "Lektion 17 · Test B",
+  "kind": "unit",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "a) ■ Wann ist die ",
+       {
+        "gap": true,
+        "answers": [
+         "Ankunft"
+        ]
+       },
+       " in Wien?\n▲ Um 18.45 Uhr, wenn der Zug pünktlich ist.\nb) ■ Fahrt ihr mit dem ",
+       {
+        "gap": true,
+        "answers": [
+         "Motorrad"
+        ]
+       },
+       " nach Italien?\n▲ Nein, mit dem ",
+       {
+        "gap": true,
+        "answers": [
+         "Wagen"
+        ]
+       },
+       ". Da passt viel mehr Gepäck rein.\nc) ■ Warum steht ihr denn hier am Straßenrand?\n▲ Wir haben eine Reifen",
+       {
+        "gap": true,
+        "answers": [
+         "Panne"
+        ]
+       },
+       ". Und ich glaube, mit dem ",
+       {
+        "gap": true,
+        "answers": [
+         "Motor"
+        ]
+       },
+       " stimmt auch etwas nicht.\nd) ■ Wie seid ihr nach Helgoland gekommen?\n▲ Mit dem ",
+       {
+        "gap": true,
+        "answers": [
+         "Schiff"
+        ]
+       },
+       ". Die Fahrt von Cuxhaven dauert gut zwei Stunden.\ne) ■ Wie war die Fahrt?\n▲ Furchtbar! Auf der ",
+       {
+        "gap": true,
+        "answers": [
+         "Autobahn"
+        ]
+       },
+       " war so viel Verkehr, wir haben acht Stunden gebraucht."
+      ],
+      "box": [
+       "Motorrad",
+       "Ankunft",
+       "Wagen",
+       "Motor",
+       "Panne",
+       "Schiff",
+       "Autobahn",
+       "Fähre"
+      ],
+      "explain": "a) Varış: <b>die Ankunft</b> (↔ die Abfahrt). b) Daha fazla bagaj sığan araç: <b>der Wagen</b> (araba); diğeri <b>das Motorrad</b>. c) Birleşik isim: Reifen + <b>Panne</b> = die Reifenpanne; <b>mit dem Motor</b> stimmt etwas nicht = motorda bir sorun var. d) <i>mit dem</i> + adaya → <b>das Schiff</b> (<i>Fähre</i> dişil: mit der Fähre olurdu). e) Trafik ve 8 saat: <b>auf der Autobahn</b>. <i>Fähre</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ferienende! Was ist richtig? Ergänzen Sie.",
+      "hint": "Parantezdeki iki seçenekten doğru olanı boşluğa yazın.",
+      "segments": [
+       "Forum: Was habt ihr in den Ferien gemacht?\nMia: Ich war mit meiner Freundin zwei Wochen (in die / in der) ",
+       {
+        "gap": true,
+        "answers": [
+         "in der"
+        ]
+       },
+       " Türkei. Zuerst waren wir drei Tage (nach / in) ",
+       {
+        "gap": true,
+        "answers": [
+         "in"
+        ]
+       },
+       " Istanbul. Dann sind wir (an die / an der) ",
+       {
+        "gap": true,
+        "answers": [
+         "an die"
+        ]
+       },
+       " Küste gefahren und haben (in ein / in einem) ",
+       {
+        "gap": true,
+        "answers": [
+         "in einem"
+        ]
+       },
+       " Hotel direkt (ans / am) ",
+       {
+        "gap": true,
+        "answers": [
+         "am",
+         "an dem"
+        ]
+       },
+       " Meer gewohnt."
+      ],
+      "explain": "a) <i>war</i> → Wo? → Artikelli ülke, Dativ: <b>in der Türkei</b>. b) <i>waren</i> (yön yok) → <b>in Istanbul</b>; <i>nach</i> sadece yön fiilleriyle. c) <i>fahren</i> → Wohin? → <b>an die Küste</b>. d) <i>wohnen</i> → Wo? → das Hotel → <b>in einem</b>. e) Wo? → an dem = <b>am Meer</b>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ferienende! Was ist richtig? Ergänzen Sie.",
+      "hint": "Parantezdeki iki seçenekten doğru olanı boşluğa yazın.",
+      "segments": [
+       "Leon: Ich habe meine Ferien (aufs / auf dem) ",
+       {
+        "gap": true,
+        "answers": [
+         "auf dem"
+        ]
+       },
+       " Land bei meinen Großeltern verbracht. Jeden Morgen bin ich mit Opa (aufs / auf dem) ",
+       {
+        "gap": true,
+        "answers": [
+         "aufs",
+         "auf das"
+        ]
+       },
+       " Feld gefahren. Am Wochenende sind wir alle (ins / im) ",
+       {
+        "gap": true,
+        "answers": [
+         "ins",
+         "in das"
+        ]
+       },
+       " Gebirge gefahren und haben zwei Nächte (in eine / in einer) ",
+       {
+        "gap": true,
+        "answers": [
+         "in einer"
+        ]
+       },
+       " Hütte übernachtet. Abends war ich oft (in die / in der) ",
+       {
+        "gap": true,
+        "answers": [
+         "in der"
+        ]
+       },
+       " Disco im Dorf."
+      ],
+      "explain": "a) <i>verbringen</i> → Wo? → <b>auf dem Land</b> (kırsalda). b) <i>fahren</i> → Wohin? → auf das = <b>aufs Feld</b>. c) <i>fahren</i> → Wohin? → in das = <b>ins Gebirge</b>. d) <i>übernachten</i> → Wo? → die Hütte → <b>in einer</b>. e) <i>war</i> → Wo? → kapalı mekân: <b>in der Disco</b> (<i>an</i> değil!)."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ordnen Sie zu.",
+      "segments": [
+       "a) ■ Wir sind an einem Tag 30 Kilometer gewandert.\n▲ Dann wart ihr am Abend ",
+       {
+        "gap": true,
+        "answers": [
+         "sicher sehr müde"
+        ]
+       },
+       "!\nb) ■ Mein Koffer ist in Paris geblieben. Ich habe ihn erst nach fünf Tagen bekommen.\n▲ ",
+       {
+        "gap": true,
+        "answers": [
+         "So ein Pech"
+        ]
+       },
+       "!\nc) ■ Schau mal, das ist unsere kleine Holzhütte in den Bergen.\n▲ Oh, die sieht aber ",
+       {
+        "gap": true,
+        "answers": [
+         "gemütlich"
+        ]
+       },
+       " aus!\nd) ■ Am Strand in Antalya habe ich meine Nachbarin aus Berlin getroffen.\n▲ So ein ",
+       {
+        "gap": true,
+        "answers": [
+         "Zufall"
+        ]
+       },
+       "!\ne) ■ Wir haben eine Bootstour zu den Delfinen gemacht.\n▲ Das war ",
+       {
+        "gap": true,
+        "answers": [
+         "bestimmt toll"
+        ]
+       },
+       "!"
+      ],
+      "box": [
+       "bestimmt toll",
+       "gemütlich",
+       "sicher sehr müde",
+       "So ein Pech",
+       "Zufall"
+      ],
+      "explain": "a) Tahmin (<i>sicher</i>): 30 km sonra <b>sicher sehr müde</b>. b) Kötü şans: <b>So ein Pech!</b> c) Değerlendirme: <i>Die sieht aber</i> <b>gemütlich</b> <i>aus</i>. d) Beklenmedik karşılaşma: <i>So ein</i> <b>Zufall</b>! e) Tahmin (<i>bestimmt</i>): <i>Das war</i> <b>bestimmt toll</b>."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vize-1",
+  "unit": "L13-L17",
+  "title": "Vize provası 1",
+  "kind": "exam",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Wie lernt Selin Deutsch? Ergänzen Sie.",
+      "segments": [
+       "Selin lernt seit einem Jahr Deutsch. Morgens hört sie im Radio die ",
+       {
+        "gap": true,
+        "answers": [
+         "Nachrichten"
+        ]
+       },
+       ". Neue Wörter schreibt sie auf ",
+       {
+        "gap": true,
+        "answers": [
+         "Vokabelkärtchen"
+        ]
+       },
+       " und wiederholt sie im Bus. Beim Kochen singt sie deutsche ",
+       {
+        "gap": true,
+        "answers": [
+         "Lieder"
+        ]
+       },
+       " mit. Und ihre Tandempartnerin korrigiert jede Woche ihre ",
+       {
+        "gap": true,
+        "answers": [
+         "Fehler"
+        ]
+       },
+       "."
+      ],
+      "box": [
+       "Nachrichten",
+       "Vokabelkärtchen",
+       "Lieder",
+       "Zeitschriften",
+       "Bilder",
+       "Fehler"
+      ],
+      "explain": "Bildlexikon kalıpları: <b>Nachrichten</b> hören (haber dinlemek), Wörter auf <b>Vokabelkärtchen</b> schreiben (kelime kartı), <b>Lieder</b> mitsingen (şarkılara eşlik etmek), <b>Fehler</b> korrigieren (hataları düzeltmek). <i>Zeitschriften</i> (lesen) ve <i>Bilder</i> (zeichnen) fazla."
+     },
+     {
+      "kind": "match",
+      "instruction": "Auf der Post. Was passt? Ordnen Sie zu.",
+      "left": [
+       "der Absender",
+       "der Empfänger",
+       "der Schalter",
+       "der Briefkasten"
+      ],
+      "right": [
+       "Hier kauft man Briefmarken oder gibt Pakete ab.",
+       "Diese Person schickt den Brief.",
+       "Diese Person bekommt den Brief.",
+       "Hier wirft man Briefe und Postkarten ein.",
+       "Das klebt man auf den Briefumschlag."
+      ],
+      "pairs": [
+       1,
+       2,
+       0,
+       3
+      ],
+      "explain": "<b>der Absender</b> = gönderen, <b>der Empfänger</b> = alıcı (<i>empfangen</i> = almak), <b>der Schalter</b> = postane gişesi, <b>der Briefkasten</b> = posta kutusu. Fazla tanım: pul (<i>die Briefmarke</i>) zarfa yapıştırılır."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Welches Wort passt? Kreuzen Sie an.",
+      "stem": "Wo ist denn die ___? Ich möchte den Sender wechseln.",
+      "choices": [
+       "Folge",
+       "Fernbedienung",
+       "Mediathek"
+      ],
+      "answer": 1,
+      "explain": "Kanal değiştirmek için <b>die Fernbedienung</b> (uzaktan kumanda) gerekir. <i>Mediathek</i> = internetteki yayın arşivi, <i>Folge</i> = dizi bölümü."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Welches Wort passt? Kreuzen Sie an.",
+      "stem": "Der ___ sagt den Schauspielern, was sie machen sollen.",
+      "choices": [
+       "Regisseur",
+       "Darsteller",
+       "Zuschauer"
+      ],
+      "answer": 0,
+      "explain": "Oyunculara ne yapacaklarını söyleyen kişi: <b>der Regisseur</b> (yönetmen). <i>Zuschauer</i> = izleyici, <i>Darsteller</i> = oyuncu."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie die E-Mail.",
+      "segments": [
+       "Sehr geehrte Damen und Herren,\nich möchte vom 3. bis 6. Mai ein Zimmer für eine Person buchen, also ein ",
+       {
+        "gap": true,
+        "answers": [
+         "Einzelzimmer"
+        ]
+       },
+       ". Ich rauche nicht, deshalb hätte ich gern ein ",
+       {
+        "gap": true,
+        "answers": [
+         "Nichtraucherzimmer"
+        ]
+       },
+       ". Ich möchte nur Frühstück, keine ",
+       {
+        "gap": true,
+        "answers": [
+         "Halbpension"
+        ]
+       },
+       ". Gibt es bei Ihnen auch einen ",
+       {
+        "gap": true,
+        "answers": [
+         "Parkplatz"
+        ]
+       },
+       " für mein Auto?\nMit freundlichen Grüßen\nKatrin Bauer"
+      ],
+      "box": [
+       "Rezeption",
+       "Parkplatz",
+       "Nichtraucherzimmer",
+       "Aussicht",
+       "Halbpension",
+       "Einzelzimmer"
+      ],
+      "explain": "a) Tek kişilik oda: <b>das Einzelzimmer</b>. b) Sigara içmeyen için: <b>das Nichtraucherzimmer</b>. c) Sadece kahvaltı istiyor, yani kahvaltı + akşam yemeği değil: keine <b>Halbpension</b>. d) <i>einen</i> + eril + araba için → <b>der Parkplatz</b>. <i>Rezeption</i> ve <i>Aussicht</i> fazla."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Eine Reise mit Hindernissen. Ergänzen Sie.",
+      "segments": [
+       "Auf der ",
+       {
+        "gap": true,
+        "answers": [
+         "Autobahn"
+        ]
+       },
+       " nach Süden gab es viel Stau. Nach drei Stunden haben wir an einer ",
+       {
+        "gap": true,
+        "answers": [
+         "Tankstelle"
+        ]
+       },
+       " getankt und einen Kaffee getrunken. Dann hatten wir auch noch eine Panne: Ein ",
+       {
+        "gap": true,
+        "answers": [
+         "Reifen"
+        ]
+       },
+       " war kaputt. Erst am Abend sind wir an der ",
+       {
+        "gap": true,
+        "answers": [
+         "Küste"
+        ]
+       },
+       " angekommen und haben unser Zelt direkt am Strand aufgebaut."
+      ],
+      "box": [
+       "Schiff",
+       "Reifen",
+       "Tankstelle",
+       "Autobahn",
+       "Ankunft",
+       "Küste"
+      ],
+      "explain": "a) Trafik sıkışıklığı olan yol: <b>auf der Autobahn</b>. b) Benzin alınan yer: <b>an einer Tankstelle</b>. c) <i>Ein</i> … kaputt, Panne → <b>der Reifen</b> (lastik). d) Plaj yakınında: <b>an der Küste</b> (sahil). <i>Ankunft</i> ve <i>Schiff</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie als oder wenn.",
+      "segments": [
+       "a) ",
+       {
+        "gap": true,
+        "answers": [
+         "Als"
+        ]
+       },
+       " ich in der 5. Klasse war, hatte ich eine sehr strenge Englischlehrerin.\nb) Immer ",
+       {
+        "gap": true,
+        "answers": [
+         "wenn"
+        ]
+       },
+       " sie uns einen Test zurückgegeben hat, waren wir alle nervös.\nc) ",
+       {
+        "gap": true,
+        "answers": [
+         "Wenn"
+        ]
+       },
+       " wir uns morgen treffen, zeige ich dir die Fotos von der Klassenfahrt."
+      ],
+      "explain": "a) Geçmişte bir dönem (5. sınıftayken) → <b>Als</b>. b) <i>Immer</i> → geçmişte tekrar eden olay → <b>wenn</b>. c) Gelecek/şimdiki zaman (<i>morgen</i>, <i>zeige</i>) → her zaman <b>Wenn</b> – tek seferlik olsa bile <i>als</i> kullanılmaz."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie einen Satz mit als.",
+      "stem": "Ich habe in Berlin gewohnt. Ich habe viel Deutsch gesprochen.<br><small>Als …</small>",
+      "tokens": [
+       "als",
+       "ich",
+       "in Berlin",
+       "gewohnt",
+       "habe",
+       "habe",
+       "ich",
+       "viel Deutsch",
+       "gesprochen"
+      ],
+      "accept": [
+       [
+        "als",
+        "ich",
+        "in Berlin",
+        "gewohnt",
+        "habe",
+        "habe",
+        "ich",
+        "viel Deutsch",
+        "gesprochen"
+       ],
+       [
+        "ich",
+        "habe",
+        "viel Deutsch",
+        "gesprochen",
+        "als",
+        "ich",
+        "in Berlin",
+        "gewohnt",
+        "habe"
+       ],
+       [
+        "viel Deutsch",
+        "habe",
+        "ich",
+        "gesprochen",
+        "als",
+        "ich",
+        "in Berlin",
+        "gewohnt",
+        "habe"
+       ],
+       [
+        "ich",
+        "habe",
+        "als",
+        "ich",
+        "in Berlin",
+        "gewohnt",
+        "habe",
+        "viel Deutsch",
+        "gesprochen"
+       ]
+      ],
+      "answerText": "Als ich in Berlin gewohnt habe, habe ich viel Deutsch gesprochen.",
+      "explain": "Geçmişte bir dönem → <b>als</b>. Yan cümlede yardımcı fiil en sonda (<i>gewohnt <b>habe</b></i>), ana cümle fiille başlar (<i><b>habe</b> ich …</i>) – iki <i>habe</i> virgülün iki yanında yan yana gelir."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie werden in der richtigen Form und das Partizip.",
+      "segments": [
+       "a) Am Montag ",
+       {
+        "gap": true,
+        "answers": [
+         "wird"
+        ]
+       },
+       " ein neuer Termin mit der Firma ",
+       {
+        "gap": true,
+        "answers": [
+         "vereinbart"
+        ]
+       },
+       ". (vereinbaren)\nb) Die Pakete ",
+       {
+        "gap": true,
+        "answers": [
+         "werden"
+        ]
+       },
+       " am Schalter ",
+       {
+        "gap": true,
+        "answers": [
+         "gewogen"
+        ]
+       },
+       ". (wiegen)"
+      ],
+      "explain": "a) Tekil özne (<i>ein neuer Termin</i>) → <b>wird</b>; sona mastar değil Partizip II gelir: vereinbaren → <b>vereinbart</b> (ver-: ge- yok). b) Çoğul özne (<i>die Pakete</i>) → <b>werden</b>; wiegen → <b>gewogen</b> (düzensiz)."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Schreiben Sie die Sätze mit Pronomen.",
+      "hint": "Her boşluğa iki kelime grubu yazın – doğru sırayla.",
+      "segments": [
+       "Ich schenke meiner Mutter einen Schal.\na) meiner Mutter → Pronomen: Ich schenke ",
+       {
+        "gap": true,
+        "answers": [
+         "ihr einen Schal"
+        ]
+       },
+       ".\nb) einen Schal → Pronomen: Ich schenke ",
+       {
+        "gap": true,
+        "answers": [
+         "ihn meiner Mutter"
+        ]
+       },
+       ".\nc) beide → Pronomen: Ich schenke ",
+       {
+        "gap": true,
+        "answers": [
+         "ihn ihr"
+        ]
+       },
+       ".\n\nDer Kellner empfiehlt den Gästen den Fisch.\nd) beide → Pronomen: Der Kellner empfiehlt ",
+       {
+        "gap": true,
+        "answers": [
+         "ihn ihnen"
+        ]
+       },
+       "."
+      ],
+      "explain": "İki isim: Dativ önce (<i>meiner Mutter einen Schal</i>). Bir zamir + bir isim: <b>zamir önce</b> → a) <b>ihr einen Schal</b>, b) <b>ihn meiner Mutter</b>. İki zamir: <b>Akkusativ önce</b> → c) <b>ihn ihr</b>, d) den Fisch → ihn, den Gästen → ihnen: <b>ihn ihnen</b>."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie den Satz.",
+      "stem": "Wer? der Reiseleiter · Wem? die Touristen · Was? die Altstadt",
+      "tokens": [
+       "der Reiseleiter",
+       "zeigt",
+       "den Touristen",
+       "die Altstadt"
+      ],
+      "accept": [
+       [
+        "der Reiseleiter",
+        "zeigt",
+        "den Touristen",
+        "die Altstadt"
+       ],
+       [
+        "den Touristen",
+        "zeigt",
+        "der Reiseleiter",
+        "die Altstadt"
+       ],
+       [
+        "die Altstadt",
+        "zeigt",
+        "der Reiseleiter",
+        "den Touristen"
+       ]
+      ],
+      "answerText": "Der Reiseleiter zeigt den Touristen die Altstadt.",
+      "explain": "İki isim → <b>Dativ önce</b> (<i>den Touristen</i>: Dativ çoğul), <b>Akkusativ sonra</b> (<i>die Altstadt</i>)."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie eine höfliche Frage.",
+      "stem": "Wann öffnet die Sauna?",
+      "tokens": [
+       "ich",
+       "würde",
+       "gern",
+       "wissen",
+       "wann",
+       "die Sauna",
+       "öffnet"
+      ],
+      "accept": [
+       [
+        "ich",
+        "würde",
+        "gern",
+        "wissen",
+        "wann",
+        "die Sauna",
+        "öffnet"
+       ],
+       [
+        "gern",
+        "würde",
+        "ich",
+        "wissen",
+        "wann",
+        "die Sauna",
+        "öffnet"
+       ],
+       [
+        "wann",
+        "die Sauna",
+        "öffnet",
+        "würde",
+        "ich",
+        "gern",
+        "wissen"
+       ]
+      ],
+      "answerText": "Ich würde gern wissen, wann die Sauna öffnet.",
+      "explain": "Dolaylı soru: soru kelimesi (<i>wann</i>) kalır, çekimli fiil yan cümlenin sonuna gider: <i>wann die Sauna <b>öffnet</b></i>."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was ist richtig? Kreuzen Sie an.",
+      "stem": "Zum Schwimmbad gehen Sie am besten durch ___ Garten.",
+      "choices": [
+       "dem",
+       "den",
+       "der"
+      ],
+      "answer": 1,
+      "explain": "<i>durch</i> + Akkusativ: der Garten → <b>durch den Garten</b>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie die Präposition und – wenn nötig – den Artikel.",
+      "hint": "Wohin? → Akkusativ, Wo? → Dativ.",
+      "segments": [
+       "a) Im Winter fliegen viele Deutsche ",
+       {
+        "gap": true,
+        "answers": [
+         "in den"
+        ]
+       },
+       " Süden.\nb) Meine Großeltern wohnen ",
+       {
+        "gap": true,
+        "answers": [
+         "auf dem"
+        ]
+       },
+       " Land.\nc) Nächstes Jahr fahren wir ",
+       {
+        "gap": true,
+        "answers": [
+         "ans",
+         "an das"
+        ]
+       },
+       " Meer.\nd) Gestern habe ich eine Freundin ",
+       {
+        "gap": true,
+        "answers": [
+         "in"
+        ]
+       },
+       " Köln besucht."
+      ],
+      "explain": "a) <i>fliegen</i> → Wohin? → der Süden (eril) → Akkusativ: <b>in den Süden</b> (<i>in die</i> değil!). b) <i>wohnen</i> → Wo? → kırsalda: <b>auf dem Land</b>. c) <i>fahren</i> → Wohin? + su kenarı → an das = <b>ans Meer</b>. d) <i>besuchen</i> yön fiili değil → Wo? → <b>in Köln</b> (<i>nach</i> değil)."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "mc",
+      "instruction": "Was passt? Kreuzen Sie an.",
+      "stem": "■ Wir hatten im Urlaub jeden Tag Regen.<br>▲ ___",
+      "choices": [
+       "Was für ein Zufall!",
+       "Das hat sicher Spaß gemacht!",
+       "So ein Pech!"
+      ],
+      "answer": 2,
+      "explain": "Kötü bir şeye tepki (teselli): <b>So ein Pech!</b> (Ne şanssızlık!)"
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was passt? Kreuzen Sie an.",
+      "stem": "▲ Guten Tag, ___<br>■ Ja, wir haben noch ein Doppelzimmer frei.",
+      "choices": [
+       "ich wünsche Ihnen einen angenehmen Aufenthalt.",
+       "haben Sie noch ein Zimmer frei?",
+       "wie lange möchten Sie bleiben?"
+      ],
+      "answer": 1,
+      "explain": "Cevap \"boş odamız var\" olduğuna göre soru: <b>Haben Sie noch ein Zimmer frei?</b>"
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was passt? Kreuzen Sie an.",
+      "stem": "Liebe Anna,<br>___ für das schöne Geschenk!",
+      "choices": [
+       "vielen Dank",
+       "ich freue mich auf",
+       "herzliche Grüße"
+      ],
+      "answer": 0,
+      "explain": "Teşekkür: <b>vielen Dank für</b> + Akk. Hitap virgülle bittiği için küçük harfle devam edilir. <i>Herzliche Grüße</i> mektubun sonunda kullanılır."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vize-2",
+  "unit": "L13-L17",
+  "title": "Vize provası 2",
+  "kind": "exam",
+  "sections": [
+   {
+    "title": "Wörter",
+    "questions": [
+     {
+      "kind": "gaps",
+      "instruction": "Lerntipps. Ergänzen Sie die Verben im Imperativ (Sie-Form).",
+      "hint": "Ayrılabilen fiilde iki boşluk var.",
+      "segments": [
+       "Verben: hören · lösen · mitsingen · wiederholen\n\na) ",
+       {
+        "gap": true,
+        "answers": [
+         "Hören"
+        ]
+       },
+       " Sie jeden Tag die Nachrichten auf Deutsch.\nb) ",
+       {
+        "gap": true,
+        "answers": [
+         "Singen"
+        ]
+       },
+       " Sie deutsche Lieder ",
+       {
+        "gap": true,
+        "answers": [
+         "mit"
+        ]
+       },
+       ".\nc) ",
+       {
+        "gap": true,
+        "answers": [
+         "Wiederholen"
+        ]
+       },
+       " Sie neue Wörter am nächsten Tag noch einmal."
+      ],
+      "explain": "Sie-Imperativ: fiil (mastar biçimi) başta + <i>Sie</i>. Ayrılabilen fiilde önek sona: <b>Singen</b> Sie … <b>mit</b>. <i>wiederholen</i> (tekrar etmek) ayrılmaz: <b>Wiederholen</b> Sie neue Wörter. Listede <i>lösen</i> fazla."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Welches Wort passt? Kreuzen Sie an.",
+      "stem": "Nach drei Monaten in Wien habe ich mich gut ___. Jetzt fühle ich mich hier zu Hause.",
+      "choices": [
+       "verliebt",
+       "eingelebt",
+       "vorbereitet"
+      ],
+      "answer": 1,
+      "explain": "<i>sich einleben</i> = yeni bir yere alışmak (ayrılabilen, dönüşlü fiil); Perfekt: <i>ich habe mich</i> <b>eingelebt</b> („eingeleben“ diye bir kelime yok). <i>sich zu Hause fühlen</i> = kendini evinde hissetmek."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ein Päckchen für Izmir. Ergänzen Sie.",
+      "segments": [
+       "Ich möchte meiner Schwester in Izmir ein Päckchen schicken. Zuerst packe ich die Geschenke in einen ",
+       {
+        "gap": true,
+        "answers": [
+         "Karton"
+        ]
+       },
+       ". Dann schreibe ich ihre ",
+       {
+        "gap": true,
+        "answers": [
+         "Adresse"
+        ]
+       },
+       " darauf. Auf der Post wird das Päckchen am ",
+       {
+        "gap": true,
+        "answers": [
+         "Schalter"
+        ]
+       },
+       " gewogen. Es wiegt nur 1,5 Kilo, es ist also kein ",
+       {
+        "gap": true,
+        "answers": [
+         "Paket"
+        ]
+       },
+       ", sondern ein Päckchen."
+      ],
+      "box": [
+       "Schalter",
+       "Paket",
+       "Briefkasten",
+       "Karton",
+       "Adresse",
+       "Unterschrift"
+      ],
+      "explain": "a) <i>in einen</i> + eril → <b>der Karton</b> (karton kutu). b) Kız kardeşinin bilgisi: <b>die Adresse</b>. c) Postanede tartılan yer: <b>am Schalter</b>. d) <i>kein … sondern ein Päckchen</i> → büyük koli: <b>das Paket</b> (Päckchen = küçük paket). <i>Briefkasten</i> ve <i>Unterschrift</i> fazla."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Fernsehen bei uns zu Hause. Ergänzen Sie.",
+      "segments": [
+       "Bei uns gibt es abends oft Streit um die ",
+       {
+        "gap": true,
+        "answers": [
+         "Fernbedienung"
+        ]
+       },
+       ". Mein Vater will Fußball sehen, meine Mutter einen ",
+       {
+        "gap": true,
+        "answers": [
+         "Krimi"
+        ]
+       },
+       " mit ihrem Lieblingskommissar. Mein Bruder sieht nie fern, er guckt nur ",
+       {
+        "gap": true,
+        "answers": [
+         "Serien"
+        ]
+       },
+       " auf seinem Laptop, manchmal zehn Folgen hintereinander. Und ich? Ich sehe meine Lieblingssendung meistens später in der ",
+       {
+        "gap": true,
+        "answers": [
+         "Mediathek"
+        ]
+       },
+       "."
+      ],
+      "box": [
+       "Mediathek",
+       "Fernbedienung",
+       "Serien",
+       "Programm",
+       "Krimi",
+       "Regisseur"
+      ],
+      "explain": "a) Kimin kanal seçeceği kavgası: <b>die Fernbedienung</b> (kumanda). b) <i>einen</i> + eril, komiserli → <b>der Krimi</b> (polisiye). c) <i>nur</i> + çoğul, bölüm bölüm → <b>Serien</b>. d) Sonradan internetten izleme: <b>in der Mediathek</b>. <i>Regisseur</i> ve <i>Programm</i> (nötr: <i>das</i> Programm) fazla."
+     },
+     {
+      "kind": "match",
+      "instruction": "Im Hotel. Was passt? Ordnen Sie zu.",
+      "left": [
+       "die Rezeption",
+       "die Halbpension",
+       "das Einzelzimmer",
+       "der Aufenthalt"
+      ],
+      "right": [
+       "Hier kann man im Hotel schwimmen.",
+       "Frühstück und Abendessen sind im Preis inklusive.",
+       "Die Zeit, die man in einem Hotel verbringt.",
+       "Hier bekommen die Gäste ihren Schlüssel.",
+       "Das ist ein Zimmer für eine Person."
+      ],
+      "pairs": [
+       3,
+       1,
+       4,
+       2
+      ],
+      "explain": "<b>die Rezeption</b> = resepsiyon, <b>die Halbpension</b> = yarım pansiyon (kahvaltı + akşam yemeği), <b>das Einzelzimmer</b> = tek kişilik oda, <b>der Aufenthalt</b> = konaklama süresi. Fazla tanım: <i>das Schwimmbad</i> (yüzme havuzu)."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie den Artikel und den Plural.",
+      "segments": [
+       "a) ",
+       {
+        "gap": true,
+        "answers": [
+         "der"
+        ]
+       },
+       " Strand – die ",
+       {
+        "gap": true,
+        "answers": [
+         "Strände"
+        ]
+       },
+       "\nb) ",
+       {
+        "gap": true,
+        "answers": [
+         "das"
+        ]
+       },
+       " Motorrad – die ",
+       {
+        "gap": true,
+        "answers": [
+         "Motorräder"
+        ]
+       }
+      ],
+      "explain": "a) <b>der Strand, die Strände</b> (plaj; çoğulda a → ä + e). b) <b>das Motorrad, die Motorräder</b> (das Rad → die Räder: a → ä + er)."
+     }
+    ]
+   },
+   {
+    "title": "Strukturen",
+    "questions": [
+     {
+      "kind": "mc",
+      "instruction": "Als, wenn oder wann? Kreuzen Sie an.",
+      "stem": "___ ich gestern nach Hause gekommen bin, war die Tür offen.",
+      "choices": [
+       "Als",
+       "Wenn",
+       "Wann"
+      ],
+      "answer": 0,
+      "explain": "Dün bir kez olan olay (<i>gestern</i>) → <b>Als</b>. <i>Wann</i> sadece soru kelimesidir."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Als, wenn oder wann? Kreuzen Sie an.",
+      "stem": "___ wir uns heute Abend treffen, bringe ich dir dein Buch mit.",
+      "choices": [
+       "Als",
+       "Wenn",
+       "Wann"
+      ],
+      "answer": 1,
+      "explain": "Bugün/gelecek (<i>heute Abend</i>, <i>bringe</i>) → her zaman <b>Wenn</b>. Şimdiki ve gelecek zamanda <i>als</i> kullanılmaz."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Passiv Präsens. Was ist richtig? Kreuzen Sie an.",
+      "stem": "Bei uns ___ die Pakete jeden Morgen um 8 Uhr abgeholt.",
+      "choices": [
+       "wird",
+       "werden",
+       "wurde"
+      ],
+      "answer": 1,
+      "explain": "Özne çoğul (<i>die Pakete</i>) → <b>werden</b>. <i>wird</i> tekil, <i>wurde</i> geçmiş zaman ve tekil."
+     },
+     {
+      "kind": "order",
+      "instruction": "Schreiben Sie den Satz im Passiv.",
+      "stem": "In Deutschland isst man viel Brot.",
+      "tokens": [
+       "in Deutschland",
+       "wird",
+       "viel Brot",
+       "gegessen"
+      ],
+      "accept": [
+       [
+        "in Deutschland",
+        "wird",
+        "viel Brot",
+        "gegessen"
+       ],
+       [
+        "viel Brot",
+        "wird",
+        "in Deutschland",
+        "gegessen"
+       ]
+      ],
+      "answerText": "In Deutschland wird viel Brot gegessen.",
+      "explain": "Passiv'de <i>man</i> düşer; Akkusativ nesne (<i>viel Brot</i>) özne olur → tekil <b>wird</b> + Partizip II en sonda: essen → <b>gegessen</b>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Ergänzen Sie die Wörter in der richtigen Form und Reihenfolge.",
+      "hint": "Her boşluğa iki kelime grubu yazın.",
+      "segments": [
+       "a) Kannst du ",
+       {
+        "gap": true,
+        "answers": [
+         "uns dein Fahrrad"
+        ]
+       },
+       " bis Sonntag leihen? (wir – dein Fahrrad)\nb) Die Lehrerin erklärt ",
+       {
+        "gap": true,
+        "answers": [
+         "den Studenten die Regel"
+        ]
+       },
+       " noch einmal. (die Studenten – die Regel)\nc) Ich habe dein Ladekabel gefunden. Ich bringe ",
+       {
+        "gap": true,
+        "answers": [
+         "es dir"
+        ]
+       },
+       " morgen mit. (es – du)\nd) Die Urlaubsfotos? Wir schicken ",
+       {
+        "gap": true,
+        "answers": [
+         "sie unseren Großeltern"
+        ]
+       },
+       " per E-Mail. (sie – unsere Großeltern)"
+      ],
+      "explain": "a) Dativ zamir + Akkusativ isim → zamir önce: <b>uns dein Fahrrad</b>. b) İki isim → Dativ önce: <b>den Studenten die Regel</b>. c) İki zamir → Akkusativ önce: <b>es dir</b>. d) Akkusativ zamir + Dativ isim → zamir önce: <b>sie unseren Großeltern</b> (Dativ çoğul: -en + -n)."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Welcher Satz ist richtig?",
+      "stem": "Ich habe meiner Schwester den Schal geschenkt. → mit zwei Pronomen:",
+      "choices": [
+       "Ich habe sie ihm geschenkt.",
+       "Ich habe ihn ihr geschenkt.",
+       "Ich habe ihr ihn geschenkt."
+      ],
+      "answer": 1,
+      "explain": "den Schal → <b>ihn</b> (Akk.), meiner Schwester → <b>ihr</b> (Dat.). İki zamir varsa <b>Akkusativ önce</b>: <i>ihn ihr</i>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Schreiben Sie die Fragen höflich.",
+      "hint": "Sadece virgülden sonraki yan cümleyi yazın.",
+      "segments": [
+       "a) Wann beginnt der Check-in?\nKönnen Sie mir sagen, ",
+       {
+        "gap": true,
+        "answers": [
+         "wann der Check-in beginnt"
+        ]
+       },
+       "?\nb) Gibt es im Zimmer WLAN?\nIch würde gern wissen, ",
+       {
+        "gap": true,
+        "answers": [
+         "ob es im Zimmer WLAN gibt",
+         "ob es WLAN im Zimmer gibt"
+        ]
+       },
+       "."
+      ],
+      "explain": "a) Soru kelimesi kalır, fiil sona: <b>wann der Check-in beginnt</b>. b) Evet/hayır sorusu → <b>ob</b>; <i>gibt</i> en sonda: <b>ob es im Zimmer WLAN gibt</b>."
+     },
+     {
+      "kind": "gaps",
+      "instruction": "Urlaubspläne. Ergänzen Sie.",
+      "segments": [
+       "■ Wohin fahrt ihr im Sommer?\n▲ Zuerst fliegen wir ",
+       {
+        "gap": true,
+        "answers": [
+         "nach"
+        ]
+       },
+       " Griechenland. Dort wohnen wir zwei Wochen ",
+       {
+        "gap": true,
+        "answers": [
+         "auf einer"
+        ]
+       },
+       " kleinen Insel. Wir liegen jeden Tag ",
+       {
+        "gap": true,
+        "answers": [
+         "am"
+        ]
+       },
+       " Strand, und abends gehen wir oft ",
+       {
+        "gap": true,
+        "answers": [
+         "ins"
+        ]
+       },
+       " Restaurant am Hafen. Danach fahren wir noch ",
+       {
+        "gap": true,
+        "answers": [
+         "in die"
+        ]
+       },
+       " Schweiz zu meiner Tante."
+      ],
+      "box": [
+       "im",
+       "nach",
+       "am",
+       "ins",
+       "in die",
+       "auf einer",
+       "an die"
+      ],
+      "explain": "a) Artikelsiz ülke + yön → <b>nach</b> Griechenland. b) <i>wohnen</i> → Wo? → ada: <b>auf einer</b> Insel. c) <i>liegen</i> → Wo? → <b>am</b> Strand. d) <i>gehen</i> → Wohin? → in das = <b>ins</b> Restaurant. e) Artikelli ülke + yön → <b>in die</b> Schweiz. <i>im</i> ve <i>an die</i> fazla."
+     }
+    ]
+   },
+   {
+    "title": "Kommunikation",
+    "questions": [
+     {
+      "kind": "mc",
+      "instruction": "Was passt? Kreuzen Sie an.",
+      "stem": "■ Wie lernst du am besten neue Wörter?<br>▲ ___",
+      "choices": [
+       "Hier ist Ihr Schlüssel.",
+       "Für mich gibt es nur einen Weg: Vokabelkärtchen.",
+       "Das hat sicher Spaß gemacht."
+      ],
+      "answer": 1,
+      "explain": "Dil öğrenme deneyimi: <b>Für mich gibt es nur einen Weg: …</b> (Benim için tek bir yol var)."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was passt? Kreuzen Sie an.",
+      "stem": "■ Wie oft siehst du fern?<br>▲ ___",
+      "choices": [
+       "So ein Zufall!",
+       "Ziemlich oft, aber ich habe keine feste Gewohnheit.",
+       "Ich freue mich schon auf deinen Besuch."
+      ],
+      "answer": 1,
+      "explain": "TV alışkanlığı: <b>… aber ich habe keine feste Gewohnheit</b> (belirli bir alışkanlığım yok)."
+     },
+     {
+      "kind": "mc",
+      "instruction": "Was passt? Kreuzen Sie an.",
+      "stem": "■ Wir sind mit dem Fahrrad über die Alpen gefahren.<br>▲ ___",
+      "choices": [
+       "So ein Pech!",
+       "Das war bestimmt anstrengend!",
+       "Vielen Dank für deine Hilfe!"
+      ],
+      "answer": 1,
+      "explain": "Tahminle yorum: <b>Das war bestimmt anstrengend!</b> (Kesin çok yorucuydu!) – <i>bestimmt</i> çift m ile yazılır."
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,81 @@
+// Progress persistence (localStorage). One record per topic + a mistake log.
+const KEY = 'alm202.progress.v1';
+const HIST = 30; // results kept per topic
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+}
+let state = load();
+state.topics ??= {};
+state.mistakes ??= [];
+state.sessions ??= 0;
+
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+
+export function topicStats(id) {
+  return state.topics[id] ?? { n: 0, ok: 0, hist: [], byGen: {} };
+}
+
+/** Record one answer. result: 1 (correct) | 0 (wrong). */
+export function record(topicId, genId, result, mistake = null) {
+  const t = state.topics[topicId] ?? { n: 0, ok: 0, hist: [], byGen: {} };
+  t.n += 1; t.ok += result;
+  t.hist = [...t.hist, result].slice(-HIST);
+  t.last = Date.now();
+  const g = t.byGen[genId] ?? { n: 0, ok: 0 };
+  g.n += 1; g.ok += result; t.byGen[genId] = g;
+  state.topics[topicId] = t;
+  if (mistake) {
+    state.mistakes.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, topicId, genId, at: Date.now(), ...mistake });
+    state.mistakes = state.mistakes.slice(0, 300);
+  }
+  save();
+}
+
+/** Mastery 0..1 from the recent history (recent answers weigh more), null if too little data. */
+export function mastery(id) {
+  const { hist } = topicStats(id);
+  if (hist.length === 0) return null;
+  const recent = hist.slice(-12);
+  let w = 0, s = 0;
+  recent.forEach((r, i) => { const wt = 1 + i / recent.length; w += wt; s += r * wt; });
+  const acc = s / w;
+  const confidence = Math.min(1, hist.length / 8); // fewer than 8 answers -> pulled toward 0
+  return acc * confidence;
+}
+
+export function level(m, n) {
+  if (m === null || n === 0) return { key: 'none', label: 'Başlanmadı' };
+  if (n < 5) return { key: 'few', label: 'Az veri' };
+  if (m >= 0.85) return { key: 'ready', label: 'Hazır' };
+  if (m >= 0.7) return { key: 'good', label: 'İyi' };
+  if (m >= 0.45) return { key: 'mid', label: 'Gelişiyor' };
+  return { key: 'weak', label: 'Zayıf' };
+}
+
+export const mistakes = () => state.mistakes;
+export function resolveMistake(id) {
+  const m = state.mistakes.find((x) => x.id === id);
+  if (m) { m.resolved = Date.now(); save(); }
+}
+export function clearResolved() {
+  state.mistakes = state.mistakes.filter((m) => !m.resolved);
+  save();
+}
+
+export function exportState() { return btoa(unescape(encodeURIComponent(JSON.stringify(state)))); }
+export function importState(code) {
+  const s = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+  if (!s || typeof s !== 'object' || !s.topics) throw new Error('Geçersiz kod');
+  state = s; state.mistakes ??= []; save();
+}
+export function resetAll() { state = { topics: {}, mistakes: [], sessions: 0 }; save(); }
+
+// Unit test results (curated tests): best score per test id.
+export function recordTest(testId, score, max) {
+  state.tests ??= {};
+  const prev = state.tests[testId];
+  state.tests[testId] = { score, max, at: Date.now(), best: Math.max(score, prev?.best ?? 0), tries: (prev?.tries ?? 0) + 1 };
+  save();
+}
+export const testStats = (id) => (state.tests ?? {})[id];
