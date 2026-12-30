@@ -227,7 +227,7 @@ a.off { opacity: .45; pointer-events: none; }
 .rfb:disabled { cursor: default; }
 .rfb.right { border-color: var(--ok); background: var(--ok); color: #fff; } .rfb.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
 .rfwhy { grid-column: 1 / -1; font-size: 14px; } .rfwhy.ok { color: var(--ok); } .rfwhy.bad { color: var(--bad); }
-.exam-link { display: block; color: inherit; margin-top: 12px; border-color: var(--exam); background: var(--exam-soft); }
+.exam-link { display: block; color: inherit; margin-top: 12px; border-left: 3px solid var(--exam); }
 .exam-part { display: flex; align-items: baseline; gap: 8px; margin: 22px 0 8px; } .exam-part h2 { margin: 0; }
 .exam-row { display: block; color: inherit; padding: 9px 0; border-bottom: 1px solid var(--line); } .exam-row:last-child { border-bottom: 0; }
 .exam-ex { color: var(--muted); font-size: 14.5px; }
@@ -235,12 +235,12 @@ a.off { opacity: .45; pointer-events: none; }
 .write ul { margin: 6px 0; padding-left: 20px; }
 @media (max-width: 500px) { .actions.wide-first > :last-child:nth-child(even) { grid-column: 1 / -1; } }
 
-/* announced exam topics: one colour everywhere */
-:root { --exam: #8250df; --exam-soft: #f5efff; }
-@media (prefers-color-scheme: dark) { :root { --exam: #bc8cff; --exam-soft: #231a38; } }
-.exam-tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: var(--exam); border: 1.5px solid var(--exam); background: var(--card); white-space: nowrap; }
-.exam-topic { border-color: var(--exam); border-left-width: 6px; background: var(--exam-soft); }
-.exam-topic .meter > i { background: var(--exam); }
+/* announced exam topics: a thin muted bar and a small tag, nothing louder */
+:root { --exam: #a99bc9; }
+@media (prefers-color-scheme: dark) { :root { --exam: #6f6490; } }
+.exam-tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; color: var(--muted); background: var(--chip); white-space: nowrap; }
+.exam-topic { border-left: 3px solid var(--exam); }
+.drop.exam .exam-topic { border-left: 1px solid var(--line); } /* everything in there is an exam topic */
 
 /* home: collapsible sections */
 .drop { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); margin-bottom: 10px; }
@@ -254,6 +254,6 @@ a.off { opacity: .45; pointer-events: none; }
 .tags { margin: 5px 0 3px; }
 .topic > .row { flex-wrap: nowrap; align-items: flex-start; } .topic > .row .t { min-width: 0; } .topic > .row > .spacer { flex: 1 0 0; }
 .drop-body { padding: 0 14px 14px; } .drop-body > .grid { margin-top: 10px; } .drop-body h3 { margin: 20px 0 0; }
-.drop.exam { border: 2px solid var(--exam); margin-top: 22px; }
-.drop.exam > summary b { font-size: 17.5px; color: var(--exam); } .drop.exam > summary::before { border-color: var(--exam); }
+.drop.exam { border-left: 3px solid var(--exam); margin-top: 22px; }
+.drop.exam > summary b { font-size: 17px; }
 @media (max-width: 440px) { .stat-row:not(.plan-row) { grid-template-columns: minmax(0, 1fr) 40px 54px auto; gap: 6px; } }
