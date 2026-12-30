@@ -151,3 +151,12 @@ textarea { width: 100%; min-height: 80px; font: 13px ui-monospace, Menlo, monosp
 .wl { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
 .wl span { background: var(--chip); border-radius: 6px; padding: 2px 7px; font-size: 13px; line-height: 1.4; }
 .wl span b { color: var(--accent); margin-right: 3px; }
+
+/* final: home sections, study plan */
+h1.part, details.part > summary { font-size: 19px; font-weight: 700; margin: 30px 0 0; }
+details.part { margin-top: 30px; } details.part > summary { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); }
+.links { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 10px; }
+.links a { color: inherit; }
+.plan-row { grid-template-columns: 1fr auto; color: inherit; }
+.pill.today { margin-left: 8px; background: var(--accent-soft); color: var(--accent); }
+.past { opacity: .6; }

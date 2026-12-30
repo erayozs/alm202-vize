@@ -1,5 +1,7 @@
 // Turkish help shown under every answer: full-sentence translations (where known) + a word-by-word glossary.
 // Used both in the browser and by tools/gloss_extract.mjs (pure functions, no DOM access).
+import { getJson } from './lib/load.js';
+
 const plain = (s) => String(s ?? '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '');
 const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const LABEL = /^(?:[▲■●•–-]\s*)*(?:\(?[a-z0-9]{1,2}[.)]\s+)?(?:[▲■●•–-]\s*)*/;
@@ -46,8 +48,8 @@ function extraWords(q) {
 
 let GLOSS = {}, TM = {};
 export async function loadGloss() {
-  const get = (u) => fetch(u).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  [GLOSS, TM] = await Promise.all([get('data/gloss.json?v=3'), get('data/tm.json?v=2')]);
+  const get = (u) => getJson(u, {});
+  [GLOSS, TM] = await Promise.all([get('data/gloss.json?v=5'), get('data/tm.json?v=5')]);
 }
 
 /** Gloss for a word; "breit-es" (stem + ending, as shown in ending exercises) is composed from both parts. */
