@@ -1,7 +1,7 @@
 // "Finalde ne çıkacak?": the exam as the teacher announced it (lesson 13, 29.12.2026), linked to the matching practice,
 // plus writing tasks with model texts, because "Teil 4: 2 metin" may mean writing.
-import { h } from './render.js?v=7';
-import { EXAM_GRAMMAR } from './topics/index.js?v=7';
+import { h } from './render.js?v=8';
+import { EXAM_GRAMMAR } from './topics/index.js?v=8';
 
 const EXAMPLES = {
   Relativpronomen: 'Ich kenne einen Mann, <b>der</b> in Istanbul wohnt. · … <b>den</b> ich jeden Morgen treffe. · … mit <b>dem</b> ich nicht spreche.',
@@ -57,7 +57,7 @@ export function examView(app, { byId, tests, topicPct, testBest }) {
   app.innerHTML = '';
   app.append(
     h('a', { href: '#/', class: 'small' }, '← Konular'), h('h1', {}, 'Finalde ne çıkacak?'),
-    h('p', { class: 'small muted' }, 'Kaynak: hocanın 29.12.2026 tarihli 13. ders notu. Sınav 2 Ocak Cumartesi 15:00. „Lektion 19“ dosyasının sonundaki sınav listesi (Dinleme, Passiv, als …) 2024’ten kalma, bu final için değil.'),
+    h('p', { class: 'small muted' }, 'Kaynak: hocanın 29.12.2026 tarihli 13. ders notu. Sınav 2 Ocak Cumartesi 15:00. Bütün sorular vizeden sonraki ünitelerden (L18–24), kelimeler de. „Lektion 19“ dosyasının sonundaki sınav listesi (Dinleme, Passiv, als …) 2024’ten kalma, bu final için değil.'),
     h('div', { class: 'actions' }, h('a', { class: 'primary big', href: '#/practice/exam' }, '▶ Bu konulardan karışık çöz'), h('a', { class: 'secondary big', href: '#/practice/final-saetze' }, 'Sınav tipi cümleler')),
 
     part('Teil 1 · Grammatik', 'yaklaşık 46 puan'),
@@ -66,8 +66,8 @@ export function examView(app, { byId, tests, topicPct, testBest }) {
       h('b', {}, name), h('div', { class: 'exam-ex', html: EXAMPLES[name] }), ...ids.map(topicLink).filter(Boolean))),
 
     part('Teil 2 · Wortschatz', '20 puan'),
-    h('div', { class: 'card' }, h('p', { class: 'small muted', style: 'margin-top:0' }, 'Hangi ünitelerden geleceği yazmıyor. Önce L18–24, özellikle sayfa üstündeki Bildlexikon kelimeleri.'),
-      link('#/cards', '🃏 Kelime kartları', 'aç'), link('#/practice/mix-vocab', 'Kelime soruları', 'çöz'), link('#/practice/final-texte:wortschatz', 'Kelime kutulu metinler', 'çöz')),
+    h('div', { class: 'card' }, h('p', { class: 'small muted', style: 'margin-top:0' }, 'Yalnızca Lektion 18–24. Önce sayfa üstündeki Bildlexikon kelimeleri.'),
+      link('#/study/new', '🃏 Kelime kartları L18–24', 'aç'), link('#/practice/mix-vocab', 'Kelime soruları L18–24', 'çöz'), link('#/practice/final-texte:wortschatz', 'Kelime kutulu metinler', 'çöz')),
 
     part('Teil 3 · Lesen, R/F', '14 puan'),
     h('div', { class: 'card' }, topicLink('final-lesen')),

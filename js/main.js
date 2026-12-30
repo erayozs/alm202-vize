@@ -1,13 +1,13 @@
 // Every file that imports one of these must use the same ?v=, otherwise the browser loads it twice.
-import { loadTopics, UNITS, VIZE_UNITS, EXAM_UNIT, EXAM_TOPICS, unitTitle } from './topics/index.js?v=7';
-import { makeVocabTopics } from './vocab.js?v=7';
-import { mountQuestion, h } from './render.js?v=7';
+import { loadTopics, UNITS, VIZE_UNITS, EXAM_UNIT, EXAM_GRAMMAR, EXAM_TOPICS, unitTitle } from './topics/index.js?v=8';
+import { makeVocabTopics } from './vocab.js?v=8';
+import { mountQuestion, h } from './render.js?v=8';
 import { makeRng } from './lib/rng.js';
-import * as store from './store.js?v=7';
-import { loadGloss } from './gloss.js?v=7';
-import { initCards } from './cards.js?v=7';
-import { cardsView, customView, studyView, unitPanel, unitCount, dueCount } from './cards-ui.js?v=7';
-import { examView } from './exam.js?v=7';
+import * as store from './store.js?v=8';
+import { loadGloss } from './gloss.js?v=8';
+import { initCards } from './cards.js?v=8';
+import { cardsView, customView, studyView, unitPanel, unitCount, dueCount } from './cards-ui.js?v=8';
+import { examView } from './exam.js?v=8';
 import { getJson } from './lib/load.js';
 
 const app = document.getElementById('app');
@@ -18,17 +18,19 @@ const rng = makeRng();
 
 const EXAM = new Date('2027-01-02T15:00:00+03:00');
 const NEW_UNITS = Object.keys(UNITS).filter((u) => !VIZE_UNITS.includes(u));
-const isExam = (t) => EXAM_TOPICS.includes(t.id);
 const isNew = (t) => NEW_UNITS.includes(t.unit);
-/** Mixed practice follows the announced exam: its topics first, then vocabulary, then the remaining grammar. */
-const examWeight = (t) => (isExam(t) ? 3 : t.kind === 'vocab' ? (isNew(t) ? 1.6 : 1) : isNew(t) ? 0.9 : 0.5);
+/** In the final: the announced grammar and the vocabulary of L18–24 (nothing comes from the midterm units). */
+const isExam = (t) => EXAM_TOPICS.includes(t.id) || (t.kind === 'vocab' && isNew(t));
+const inFinal = (t) => isExam(t) || isNew(t);
+/** Mixed practice follows the announced exam: its grammar first, then vocabulary, then the remaining grammar of L18–24. */
+const examWeight = (t) => (t.kind === 'vocab' ? 1.8 : isExam(t) ? 3 : 0.7);
 
 // Mixed practice scopes: label + which topics they draw from.
 const MIXES = {
   exam: ['Hocanın açıkladığı konular', isExam],
-  final: ['Final karışık (gramer + kelime)', () => true],
-  mix: ['Karışık gramer pratiği', (t) => t.kind === 'grammar'],
-  'mix-vocab': ['Kelime pratiği', (t) => t.kind === 'vocab'],
+  final: ['Final karışık (gramer + kelime)', inFinal],
+  mix: ['Gramer pratiği (L18–24)', (t) => t.kind === 'grammar' && inFinal(t)],
+  'mix-vocab': ['Kelime pratiği (L18–24)', (t) => t.kind === 'vocab' && isNew(t)],
   new: ['Vizeden sonraki konular (L18–24)', isNew],
   old: ['Vize konuları tekrarı (L13–17)', (t) => VIZE_UNITS.includes(t.unit)],
 };
@@ -39,8 +41,8 @@ const plain = (s) => { const d = document.createElement('div'); d.innerHTML = s 
 async function boot() {
   const [grammar, vocab, tests] = await Promise.all([
     loadTopics(),
-    getJson('data/vocab.json?v=7', []),
-    getJson('data/tests.json?v=7', []),
+    getJson('data/vocab.json?v=8', []),
+    getJson('data/tests.json?v=8', []),
   ]);
   await loadGloss();
   TOPICS = [...grammar, ...makeVocabTopics(vocab, UNITS)];
@@ -93,11 +95,16 @@ function overall(filter = () => true) {
   return ts.reduce((a, t) => a + (store.mastery(t.id) ?? 0), 0) / ts.length;
 }
 
-function topicCard(t) {
+/** Mark for everything the teacher announced for the final (same colour everywhere). */
+const examTag = (text = '🎯 Finalde') => h('span', { class: 'exam-tag' }, text);
+
+/** showUnit: name the Lektion instead of the exam mark (used inside the exam section, where every card is an exam topic). */
+function topicCard(t, showUnit = false) {
   const { s, m, lv } = topicStatus(t);
   const c = t.kind === 'vocab' ? unitCount(t.unit) : null;
-  return h('a', { class: 'card topic', href: `#/topic/${t.id}` },
+  return h('a', { class: `card topic ${isExam(t) ? 'exam-topic' : ''}`, href: `#/topic/${t.id}` },
     h('div', { class: 'row' }, h('div', { class: 't' }, t.title), h('span', { class: 'spacer' }), h('span', { class: `lv ${lv.key}` }, lv.label)),
+    !isExam(t) || (showUnit && t.unit === EXAM_UNIT) ? null : h('div', { class: 'tags' }, examTag(showUnit ? UNITS[t.unit].split(' · ')[0] : '🎯 Finalde')),
     h('div', { class: 's' }, t.short),
     h('div', { class: 'meter' }, h('i', { style: `width:${pct(m)}%` })),
     h('div', { class: 'small muted', style: 'margin-top:4px' }, s.n ? `${s.n} soru · son sonuçlarda %${pct(m)}` : 'Henüz soru çözülmedi',
@@ -113,18 +120,47 @@ function countdown() {
 
 const byKind = (a, b) => (a.kind === b.kind ? 0 : a.kind === 'grammar' ? -1 : 1);
 
+// Collapsible sections of the home page; what the viewer opened or closed is remembered in this browser.
+const OPEN_KEY = 'alm202.open';
+const openState = (() => { try { return JSON.parse(localStorage.getItem(OPEN_KEY)) ?? {}; } catch { return {}; } })();
+function dropdown(id, cls, head, defaultOpen, ...content) {
+  return h('details', { class: `drop ${cls}`, 'data-drop': id, open: openState[id] ?? defaultOpen, ontoggle: (e) => {
+    openState[id] = e.target.open;
+    try { localStorage.setItem(OPEN_KEY, JSON.stringify(openState)); } catch { /* private mode: only for this visit */ }
+  } }, h('summary', {}, h('div', { class: 'drop-head' }, head)), h('div', { class: 'drop-body' }, ...content));
+}
+const dropTitle = (title, sub, value, tag) => [h('div', { class: 'drop-title' }, h('b', {}, title), h('span', { class: 'pill' }, `%${value}`)), h('div', { class: 'small muted' }, sub), tag ? h('div', { class: 'tags' }, tag) : null];
+
 function unitBlock(u) {
-  const ts = TOPICS.filter((t) => t.unit === u);
-  if (!ts.length) return [];
-  return [h('div', { class: 'unit-h' }, h('h2', {}, unitTitle(u)), h('span', { class: 'spacer' }),
-    h('a', { class: 'small', href: `#/practice/unit:${u}` }, u === EXAM_UNIT ? 'Üçünü karışık çalış ▸' : 'Üniteyi çalış ▸')),
-  h('div', { class: 'grid' }, ...ts.sort(byKind).map(topicCard))];
+  const ts = TOPICS.filter((t) => t.unit === u).sort(byKind);
+  if (!ts.length) return null;
+  const n = ts.filter(isExam).length;
+  return dropdown(u, '', dropTitle(UNITS[u], ts.map((t) => (t.kind === 'vocab' ? 'Kelimeler' : t.title)).join(' · '), pct(overall((t) => t.unit === u)), n ? examTag(`🎯 ${n} final konusu`) : null), false,
+    h('a', { class: 'small', href: `#/practice/unit:${u}` }, 'Üniteyi karışık çalış ▸'),
+    h('div', { class: 'grid' }, ...ts.map((t) => topicCard(t))));
 }
 
-let vizeOpen = true;
+/** The announced exam as its own section, in the order of its parts. */
+function examBlock() {
+  const cards = (ids) => h('div', { class: 'grid' }, ...ids.map((id) => BYID[id]).filter(Boolean).map((t) => topicCard(t, true)));
+  const part = (title, points) => h('h3', { class: 'row' }, title, examTag(points));
+  const words = TOPICS.filter((t) => t.kind === 'vocab' && isNew(t));
+  const w = words.map((t) => unitCount(t.unit)).reduce((a, c) => ({ known: a.known + c.known + c.due, total: a.total + c.total - c.susp }), { known: 0, total: 0 });
+  return dropdown('final', 'exam', dropTitle('🎯 Finalde çıkacak konular', 'Relativpronomen · Welch- · Präteritum · Indirekte Sätze · bis / seitdem · lassen · Kelime · Okuma · Metin', pct(overall(isExam))), true,
+    h('div', { class: 'row' }, h('a', { class: 'small', href: '#/practice/exam' }, 'Hepsini karışık çalış ▸'), h('span', { class: 'spacer' }), h('a', { class: 'small', href: '#/exam' }, 'Puanlar, hocanın örnekleri, yazma ▸')),
+    part('Teil 1 · Grammatik', 'yaklaşık 46 puan'), cards(['final-saetze', ...EXAM_GRAMMAR.flatMap(([, ids]) => ids)]),
+    part('Teil 2 · Wortschatz', '20 puan'),
+    h('div', { class: 'grid' }, h('a', { class: 'card topic exam-topic', href: '#/study/new' }, h('div', { class: 't' }, '🃏 Kelime kartları L18–24'), h('div', { class: 's' }, `${w.known}/${w.total} kart öğrenildi`)),
+      h('a', { class: 'card topic exam-topic', href: '#/practice/mix-vocab' }, h('div', { class: 't' }, 'Kelime soruları L18–24'), h('div', { class: 's' }, 'Yedi ünitenin kelimelerinden karışık'))),
+    part('Teil 3 · Lesen (R/F)', '14 puan'), cards(['final-lesen']),
+    part('Teil 4 · 2 metin', '20 puan'), cards(['final-texte']),
+    part('Hepsi bir arada', '100 puan'),
+    h('div', { class: 'grid' }, ...TESTS.filter((t) => t.id.startsWith('final-100')).map((t) => testCard(t))));
+}
+
 function homeView() {
   setNav('home');
-  const all = overall(), exam = overall(isExam);
+  const all = overall(inFinal), exam = overall(isExam);
   const open = store.mistakes().filter((m) => !m.resolved).length;
   const left = countdown(), due = dueCount();
   const btn = (cls, href, text) => h('a', { class: `${cls} big`, href, style: 'text-align:center' }, text);
@@ -135,7 +171,7 @@ function homeView() {
       h('div', {}, h('div', { style: 'font-weight:700' }, 'Final hazırlığı'),
         left ? h('div', { class: 'small' }, '2 Ocak Cumartesi 15:00 · ', h('b', {}, left)) : null,
         h('div', { class: 'small muted' }, `Hocanın açıkladığı konular: %${pct(exam)}`),
-        h('div', { class: 'small muted' }, 'Yüzde, her konudaki son cevaplarına göre hesaplanır.'))),
+        h('div', { class: 'small muted' }, 'Yüzde, finaldeki ünitelerde (L18–24) son cevaplarına göre hesaplanır.'))),
     h('a', { class: 'card exam-link', href: '#/exam' }, h('b', {}, '🎯 Finalde ne çıkacak?'),
       h('div', { class: 'small' }, 'Hoca 29 Aralık dersinde konuları ve puanları yazdı: 6 gramer konusu, kelime 20, okuma 14, iki metin 20 puan.')),
     h('div', { class: 'actions wide-first' },
@@ -151,22 +187,21 @@ function homeView() {
       h('a', { class: 'card', href: '#/plan' }, h('b', {}, '🗓️ Çalışma planı'), h('div', { class: 'small muted' }, 'Finale kadar hangi gün hangi konu.')),
       h('a', { class: 'card', href: '#/summary' }, h('b', {}, '📖 Gramer özeti'), h('div', { class: 'small muted' }, 'L13–24 konu anlatımlarının hepsi tek sayfada.')),
       h('a', { class: 'card', href: '#/fixes' }, h('b', {}, '📝 Defterindeki hatalar'), h('div', { class: 'small muted' }, 'Kitapta ve ders notlarında bulunan hatalar, doğrularıyla.'))),
-    ...unitBlock(EXAM_UNIT),
+    examBlock(),
     h('h1', { class: 'part' }, 'Vizeden sonra · Lektion 18–24'),
-    ...NEW_UNITS.flatMap(unitBlock),
-    h('details', { class: 'part', open: vizeOpen ? true : null, ontoggle: (e) => { vizeOpen = e.target.open; } },
-      h('summary', {}, 'Vize konuları · Lektion 13–17'),
-      h('p', { class: 'small muted' }, h('a', { href: '#/practice/old' }, 'Bu beş ünitenin hepsinden karışık çalış ▸')),
-      ...VIZE_UNITS.flatMap(unitBlock)),
+    ...NEW_UNITS.map(unitBlock).filter(Boolean),
+    h('h1', { class: 'part' }, 'Vize konuları · Lektion 13–17'),
+    h('p', { class: 'small muted' }, 'Finalde bu ünitelerden soru yok. Tek istisna hocanın listesindeki dolaylı cümleler (Lektion 16). ', h('a', { href: '#/practice/old' }, 'Yine de karışık çalış ▸')),
+    ...VIZE_UNITS.map(unitBlock).filter(Boolean),
   );
 }
 
 // ---------------------------------------------------------------- study plan & grammar summary
-// Entries: a unit (practice, cards, unit tests), a topic id, a test id, 'cards:<unit>', 'old' or 'review'.
+// Entries: a unit (practice, cards, unit tests), a topic id, a test id, 'cards:<unit>' or 'review'.
 const PLAN = [
   ['2026-12-30', '30 Aralık Çarşamba', ['L18', 'L19']],
   ['2026-12-31', '31 Aralık Perşembe · hocanın gramer konuları', ['relativsatz', 'relativsatz-dativ', 'welch-dies', 'lassen', 'bis-seitdem', 'indirekte-fragen', 'final-saetze', 'cards:L20', 'cards:L21', 'cards:L22', 'final-100-1']],
-  ['2027-01-01', '1 Ocak Cuma · Präteritum, okuma, metinler', ['praeteritum', 'modal-praeteritum', 'final-lesen', 'final-texte', 'cards:L23', 'cards:L24', 'old', 'final-100-2']],
+  ['2027-01-01', '1 Ocak Cuma · Präteritum, okuma, metinler', ['praeteritum', 'modal-praeteritum', 'final-lesen', 'final-texte', 'cards:L18', 'cards:L19', 'cards:L23', 'cards:L24', 'final-100-2']],
   ['2027-01-02', '2 Ocak Cumartesi (sınav 15:00)', ['final-100-3', 'review']],
 ];
 
@@ -184,10 +219,9 @@ function planView() {
     for (const x of entries) {
       const t = TESTS.find((y) => y.id === x);
       if (UNITS[x]) rows.push(row(`#/practice/unit:${x}`, UNITS[x], `%${pct(overall((y) => y.unit === x))}`), cardRow(x), ...TESTS.filter((y) => y.unit === x && y.kind === 'unit').map(testRow));
-      else if (BYID[x]) rows.push(row(`#/topic/${x}`, BYID[x].title, `%${pct(store.mastery(x))}`));
+      else if (BYID[x]) rows.push(row(`#/topic/${x}`, isExam(BYID[x]) ? `🎯 ${BYID[x].title}` : BYID[x].title, `%${pct(store.mastery(x))}`));
       else if (x.startsWith('cards:')) rows.push(cardRow(x.slice(6)));
       else if (t) rows.push(testRow(t));
-      else if (x === 'old') rows.push(row('#/practice/old', 'L13–17 tekrarı', `%${pct(overall((y) => VIZE_UNITS.includes(y.unit)))}`));
       else if (x === 'review') rows.push(row('#/mistakes', 'Yanlışlarını tekrar çöz', `${store.mistakes().filter((m) => !m.resolved).length} açık`), row('#/summary', 'Gramer özetine son bakış', 'oku'));
     }
     app.append(h('h2', {}, label, date === today ? h('span', { class: 'pill today' }, 'bugün') : null), h('div', { class: `card ${date < today ? 'past' : ''}` }, ...rows));
@@ -200,7 +234,7 @@ function summaryView() {
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'), h('h1', {}, 'Gramer özeti · L13–24'));
   const section = (title, ts) => { if (ts.length) app.append(h('h2', {}, title), h('div', { class: 'grid' }, ...ts.map((t) => h('details', { class: 'card' },
     h('summary', {}, t.title), h('div', { class: 'small muted' }, t.short), explanationNode(t), h('a', { href: `#/practice/${t.id}` }, 'Bu konudan soru çöz ▸'))))); };
-  section('🎯 Hocanın açıkladığı konular', TOPICS.filter(isExam));
+  section('🎯 Hocanın açıkladığı konular', TOPICS.filter((t) => isExam(t) && t.kind === 'grammar'));
   for (const u of [...NEW_UNITS, ...VIZE_UNITS]) section(unitTitle(u), TOPICS.filter((t) => t.unit === u && t.kind === 'grammar' && !isExam(t)));
 }
 
@@ -215,7 +249,7 @@ function topicView(t) {
   app.innerHTML = '';
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'));
   app.append(h('h1', {}, t.title));
-  app.append(h('div', { class: 'row' }, h('span', { class: `lv ${lv.key}` }, lv.label), h('span', { class: 'small muted' }, s.n ? `${s.n} soru, ${s.ok} doğru · son sonuçlar %${pct(m)}` : 'Henüz soru çözülmedi'), h('span', { class: 'pill' }, t.unit)));
+  app.append(h('div', { class: 'row' }, h('span', { class: `lv ${lv.key}` }, lv.label), h('span', { class: 'small muted' }, s.n ? `${s.n} soru, ${s.ok} doğru · son sonuçlar %${pct(m)}` : 'Henüz soru çözülmedi'), h('span', { class: 'pill' }, t.unit === EXAM_UNIT ? 'Final' : t.unit), isExam(t) ? examTag('🎯 Finalde çıkacak') : null));
   const start = h('a', { class: 'primary big', href: `#/practice/${t.id}`, style: 'display:block;text-align:center;margin:14px 0' }, t.kind === 'vocab' ? '▶ Soru çöz' : '▶ Pratiğe başla');
   if (t.kind === 'vocab') app.append(h('div', { class: 'grid', style: 'margin-top:14px' }, ...unitPanel(t.unit)), start);
   else app.append(start, h('details', { open: s.n < 5 ? true : null, class: 'card' }, h('summary', {}, 'Konu anlatımı'), explanationNode(t)));
@@ -276,7 +310,7 @@ function practiceView(scope) {
     if (!item) { area.textContent = 'Soru üretilemedi.'; return; }
     const { t, g, q } = item;
     area.innerHTML = '';
-    const meta = h('div', { class: 'qmeta row' }, h('span', {}, `${t.unit} · ${t.title} · ${g.label}`), h('span', { class: 'spacer' }),
+    const meta = h('div', { class: 'qmeta row' }, h('span', {}, `${t.unit} · ${t.title} · ${g.label}`), isExam(t) ? examTag() : null, h('span', { class: 'spacer' }),
       t.kind === 'grammar' ? h('a', { href: 'javascript:void 0', onclick: () => sheet(t.title, explanationNode(t)) }, 'Konu anlatımı') : null);
     const qroot = h('div');
     area.append(meta, qroot);
@@ -377,7 +411,7 @@ function statsView() {
     app.append(h('div', { class: 'card' }, ...ts.map((t) => {
       const { s, m, lv } = topicStatus(t);
       return h('a', { class: 'stat-row', href: `#/topic/${t.id}`, style: 'color:inherit' },
-        h('div', {}, t.title), h('div', { class: 'small muted' }, s.n ? `${s.ok}/${s.n}` : '–'),
+        h('div', {}, isExam(t) ? `🎯 ${t.title}` : t.title), h('div', { class: 'small muted' }, s.n ? `${s.ok}/${s.n}` : '–'),
         h('div', { class: 'bars', title: 'Son cevaplar' }, ...s.hist.slice(-10).map((r) => h('i', { class: r ? '' : 'x', style: 'height:100%' }))),
         h('span', { class: `lv ${lv.key}` }, m == null ? lv.label : `%${pct(m)}`));
     })));
@@ -406,7 +440,7 @@ async function fixesView() {
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'), h('h1', {}, 'Defterindeki hatalar'));
   const box = h('div', { class: 'card explain-box fixes' }, 'Yükleniyor…');
   app.append(box);
-  try { box.innerHTML = (await (await fetch('data/corrections.json?v=7')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
+  try { box.innerHTML = (await (await fetch('data/corrections.json?v=8')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
 }
 
 // ---------------------------------------------------------------- tests
@@ -420,7 +454,7 @@ function testsView() {
   const exams = TESTS.filter((t) => t.kind === 'exam');
   const full = (t) => t.id.startsWith('final-100');
   group('Final provası · hocanın açıkladığı format (100 puan)', exams.filter(full));
-  group('Kısa karışık provalar · L13–24', exams.filter((t) => t.id.startsWith('final') && !full(t)));
+  group('Kısa karışık provalar · L13–24 (vize konuları da var)', exams.filter((t) => t.id.startsWith('final') && !full(t)));
   for (const u of [...NEW_UNITS, ...VIZE_UNITS]) group(UNITS[u], TESTS.filter((t) => t.unit === u && t.kind !== 'exam'));
   group('Eski vize provaları · L13–17', exams.filter((t) => !t.id.startsWith('final')));
 }

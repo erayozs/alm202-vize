@@ -41,6 +41,24 @@ const VOCAB = [
     'Önce internetten kaydolup üye oluyorsunuz. Sonra bir kullanıcı adı ve parola alıyorsunuz. İçinde en az bir rakam olmalı, örneğin 7. Bu bilgileri başka kimseye vermeyin. Ardından giriş yapıp araba arayabilirsiniz. Sözleşmeyi evde yazdırıp imzalayabilirsiniz. Araba paylaşımı çevre için iyidir, çünkü birçok kişi bir arabayı paylaşır.'],
   ['Schule und Beruf (L23)', 'Mit sechs Jahren ist Murat in die [Grundschule] gekommen. Mit 18 hat er am Gymnasium das [Abitur] gemacht. Danach hat er an der [Universität] Informatik studiert. Seine [Noten] waren immer gut, meistens eine Eins oder eine Zwei. Für seine erste Stelle hat er eine [Bewerbung] geschrieben und den [Lebenslauf] mitgeschickt. Er verdient gut, sein [Einkommen] ist hoch. Aber sein Chef hat oft schlechte [Laune]. Deshalb will Murat bald [kündigen] und eine neue Stelle suchen.', ['Küste', 'Fernbedienung', 'Hagel', 'verlängern'],
     'Murat altı yaşında ilkokula başladı. 18 yaşında lisede olgunluk sınavını verdi. Sonra üniversitede bilgisayar bilimi okudu. Notları hep iyiydi, çoğunlukla bir ya da iki. İlk işi için başvuru yazdı ve özgeçmişini de gönderdi. İyi kazanıyor, geliri yüksek. Ama patronunun keyfi sık sık kötü. Bu yüzden Murat yakında istifa edip yeni bir iş aramak istiyor.'],
+  ['Grüße aus dem Norden (L18)', 'Viele Grüße aus Island! Hier ist es oft [windig], aber die [Luft] ist wunderbar. Gestern hat es den ganzen Tag geschneit, überall liegt [Schnee]. Heute Morgen konnten wir im [Nebel] nicht einmal die Häuser sehen. Wir haben schon viele [Sehenswürdigkeiten] besucht und viel [erlebt]. Abends sitzen wir im warmen Wasser und [genießen] die Ruhe. Diese Reise ist wirklich [unvergesslich]!', ['Badehose', 'Stau', 'Hochzeitstag', 'messen'],
+    'İzlanda’dan selamlar! Burası çoğu zaman rüzgârlı ama hava harika. Dün bütün gün kar yağdı, her yerde kar var. Bu sabah siste evleri bile göremedik. Şimdiden birçok görülecek yer gezdik ve çok şey yaşadık. Akşamları sıcak suda oturup sessizliğin tadını çıkarıyoruz. Bu yolculuk gerçekten unutulmaz!'],
+  ['Ein Abend im Club (L19)', '■ Hast du am Samstag Zeit? Im Club gibt es einen Poetry Slam.\n▲ Was kostet der [Eintritt]?\n■ Nur fünf Euro. Dort kann jeder seine [Gedichte] vortragen. Am Ende darf das Publikum über den besten Text [abstimmen].\n▲ Toll, da möchte ich [hingehen]! Gibt es noch Karten, oder ist der Abend schon [ausverkauft]?\n■ Es gibt noch Karten. Das [lohnt] sich bestimmt.\n▲ Du hast [recht]. Wo ist unser [Treffpunkt]?\n■ Um acht Uhr vor dem Club.', ['ängstlich', 'Hut', 'weinen', 'Schreiner'],
+    '■ Cumartesi vaktin var mı? Kulüpte bir Poetry Slam var. ▲ Giriş ne kadar? ■ Yalnızca beş avro. Orada herkes şiirlerini okuyabiliyor. Sonunda seyirciler en iyi metin için oy verebiliyor. ▲ Harika, oraya gitmek isterim! Hâlâ bilet var mı, yoksa akşamın biletleri tükendi mi? ■ Hâlâ bilet var. Kesinlikle değer. ▲ Haklısın. Buluşma yerimiz neresi? ■ Saat sekizde kulübün önü.'],
+  ['Mein Bruder, der Youtuber (L20)', 'Mein Bruder liest gern und hat einen eigenen [Kanal] im Internet. Dort spricht er über Romane und [Sachbücher]. Schon 5000 Leute haben ihn [abonniert]. Unter jedem Video stehen viele [Kommentare]. Mit [Werbung] verdient er ein bisschen Geld. Sein [Lieblingsbuch] ist „Momo“. Als Kind durfte er abends nicht lange lesen. Deshalb hat er es [heimlich] im Bett gelesen, mit einer [Taschenlampe] unter der Decke.', ['Befehl', 'Hälfte', 'verboten', 'Schulalltag'],
+    'Kardeşim okumayı seviyor ve internette kendi kanalı var. Orada romanlar ve bilgi kitapları hakkında konuşuyor. Şimdiden 5000 kişi ona abone oldu. Her videonun altında çok sayıda yorum var. Reklamla biraz para kazanıyor. En sevdiği kitap „Momo“. Çocukken akşamları uzun süre okumasına izin yoktu. Bu yüzden onu yatakta gizlice, yorganın altında el feneriyle okumuş.'],
+  ['Bei der Polizei (L21)', 'Gestern hat ein [Dieb] meinen Rucksack gestohlen. Ich bin sofort zur Polizei gegangen und habe eine [Anzeige] gemacht. Ein Polizist hat mich lange [befragt]. Ich sollte den Mann genau [beschreiben]. In dem Rucksack waren mein Laptop und meine [Geldbörse]. Ich musste sofort meine [Kreditkarte] sperren lassen. Jetzt brauche ich neue [Dokumente]: einen Ausweis und einen Führerschein. Zum Glück habe ich eine gute [Versicherung], sie bezahlt den Laptop.', ['Glühbirne', 'Fußmatte', 'Strom', 'nähen'],
+    'Dün bir hırsız sırt çantamı çaldı. Hemen polise gidip şikâyette bulundum. Bir polis bana uzun uzun sorular sordu. Adamı ayrıntılı tarif etmem gerekti. Çantada dizüstü bilgisayarım ve cüzdanım vardı. Kredi kartımı hemen bloke ettirmem gerekti. Şimdi yeni belgelere ihtiyacım var: kimlik ve ehliyet. Neyse ki iyi bir sigortam var, bilgisayarı o ödüyor.'],
+  ['Ohne Auto durch die Stadt (L22)', 'Ich habe kein Auto und benutze immer öffentliche [Verkehrsmittel]. Das ist [preiswert] und gut für die Umwelt. Die [Fahrkarte] kaufe ich mit dem Handy. Dafür habe ich eine App [heruntergeladen]. Am Hauptbahnhof muss ich in die U-Bahn [umsteigen]. Sie fährt rund um die [Uhr], auch in der Nacht. Meine Eltern wohnen am [Stadtrand]. Dort fährt am Abend [kaum] noch ein Bus.', ['verlobt', 'Doktorarbeit', 'Kindergarten', 'verriegeln'],
+    'Arabam yok ve hep toplu taşıma kullanıyorum. Bu ucuz ve çevre için iyi. Bileti telefonla alıyorum. Bunun için bir uygulama indirdim. Ana istasyonda metroya aktarma yapmam gerekiyor. Metro günün her saati, gece de çalışıyor. Annemle babam şehrin kenarında oturuyor. Oraya akşamları neredeyse hiç otobüs yok.'],
+  ['Welcher Beruf passt zu mir? (L23)', 'Selma ist sechzehn und weiß noch nicht, welcher Beruf zu ihr passt. Deshalb geht sie zur [Berufsberatung]. Dort bekommt sie viele gute [Tipps]. „Haben Sie schon [Berufserfahrung]?“, fragt der Berater. Selma hat im Sommer zwei Wochen in einer Bäckerei gearbeitet. Das hat ihr viel [Spaß] gemacht, und das [Betriebsklima] war prima: Alle waren sehr nett. Nach der Schule möchte sie deshalb eine [Lehre] als Bäckerin machen. Aber zuerst hat sie noch eine mündliche [Prüfung] in Englisch. Sie braucht ein gutes [Zeugnis] für die Bewerbung.', ['Kündigung', 'Krippe', 'arrogant', 'Umzug'],
+    'Selma on altı yaşında ve kendisine hangi mesleğin uyduğunu henüz bilmiyor. Bu yüzden meslek danışmanlığına gidiyor. Orada birçok iyi öneri alıyor. Danışman „İş deneyiminiz var mı?“ diye soruyor. Selma yazın iki hafta bir fırında çalıştı. Bu ona çok keyif verdi, iş ortamı da harikaydı: herkes çok nazikti. Bu yüzden okuldan sonra fırıncılık eğitimi almak istiyor. Ama önce İngilizceden bir sözlü sınavı var. Başvuru için iyi bir karneye ihtiyacı var.'],
+  ['Ein Jahr in Ghana (L24)', 'Nach der Schule hat Emma ein Jahr im [Ausland] verbracht. In Ghana hat sie in einem [Team] mit fünf jungen Leuten gearbeitet. Die [Amtssprache] dort ist Englisch. Vor dem Flug brauchte sie mehrere [Impfungen]. Am Anfang hat sie ihre Familie sehr [vermisst]. Trotzdem war das Jahr eine wichtige [Erfahrung] für sie. Den [Kontakt] zu ihren neuen Freunden hat sie noch heute. Jetzt weiß Emma, dass sie Hebamme werden will. Hebammen helfen Frauen bei der [Geburt] von ihren Kindern.', ['Zwilling', 'Regenschirm', 'umbuchen', 'sinnlos'],
+    'Emma okuldan sonra yurt dışında bir yıl geçirdi. Gana’da beş gençle birlikte bir ekipte çalıştı. Oradaki resmî dil İngilizce. Uçuştan önce birkaç aşı olması gerekti. Başta ailesini çok özledi. Yine de o yıl onun için önemli bir deneyimdi. Yeni arkadaşlarıyla bağlantısı bugün de sürüyor. Emma artık ebe olmak istediğini biliyor. Ebeler kadınlara çocuklarının doğumunda yardım eder.'],
+].map(([title, text, extra, tr]) => ({ ...T(title, text, tr), extra }));
+
+// midterm vocabulary: not part of the final, kept for whoever wants to repeat it
+const VOCAB_VIZE = [
   ['Auf der Post (L14)', 'Frau Adler möchte ihrem Sohn ein [Paket] nach Wien schicken. Links oben steht ihr Name, denn sie ist der [Absender]. Ihr Sohn ist der [Empfänger]. Am [Schalter] wiegt ein Mann das Paket. Dann muss sie noch ein Formular [ausfüllen] und mit ihrem Namen [unterschreiben]. Draußen wirft sie eine [Postkarte] in den [Briefkasten].', ['Regisseur', 'Reifen', 'verpassen', 'Sendung'],
     'Bayan Adler oğluna, Viyana’ya bir paket göndermek istiyor. Sol üstte onun adı yazıyor, çünkü gönderen o. Oğlu ise alıcı. Gişede bir adam paketi tartıyor. Sonra bir form doldurması ve adıyla imzalaması gerekiyor. Dışarıda posta kutusuna bir kartpostal atıyor.'],
   ['Fernsehabend (L15)', 'Am Sonntagabend sieht meine Familie immer einen [Krimi] und sucht mit der Polizei den Täter. Heute kommt um 20.15 Uhr die letzte [Folge] von unserer Lieblingsserie. Mein Vater hat die [Fernbedienung] in der Hand und schaltet um. Der [Regisseur] hat den Film in Köln gemacht. Fünf Millionen [Zuschauer] haben ihn schon gesehen. Wer die Sendung [verpasst] hat, kann sie später in der [Mediathek] im Internet sehen.', ['Rezeption', 'Zoll', 'gewogen', 'Absender'],
@@ -60,8 +78,8 @@ function grammatik(rng) {
     segments: titled(t.title, toSegments(t.parts, keep)), explain: reasons(t.parts, keep), tr: t.tr,
   };
 }
-function wortschatz(rng) {
-  const t = rng.pick(VOCAB);
+const wortschatz = (pool) => (rng) => {
+  const t = rng.pick(pool);
   const keep = pickGaps(rng, t.parts, Math.min(6, gapsOf(t.parts).length));
   const need = [...keep].map((g) => g.answers[0]);
   const box = rng.shuffle([...need, ...rng.sample(t.extra, 2)]);
@@ -70,7 +88,7 @@ function wortschatz(rng) {
     segments: titled(t.title, toSegments(t.parts, keep)), box, tr: t.tr,
     explain: `Metin sırasıyla: <b>${gapsOf(t.parts).filter((g) => keep.has(g)).map((g) => g.answers[0]).join(' – ')}</b>. Kutuda fazla olanlar: ${box.filter((w) => !need.includes(w)).join(', ')}.`,
   };
-}
+};
 
 export default {
   id: 'final-texte',
@@ -90,6 +108,7 @@ export default {
 <p>Kelime kutulu metinlerde önce emin olduğun boşlukları doldur. Artikel ve ek de ipucu verir: „ein___“ + isim cinsiyeti, çoğul fiil → çoğul isim.</p>`,
   generators: [
     { id: 'grammatik', label: 'Karışık gramer metni', weight: 3, make: grammatik },
-    { id: 'wortschatz', label: 'Kelime kutulu metin', weight: 3, make: wortschatz },
+    { id: 'wortschatz', label: 'Kelime kutulu metin (L18–24)', weight: 3, make: wortschatz(VOCAB) },
+    { id: 'wortschatz-vize', label: 'Vize kelimeleri L14–17 (finalde yok)', weight: 0, make: wortschatz(VOCAB_VIZE) },
   ],
 };

@@ -1,10 +1,10 @@
 // Flashcard screens: deck list, custom study builder, study session, and the card panel inside Wortschatz topics.
-import { h } from './render.js?v=7';
-import * as store from './store.js?v=7';
-import * as cards from './cards.js?v=7';
-import { headword } from './vocab.js?v=7';
-import { UNITS, VIZE_UNITS } from './topics/index.js?v=7';
-import { translationOf } from './gloss.js?v=7';
+import { h } from './render.js?v=8';
+import * as store from './store.js?v=8';
+import * as cards from './cards.js?v=8';
+import { headword } from './vocab.js?v=8';
+import { UNITS, VIZE_UNITS } from './topics/index.js?v=8';
+import { translationOf } from './gloss.js?v=8';
 import { makeRng } from './lib/rng.js';
 import { NEW, preview, dayOf, intervalLabel } from './lib/fsrs.js';
 import { checkAnswer, allowedGrades } from './lib/check.js';
@@ -121,12 +121,12 @@ export function cardsView(app) {
       h('div', { class: 'row' }, h('b', {}, `${n.known + n.due} / ${n.total - n.susp} kelime öğrenildi`), h('span', { class: 'spacer' }), h('span', { class: 'small muted' }, today ? `Bugün ${today} cevap` : 'Bugün henüz çalışmadın')),
       bar(n), legend(),
       h('div', { class: 'actions' },
-        n.ready ? h('a', { class: 'primary big', href: '#/study/due' }, `▶ Tekrarı gelenler (${n.ready})`) : h('a', { class: 'primary big', href: '#/study/all' }, '▶ Yeni kelime öğren'),
+        n.ready ? h('a', { class: 'primary big', href: '#/study/due' }, `▶ Tekrarı gelenler (${n.ready})`) : h('a', { class: 'primary big', href: '#/study/new' }, '▶ Final kelimelerini öğren (L18–24)'),
         h('a', { class: 'secondary big', href: '#/cards/custom' }, '＋ Özel çalışma oluştur'))));
   if (saved.length) app.append(h('h2', {}, 'Kayıtlı çalışmalarım'), h('div', { class: 'card decks' }, ...saved.map(savedRow)));
   app.append(
-    h('h2', {}, 'Vizeden sonra · L18–24'), h('div', { class: 'card decks' }, ...NEW_UNITS.map(unitDeck)),
-    h('h2', {}, 'Vize konuları · L13–17'), h('div', { class: 'card decks' }, ...VIZE_UNITS.map(unitDeck)),
+    h('h2', {}, '🎯 Finalde çıkacak · L18–24'), h('div', { class: 'card decks' }, ...NEW_UNITS.map(unitDeck)),
+    h('h2', {}, 'Vize konuları · L13–17 (finalde yok)'), h('div', { class: 'card decks' }, ...VIZE_UNITS.map(unitDeck)),
     h('h2', {}, 'Ayarlar'),
     h('div', { class: 'card' },
       h('div', { class: 'lbl' }, 'Ünite destesinde bir oturumda kaç yeni kart gelsin?'),
@@ -205,6 +205,7 @@ function resolve(spec) {
   const core = cards.allCards().filter((c) => !c.extra);
   if (spec === 'due') return deck('Tekrarı gelenler', cards.allCards(), null);
   if (spec === 'all') return deck('Tüm üniteler', core);
+  if (spec === 'new') return deck('Final kelimeleri L18–24', core.filter((c) => NEW_UNITS.includes(c.unit)));
   if (spec.startsWith('unit:') && UNITS[spec.slice(5)]) return deck(`${spec.slice(5)} kartları`, cards.unitCards(spec.slice(5)));
   const saved = spec.startsWith('saved:') && store.deckGet('saved', []).find((s) => s.id === spec.slice(6));
   if (saved) return custom(saved.name, { ...cards.EMPTY, ...saved.cfg });
