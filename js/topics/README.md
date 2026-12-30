@@ -47,6 +47,9 @@ All `instruction` strings in German, book style. `hint` (optional, small, Turkis
   `accept` lists **every** grammatically correct order (each must be a permutation of `tokens`). `answerText` = the nicely
   punctuated correct sentence(s) shown after answering.
 - **match** – `{ kind:'match', instruction, left:[…], right:[…], pairs:[rightIndexForLeft0, …], explain }`
+- **rf** – `{ kind:'rf', instruction, title, text, items:[{ s, ok:true|false, why }], tr, explain }`: reading text + statements (richtig / falsch).
+- Any kind may carry `tr`: a Turkish translation of the whole question, shown instead of the per-sentence translations.
+- Longer gap texts: write them as one string and use `../lib/cloze.js` (see `final-texte.js`).
 
 ## Quality bar
 - German must be 100 % correct (articles, endings, word order, plural, Perfekt auxiliary) and sentences must make sense.

@@ -1,10 +1,10 @@
 // Flashcard screens: deck list, custom study builder, study session, and the card panel inside Wortschatz topics.
-import { h } from './render.js?v=6';
-import * as store from './store.js?v=6';
-import * as cards from './cards.js?v=6';
-import { headword } from './vocab.js?v=6';
-import { UNITS, VIZE_UNITS } from './topics/index.js?v=6';
-import { translationOf } from './gloss.js?v=6';
+import { h } from './render.js?v=7';
+import * as store from './store.js?v=7';
+import * as cards from './cards.js?v=7';
+import { headword } from './vocab.js?v=7';
+import { UNITS, VIZE_UNITS } from './topics/index.js?v=7';
+import { translationOf } from './gloss.js?v=7';
 import { makeRng } from './lib/rng.js';
 import { NEW, preview, dayOf, intervalLabel } from './lib/fsrs.js';
 import { checkAnswer, allowedGrades } from './lib/check.js';

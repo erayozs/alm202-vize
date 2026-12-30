@@ -29,6 +29,8 @@ export function sentencesOf(q) {
     out.push([q.prefix, q.accept[0].join(' '), q.suffix].filter(Boolean).join(' '));
   } else if (q.kind === 'match') {
     q.left.forEach((l, i) => out.push(`${plain(l)} → ${plain(q.right[q.pairs[i]])}`));
+  } else if (q.kind === 'rf') {
+    out.push(...q.text.split('\n'), ...q.items.map((x) => x.s));
   }
   return out.map(cleanLine).filter(Boolean);
 }
@@ -49,7 +51,7 @@ function extraWords(q) {
 let GLOSS = {}, TM = {};
 export async function loadGloss() {
   const get = (u) => getJson(u, {});
-  [GLOSS, TM] = await Promise.all([get('data/gloss.json?v=6'), get('data/tm.json?v=6')]);
+  [GLOSS, TM] = await Promise.all([get('data/gloss.json?v=7'), get('data/tm.json?v=7')]);
 }
 
 /** Turkish translation of a whole German sentence, '' if there is none. */
@@ -74,9 +76,10 @@ export function turkishBlock(q) {
     const g = lookup(w);
     if (g) words.push([w, g]);
   }
-  if (!full.length && !words.length) return '';
+  if (!full.length && !words.length && !q.tr) return '';
   let h = '<div class="trblock"><div class="trh">🇹🇷 Türkçesi</div>';
-  if (full.length) h += '<div class="trs">' + full.map((x) => `<div><span class="de">${esc(x.de)}</span><br><b>${esc(x.tr)}</b></div>`).join('') + '</div>';
-  if (words.length) h += '<details class="trw" open><summary>Kelimeler</summary><div class="wl">' + words.map(([w, t]) => `<span><b>${esc(w)}</b> ${esc(t)}</span>`).join('') + '</div></details>';
+  if (q.tr) h += `<div class="trs">${esc(q.tr).replace(/\n/g, '<br>')}</div>`; // whole text translated by hand
+  else if (full.length) h += '<div class="trs">' + full.map((x) => `<div><span class="de">${esc(x.de)}</span><br><b>${esc(x.tr)}</b></div>`).join('') + '</div>';
+  if (words.length) h += `<details class="trw"${q.kind === 'rf' ? '' : ' open'}><summary>Kelimeler</summary><div class="wl">` + words.map(([w, t]) => `<span><b>${esc(w)}</b> ${esc(t)}</span>`).join('') + '</div></details>';
   return h + '</div>';
 }

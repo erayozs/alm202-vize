@@ -80,6 +80,8 @@ abholen|holte|abgeholt|h|r|holt|(gidip) aldı|ab
 aufhören|hörte|aufgehört|h|r|hört|bıraktı, sona erdi|auf
 regnen|regnete|geregnet|h|r|regnet|yağmur yağdı
 kümmern|kümmerte|gekümmert|h|r|kümmert|ilgilendi
+freuen|freute|gefreut|h|r|freut|sevindi
+aussehen|sah|ausgesehen|h|u|sieht|(dış görünüşüyle) göründü|aus
 verabreden|verabredete|verabredet|h|r|verabredet|(buluşmak üzere) sözleşti
 heiraten|heiratete|geheiratet|h|r|heiratet|evlendi
 öffnen|öffnete|geöffnet|h|r|öffnet|açtı`;
@@ -238,6 +240,10 @@ erzählen|nach der Reise|A|viele lustige Geschichten
 abholen|am Dienstag|A|die Gäste vom Flughafen
 regnen|im Urlaub|es|leider jeden Tag
 kümmern|auf dem Bauernhof|A|{r} um die Tiere
+freuen|zum Geburtstag|A|{r} über die Blumen
+freuen|am Bahnhof|A|{r} über den schönen Empfang
+aussehen|nach der Reise|A|sehr müde
+aussehen|auf dem alten Foto|A|ganz anders
 verabreden|am Wochenende|A|{r} oft mit Freunden
 heiraten|vor fünf Jahren|Lena und Jonas|in Salzburg
 öffnen|gestern|das Museum|erst um elf Uhr`.trim().split('\n').map((l) => {
@@ -332,7 +338,7 @@ function story(rng) {
   return { kind: 'gaps', instruction: 'Ergänzen Sie die Verben im Präteritum in der richtigen Form.', segments, explain: notes.join('<br>') };
 }
 
-const FORM_POOL = Object.values(VERBS).filter((v) => !v.sep && !['regnen', 'kosten', 'kümmern', 'verabreden', 'funktionieren'].includes(v.inf));
+const FORM_POOL = Object.values(VERBS).filter((v) => !v.sep && !['regnen', 'kosten', 'kümmern', 'freuen', 'verabreden', 'funktionieren'].includes(v.inf));
 const PRON = ['ich', 'du', 'er', 'wir', 'ihr', 'sie (Pl.)'];
 
 export default {

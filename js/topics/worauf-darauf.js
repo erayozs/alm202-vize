@@ -63,6 +63,20 @@ telefoniererenX|hast du so lange telefoniert|mein f Mutter||ich habe eine Stunde
 telefoniererenX|telefoniert Jan jeden Abend|sein f Freundin||er telefoniert jeden Abend ___
 `.trim().replace(/telefoniererenX/g, 'telefonieren').split('\n').map(parse);
 
+// "darauf, dass …" (lesson notes Lektion 18): the da-word announces a whole clause
+const DASS = [
+  ['Ich interessiere mich [dafür], wie man Filme macht.', 'sich interessieren für'], ['Mein Bruder interessiert sich [dafür], wie alte Autos funktionieren.', 'sich interessieren für'],
+  ['Ich erinnere mich [daran], dass wir als Kinder hier gespielt haben.', 'sich erinnern an'], ['Erinnerst du dich [daran], dass heute Gäste kommen?', 'sich erinnern an'],
+  ['Die Chefin ist [damit] zufrieden, dass alles pünktlich fertig ist.', 'zufrieden sein mit'], ['Ich bin [damit] zufrieden, dass du mich jeden Tag anrufst.', 'zufrieden sein mit'],
+  ['Ich ärgere mich [darüber], dass der Bus immer zu spät kommt.', 'sich ärgern über'], ['Mein Vater ärgert sich [darüber], dass ich so viel Geld ausgebe.', 'sich ärgern über'], ['Wir haben uns [darüber] geärgert, dass das Schwimmbad geschlossen war.', 'sich ärgern über'],
+  ['Wir warten [darauf], dass der Regen aufhört.', 'warten auf'], ['Die Schüler warten [darauf], dass die Ferien beginnen.', 'warten auf'], ['Ich warte [darauf], dass mein Visum kommt.', 'warten auf'],
+  ['Wir hoffen [darauf], dass das Wetter besser wird.', 'hoffen auf'], ['Lena träumt [davon], dass sie ein eigenes Café hat.', 'träumen von'], ['Ich träume [davon], dass wir einmal nach Australien reisen.', 'träumen von'],
+  ['Denk bitte [daran], dass morgen alle Geschäfte geschlossen sind.', 'denken an'], ['Ich muss immer [daran] denken, dass bald die Prüfung ist.', 'denken an'],
+  ['Die Gäste haben sich [darüber] beschwert, dass das Zimmer schmutzig war.', 'sich beschweren über'], ['Unsere Nachbarin beschwert sich [darüber], dass wir laut Musik hören.', 'sich beschweren über'],
+  ['Ich freue mich [darüber], dass du gekommen bist.', 'sich freuen über (olmuş bir şey)'], ['Oma hat sich [darüber] gefreut, dass wir sie besucht haben.', 'sich freuen über (olmuş bir şey)'],
+  ['Wir freuen uns [darauf|darüber], dass ihr uns im Sommer besucht.', 'sich freuen auf (gelecekteki bir şey)'], ['Kannst du dich bitte [darum] kümmern, dass die Kinder pünktlich essen?', 'sich kümmern um'], ['Frau Wolf kümmert sich [darum], dass alle Gäste ein Zimmer bekommen.', 'sich kümmern um'],
+].map(([s, v]) => { const [, pre, a, post] = /^(.*)\[([^\]]+)\](.*)$/.exec(s); return { pre, answers: a.split('|'), post, v }; });
+
 function parse(line) {
   const [v, q, spec, extra, more] = line.split('|');
   const w = spec.split(' ');
@@ -226,6 +240,11 @@ export default {
 <li><i><b>Wovon</b> träumst du? – Von einem Haus. <b>Davon</b> träume ich schon lange.</i></li>
 <li><i><b>Mit wem</b> triffst du dich? – Mit Anna. Ich treffe mich oft <b>mit ihr</b>.</i></li>
 </ul>
+<p><b>darauf, dass …</b> (hocanın Lektion 18 notundan): Edatlı fiilden sonra isim değil bütün bir cümle geliyorsa önce <b>da(r) + edat</b>, sonra <b>dass</b> cümlesi gelir. dass cümlesinde fiil sondadır.</p>
+<table class="tbl"><tr><th>İsimle</th><th>Cümleyle</th></tr>
+<tr><td>Ich warte <b>auf</b> den Unterricht.</td><td>Ich warte <b>darauf</b>, dass der Unterricht <b>beginnt</b>.</td></tr>
+<tr><td>Ich ärgere mich <b>über</b> dich.</td><td>Ich ärgere mich <b>darüber</b>, dass du meinen Stift <b>nimmst</b>.</td></tr>
+<tr><td>Ich erinnere mich <b>an</b> meine Kindheit.</td><td>Ich erinnere mich <b>daran</b>, dass ich viel gespielt <b>habe</b>.</td></tr></table>
 <p><b>Tipik hatalar:</b></p>
 <ul>
 <li>r'yi unutmak: <s>woauf, daüber</s> → <i>wo<b>r</b>auf, da<b>r</b>über</i>. Ünsüzde r yok: <s>worfür, darmit</s> → <i>wofür, damit</i>.</li>
@@ -234,6 +253,17 @@ export default {
 <li><i>darauf</i> cümle başındaysa fiil 2. sırada kalır: <i>Darauf <b>freue ich</b> mich.</i></li>
 </ul>`,
   generators: [
+    {
+      id: 'dass', label: 'darauf, dass … (yan cümleyle)', weight: 3,
+      make(rng) {
+        const rows = rng.sample(DASS, 4);
+        return {
+          kind: 'gaps', instruction: 'Ergänzen Sie darauf, darüber, daran, davon …',
+          segments: rows.flatMap((r, i) => [`${i ? `${rows[i - 1].post}\n` : ''}${'abcd'[i]}) ${r.pre}`, { gap: true, answers: r.answers }]).concat(rows[rows.length - 1].post),
+          explain: rows.map((r, i) => `${'abcd'[i]}) <i>${r.v}</i> → <b>${r.answers[0]}</b>`).join('<br>') + '<br>Edattan sonra isim yerine tam cümle geliyorsa: <b>da(r) + edat</b>, sonra dass-cümlesi (fiil sonda).',
+        };
+      },
+    },
     {
       id: 'frage', label: 'Doğru soru kelimesini seç', weight: 3,
       make(rng) {

@@ -1,8 +1,8 @@
 // Renders a question object, lets the user answer, grades it and shows feedback.
-// Question kinds: 'mc' | 'gaps' | 'order' | 'match'  (schema documented in js/topics/README.md)
+// Question kinds: 'mc' | 'gaps' | 'order' | 'match' | 'rf'  (schema documented in js/topics/README.md)
 import { norm, cap } from './lib/de.js';
 import { makeRng } from './lib/rng.js';
-import { turkishBlock } from './gloss.js?v=6';
+import { turkishBlock } from './gloss.js?v=7';
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -159,6 +159,37 @@ export function mountQuestion(root, q, opts = {}) {
         if (!ok) s.after(h('span', { class: 'fix' }, `${String.fromCharCode(97 + q.pairs[i])}) ${stripHtml(q.right[q.pairs[i]])}`));
       });
       return { ok: score === sels.length, score, max: sels.length, user: sels.map((s) => s.value === '' ? '—' : String.fromCharCode(97 + Number(s.value))).join(' '), correct: q.pairs.map((p) => String.fromCharCode(97 + p)).join(' '), answered: sels.some((s) => s.value !== '') };
+    };
+  }
+
+  if (q.kind === 'rf') {
+    // reading text + statements: richtig / falsch
+    const LETTER = (v) => (v == null ? '—' : v ? 'R' : 'F');
+    const picked = q.items.map(() => null);
+    card.append(h('div', { class: 'passage' }, h('b', {}, q.title), h('div', { html: esc(q.text).replace(/\n/g, '<br>') })));
+    const rows = q.items.map((it, i) => {
+      const btns = [true, false].map((v) => {
+        const b = h('button', { class: 'rfb', type: 'button', 'aria-label': v ? 'richtig' : 'falsch', 'aria-pressed': 'false', onclick: () => {
+          picked[i] = v;
+          btns.forEach((x) => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', x === b); });
+        } }, LETTER(v));
+        return b;
+      });
+      const row = h('div', { class: 'rfrow' }, h('div', { class: 'rfs' }, `${i + 1}. ${it.s}`), h('div', { class: 'rfbs' }, btns));
+      card.append(row);
+      return { row, btns };
+    });
+    isAnswered = () => picked.some((v) => v != null);
+    grade = () => {
+      let score = 0;
+      rows.forEach(({ row, btns }, i) => {
+        const { ok: truth, why } = q.items[i];
+        const ok = picked[i] === truth;
+        score += ok ? 1 : 0;
+        btns.forEach((b, k) => { b.disabled = true; if ((k === 0) === truth) b.classList.add('right'); else if (picked[i] != null && !ok) b.classList.add('wrong'); });
+        row.append(h('div', { class: `rfwhy ${ok ? 'ok' : 'bad'}` }, `${ok ? '✓' : '✗'} ${truth ? 'Richtig' : 'Falsch'}: ${why}`));
+      });
+      return { ok: score === q.items.length, score, max: q.items.length, user: picked.map(LETTER).join(' '), correct: q.items.map((x) => LETTER(x.ok)).join(' '), answered: picked.some((v) => v != null) };
     };
   }
 

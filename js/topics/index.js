@@ -14,7 +14,23 @@ export const UNITS = {
   L24: 'Lektion 24 · Wie sah dein Alltag aus?',
 };
 
+/** Topics in the exact format of the announced exam; they belong to no Lektion. */
+export const EXAM_UNIT = 'Final';
+export const unitTitle = (u) => UNITS[u] ?? 'Sınav formatında çalış';
+
+/** The final as the teacher announced it in lesson 13 (29.12.2026): "Teil 1: Grammatik" and its topics. */
+export const EXAM_GRAMMAR = [
+  ['Relativpronomen', ['relativsatz', 'relativsatz-dativ']],
+  ['Welch-', ['welch-dies']],
+  ['Präteritum', ['praeteritum', 'modal-praeteritum']],
+  ['Indirekte Sätze', ['indirekte-fragen']],
+  ['bis ve seitdem', ['bis-seitdem']],
+  ['lassen ile cümle kurma', ['lassen']],
+];
+export const EXAM_TOPICS = ['final-saetze', 'final-lesen', 'final-texte', ...EXAM_GRAMMAR.flatMap(([, ids]) => ids)];
+
 export const TOPIC_IDS = [
+  'final-saetze', 'final-lesen', 'final-texte',
   'als-wenn',
   'passiv', 'werden', 'kausal',
   'dat-akk', 'dativ-verben',
