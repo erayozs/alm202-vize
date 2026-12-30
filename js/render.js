@@ -2,7 +2,7 @@
 // Question kinds: 'mc' | 'gaps' | 'order' | 'match'  (schema documented in js/topics/README.md)
 import { norm, cap } from './lib/de.js';
 import { makeRng } from './lib/rng.js';
-import { turkishBlock } from './gloss.js';
+import { turkishBlock } from './gloss.js?v=6';
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);

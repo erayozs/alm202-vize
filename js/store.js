@@ -9,8 +9,12 @@ let state = load();
 state.topics ??= {};
 state.mistakes ??= [];
 state.sessions ??= 0;
+const withCards = () => { state.cards ??= {}; state.deck ??= {}; };
+withCards();
 
 const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+// another open tab saved something: take it over instead of overwriting it with this tab's old copy
+globalThis.addEventListener?.('storage', (e) => { if (e.key === KEY && e.newValue) { state = JSON.parse(e.newValue); withCards(); } });
 
 export function topicStats(id) {
   return state.topics[id] ?? { n: 0, ok: 0, hist: [], byGen: {} };
@@ -67,9 +71,23 @@ export function exportState() { return btoa(unescape(encodeURIComponent(JSON.str
 export function importState(code) {
   const s = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
   if (!s || typeof s !== 'object' || !s.topics) throw new Error('Geçersiz kod');
+  // codes made before the flashcards existed carry no cards: keep the ones on this device
+  s.cards ??= state.cards; s.deck ??= state.deck;
   state = s; state.mistakes ??= []; save();
 }
-export function resetAll() { state = { topics: {}, mistakes: [], sessions: 0 }; save(); }
+export function resetAll() { state = { topics: {}, mistakes: [], sessions: 0, cards: {}, deck: {} }; save(); }
+
+// Flashcards: one scheduling record per card (js/lib/fsrs.js), plus settings, saved custom decks and a daily count.
+export const cardState = (key) => state.cards[key];
+export const cardDay = (day) => state.deck.days?.[day] ?? 0;
+/** Save a card (null removes it) and add `count` to the number of cards answered on that study day. */
+export function setCard(key, card, day = null, count = 0) {
+  if (card) state.cards[key] = card; else delete state.cards[key];
+  if (count) state.deck.days = { [day]: Math.max(0, cardDay(day) + count) }; // only today is ever shown
+  save();
+}
+export const deckGet = (name, fallback) => state.deck[name] ?? fallback;
+export function deckSet(name, value) { state.deck[name] = value; save(); }
 
 // Unit test results (curated tests): best score per test id.
 export function recordTest(testId, score, max) {

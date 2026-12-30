@@ -1,10 +1,12 @@
-import { loadTopics, UNITS, VIZE_UNITS } from './topics/index.js?v=5';
-import { makeVocabTopics } from './vocab.js?v=5';
-import { mountQuestion, h } from './render.js?v=4';
+// Every file that imports one of these must use the same ?v=, otherwise the browser loads it twice.
+import { loadTopics, UNITS, VIZE_UNITS } from './topics/index.js?v=6';
+import { makeVocabTopics } from './vocab.js?v=6';
+import { mountQuestion, h } from './render.js?v=6';
 import { makeRng } from './lib/rng.js';
-import * as store from './store.js';
-// no ?v= here: render.js imports the same URL, and both must share one module instance
-import { loadGloss } from './gloss.js';
+import * as store from './store.js?v=6';
+import { loadGloss } from './gloss.js?v=6';
+import { initCards } from './cards.js?v=6';
+import { cardsView, customView, studyView, unitPanel, unitCount, dueCount } from './cards-ui.js?v=6';
 import { getJson } from './lib/load.js';
 
 const app = document.getElementById('app');
@@ -28,19 +30,19 @@ const MIXES = {
 };
 
 const pct = (x) => Math.round((x ?? 0) * 100);
-const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const plain = (s) => { const d = document.createElement('div'); d.innerHTML = s ?? ''; return d.textContent; };
 
 async function boot() {
   const [grammar, vocab, tests] = await Promise.all([
     loadTopics(),
-    getJson('data/vocab.json?v=5', []),
-    getJson('data/tests.json?v=5', []),
+    getJson('data/vocab.json?v=6', []),
+    getJson('data/tests.json?v=6', []),
   ]);
   await loadGloss();
   TOPICS = [...grammar, ...makeVocabTopics(vocab, UNITS)];
   BYID = Object.fromEntries(TOPICS.map((t) => [t.id, t]));
   TESTS = tests;
+  initCards(vocab, EXAM);
   window.addEventListener('hashchange', route);
   route();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
@@ -53,9 +55,13 @@ function setNav(key) {
   b.hidden = !open; b.textContent = open;
 }
 
+let lastScreen = '#/cards'; // where a study session returns to
 function route() {
   const [, view, arg] = (location.hash || '#/').split('/');
   window.scrollTo(0, 0);
+  if (view === 'study') { setNav('cards'); return studyView(app, decodeURIComponent(arg || 'due'), lastScreen); }
+  lastScreen = location.hash || '#/';
+  if (view === 'cards') { setNav('cards'); return arg === 'custom' ? customView(app) : cardsView(app); }
   if (view === 'topic' && BYID[arg]) return topicView(BYID[arg]);
   if (view === 'practice') return practiceView(decodeURIComponent(arg || 'mix'));
   if (view === 'mistakes') return mistakesView();
@@ -84,11 +90,13 @@ function overall(filter = () => true) {
 
 function topicCard(t) {
   const { s, m, lv } = topicStatus(t);
+  const c = t.kind === 'vocab' ? unitCount(t.unit) : null;
   return h('a', { class: 'card topic', href: `#/topic/${t.id}` },
     h('div', { class: 'row' }, h('div', { class: 't' }, t.title), h('span', { class: 'spacer' }), h('span', { class: `lv ${lv.key}` }, lv.label)),
     h('div', { class: 's' }, t.short),
     h('div', { class: 'meter' }, h('i', { style: `width:${pct(m)}%` })),
-    h('div', { class: 'small muted', style: 'margin-top:4px' }, s.n ? `${s.n} soru · son sonuçlarda %${pct(m)}` : 'Henüz soru çözülmedi'));
+    h('div', { class: 'small muted', style: 'margin-top:4px' }, s.n ? `${s.n} soru · son sonuçlarda %${pct(m)}` : 'Henüz soru çözülmedi',
+      c ? ` · 🃏 ${c.known + c.due}/${c.total - c.susp} kart öğrenildi${c.ready ? `, ${c.ready} tekrar` : ''}` : null));
 }
 
 function countdown() {
@@ -113,7 +121,7 @@ function homeView() {
   setNav('home');
   const all = overall(), fresh = overall(isNew), old = overall((t) => !isNew(t));
   const open = store.mistakes().filter((m) => !m.resolved).length;
-  const left = countdown();
+  const left = countdown(), due = dueCount();
   const btn = (cls, href, text) => h('a', { class: `${cls} big`, href, style: 'text-align:center' }, text);
   app.innerHTML = '';
   app.append(
@@ -123,10 +131,11 @@ function homeView() {
         left ? h('div', { class: 'small' }, '2 Ocak Cumartesi 15:00 · ', h('b', {}, left)) : null,
         h('div', { class: 'small muted' }, `L18–24: %${pct(fresh)} · L13–17: %${pct(old)}`),
         h('div', { class: 'small muted' }, 'Yüzde, her konudaki son cevaplarına göre hesaplanır.'))),
-    h('div', { class: 'actions' },
+    h('div', { class: 'actions wide-first' },
       btn('primary', '#/practice/final', '▶ Final karışık'),
       btn('secondary', '#/tests', 'Final provası ve testler'),
       btn('secondary', '#/practice/new', 'Sadece L18–24'),
+      btn('secondary', '#/cards', due ? `🃏 Kelime kartları (${due} tekrar)` : '🃏 Kelime kartları'),
       btn('secondary', '#/practice/mix-vocab', 'Kelime pratiği'),
       btn('secondary', '#/practice/mix', 'Gramer pratiği'),
       btn('secondary', open ? '#/review' : '#/mistakes', `Yanlışlarım (${open})`)),
@@ -156,12 +165,14 @@ function planView() {
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
   app.innerHTML = '';
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'), h('h1', {}, 'Çalışma planı'),
-    h('p', { class: 'small muted' }, 'Her ünite için sıra: konu anlatımını oku, konunun sorularını çöz, sonra ünite testini yap. Yüzde %70’i geçince sonraki üniteye geç.'));
+    h('p', { class: 'small muted' }, 'Her ünite için sıra: konu anlatımını oku, konunun sorularını çöz, kelime kartlarını çalış, sonra ünite testini yap. Yüzde %70’i geçince sonraki üniteye geç.'));
   const row = (href, text, status) => h('a', { class: 'stat-row plan-row', href }, h('div', {}, text), h('span', { class: 'pill' }, status));
   const testRow = (t) => { const r = store.testStats(t.id); return row(`#/test/${encodeURIComponent(t.id)}`, t.title, r ? `en iyi ${r.best}/${r.max}` : 'çözülmedi'); };
+  const cardRow = (u) => { const c = unitCount(u); return row(`#/study/unit:${u}`, `🃏 Kelime kartları ${u}`, `${c.known + c.due}/${c.total - c.susp} öğrenildi`); };
   for (const [date, label, units, extra] of PLAN) {
     const rows = units.flatMap((u) => [
       row(`#/practice/unit:${u}`, UNITS[u], `%${pct(overall((t) => t.unit === u))}`),
+      cardRow(u),
       ...TESTS.filter((t) => t.unit === u && t.kind === 'unit').map(testRow)]);
     for (const x of extra) {
       const t = TESTS.find((y) => y.id === x);
@@ -197,13 +208,9 @@ function topicView(t) {
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'));
   app.append(h('h1', {}, t.title));
   app.append(h('div', { class: 'row' }, h('span', { class: `lv ${lv.key}` }, lv.label), h('span', { class: 'small muted' }, s.n ? `${s.n} soru, ${s.ok} doğru · son sonuçlar %${pct(m)}` : 'Henüz soru çözülmedi'), h('span', { class: 'pill' }, t.unit)));
-  app.append(h('a', { class: 'primary big', href: `#/practice/${t.id}`, style: 'display:block;text-align:center;margin:14px 0' }, '▶ Pratiğe başla'));
-  const det = h('details', { open: s.n < 5 ? true : null, class: 'card' }, h('summary', {}, t.kind === 'vocab' ? 'Kelimeler' : 'Konu anlatımı'));
-  if (t.kind === 'vocab') {
-    det.append(h('div', { class: 'small muted' }, 'Tam liste Anki destesinde. Burada kısa bir göz atma listesi:'));
-    det.append(h('div', { class: 'small', html: t.words.map((w) => `<b>${esc(w.pos === 'Nomen' && w.article ? `${w.article} ${w.lemma}` : w.lemma)}</b> – ${esc(w.en)}`).join('<br>') }));
-  } else det.append(explanationNode(t));
-  app.append(det);
+  const start = h('a', { class: 'primary big', href: `#/practice/${t.id}`, style: 'display:block;text-align:center;margin:14px 0' }, t.kind === 'vocab' ? '▶ Soru çöz' : '▶ Pratiğe başla');
+  if (t.kind === 'vocab') app.append(h('div', { class: 'grid', style: 'margin-top:14px' }, ...unitPanel(t.unit)), start);
+  else app.append(start, h('details', { open: s.n < 5 ? true : null, class: 'card' }, h('summary', {}, 'Konu anlatımı'), explanationNode(t)));
   const gens = t.generators.map((g) => {
     const gs = s.byGen?.[g.id];
     return h('div', { class: 'stat-row' }, h('div', {}, g.label), h('div', { class: 'small muted' }, gs ? `${gs.ok}/${gs.n}` : '–'),
@@ -390,7 +397,7 @@ async function fixesView() {
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'), h('h1', {}, 'Defterindeki hatalar'));
   const box = h('div', { class: 'card explain-box fixes' }, 'Yükleniyor…');
   app.append(box);
-  try { box.innerHTML = (await (await fetch('data/corrections.json?v=5')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
+  try { box.innerHTML = (await (await fetch('data/corrections.json?v=6')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
 }
 
 // ---------------------------------------------------------------- tests
