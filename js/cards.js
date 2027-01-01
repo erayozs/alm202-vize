@@ -1,9 +1,9 @@
 // Flashcard decks: which cards exist, how a card is asked, and which cards a study session gets.
 // No DOM here (tools/check_cards.mjs runs it in Node); the screens are in cards-ui.js.
-import * as store from './store.js?v=8';
-import { findCloze, headword } from './vocab.js?v=8';
-import { VIZE_UNITS } from './topics/index.js?v=8';
-import { NEW, dayOf, retrievability } from './lib/fsrs.js';
+import * as store from './store.js?v=9';
+import { findCloze, headword } from './vocab.js?v=9';
+import { VIZE_UNITS } from './topics/index.js?v=9';
+import { NEW, dayOf, preview, retrievability } from './lib/fsrs.js';
 import { tidy } from './lib/check.js';
 
 const SOON = 20 * 6e4; // learning cards due within 20 minutes count as due (Anki's "learn ahead")
@@ -11,11 +11,12 @@ const SOON = 20 * 6e4; // learning cards due within 20 minutes count as due (Ank
 const PRIORITY = { isaretli: 0, 'kenar-notu': 0, bildlexikon: 1, 'ders-notu': 1, lernwortschatz: 2 };
 
 let CARDS = [];
-let EXAM_DAY = null;
+let EXAM = 0, EXAM_DAY = null;
 const LABELS = new Map(); // meaning → headwords, to accept synonyms (Geldbörse / Geldbeutel)
 
 export function initCards(vocab, exam) {
-  EXAM_DAY = dayOf(exam.getTime());
+  EXAM = exam.getTime();
+  EXAM_DAY = dayOf(EXAM);
   CARDS = vocab.map((v, i) => ({
     key: `${v.unit}|${v.pos}|${v.lemma}`, i, v, unit: v.unit, extra: v.deck !== 'core',
     prio: Math.min(...v.tags.map((t) => PRIORITY[t] ?? 3)), cloze: findCloze(v),
@@ -23,7 +24,15 @@ export function initCards(vocab, exam) {
   LABELS.clear();
   for (const c of CARDS) for (const m of [`en:${c.v.en}`, `tr:${c.v.tr}`]) LABELS.set(m, [...(LABELS.get(m) ?? []), headword(c.v)]);
 }
-export const examDay = () => EXAM_DAY;
+
+// The last 24 hours before the exam: study at the fast pace, unless it is switched off in the settings.
+const LAST_DAY = 864e5;
+export const isLastDay = (now = Date.now()) => now < EXAM && now >= EXAM - LAST_DAY;
+export const isFast = (now = Date.now()) => isLastDay(now) && store.deckGet('pace', 'fast') === 'fast';
+/** The four possible next states of a card, and whether one of them is out of the way until the exam. */
+export const nextStates = (state, now) => preview(state, now, EXAM_DAY, isFast(now) ? EXAM : null);
+export const isDone = (s) => s.st === 2 && s.d >= EXAM;
+
 export const allCards = () => CARDS;
 export const unitCards = (unit) => CARDS.filter((c) => c.unit === unit && !c.extra);
 
@@ -61,7 +70,7 @@ const typable = (c) => !/[/(…]|-$/.test(c.v.lemma) && c.v.lemma.split(' ').len
 export function presentation(c, type = 'auto') {
   const s = stateOf(c);
   let p = type;
-  if (type === 'auto') p = s.st !== 2 ? 'recog' : s.s >= 7 && c.cloze ? 'cloze' : 'type';
+  if (type === 'auto') p = s.st !== 2 || isFast() ? 'recog' : s.s >= 7 && c.cloze ? 'cloze' : 'type';
   if (p === 'cloze' && !c.cloze) p = 'type';
   if (p === 'type' && !typable(c)) p = 'reverse';
   return p;
@@ -138,16 +147,23 @@ export function deckQueue(cards, newLimit, now = Date.now()) {
 /** Early review: cards that are not due yet, weakest first. */
 export const aheadQueue = (cards, limit, now = Date.now()) => cards.filter((c) => statusOf(c, now) === 'known').sort(weakestFirst(now)).slice(0, limit || undefined);
 
+/** Due cards first (weakest ones leading), then new ones by importance, then the rest. */
+function smartOrder(cards, now) {
+  const seen = cards.filter((c) => stateOf(c).st > 0).sort(weakestFirst(now));
+  const ready = seen.filter((c) => isDue(stateOf(c), now)), later = seen.filter((c) => !isDue(stateOf(c), now));
+  return [...ready, ...cards.filter((c) => stateOf(c).st === 0).sort(newFirst), ...later];
+}
+
+/** Last run through a whole list: cards not yet finished in the 24 hours before the exam, learned ones included. */
+export const sprintLeft = (cards) => cards.filter((c) => { const s = stateOf(c); return !s.x && !(s.st === 2 && s.t >= EXAM - LAST_DAY); });
+export const sprintQueue = (cards, limit, now = Date.now()) => smartOrder(sprintLeft(cards), now).slice(0, limit);
+
 /** Custom study session. */
 export function customQueue(cfg, rng, now = Date.now()) {
   const cards = matchCards(cfg, now);
   let list;
   if (cfg.order === 'random') list = rng.shuffle(cards);
   else if (cfg.order === 'book') list = cards.sort((a, b) => a.i - b.i);
-  else {
-    const seen = cards.filter((c) => stateOf(c).st > 0).sort(weakestFirst(now));
-    const ready = seen.filter((c) => isDue(stateOf(c), now)), later = seen.filter((c) => !isDue(stateOf(c), now));
-    list = [...ready, ...cards.filter((c) => stateOf(c).st === 0).sort(newFirst), ...later];
-  }
+  else list = smartOrder(cards, now);
   return cfg.limit ? list.slice(0, cfg.limit) : list;
 }

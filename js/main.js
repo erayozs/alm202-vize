@@ -1,13 +1,13 @@
 // Every file that imports one of these must use the same ?v=, otherwise the browser loads it twice.
-import { loadTopics, UNITS, VIZE_UNITS, EXAM_UNIT, EXAM_GRAMMAR, EXAM_TOPICS, unitTitle } from './topics/index.js?v=8';
-import { makeVocabTopics } from './vocab.js?v=8';
-import { mountQuestion, h } from './render.js?v=8';
+import { loadTopics, UNITS, VIZE_UNITS, EXAM_UNIT, EXAM_GRAMMAR, EXAM_TOPICS, unitTitle } from './topics/index.js?v=9';
+import { makeVocabTopics } from './vocab.js?v=9';
+import { mountQuestion, h } from './render.js?v=9';
 import { makeRng } from './lib/rng.js';
-import * as store from './store.js?v=8';
-import { loadGloss } from './gloss.js?v=8';
-import { initCards } from './cards.js?v=8';
-import { cardsView, customView, studyView, unitPanel, unitCount, dueCount } from './cards-ui.js?v=8';
-import { examView } from './exam.js?v=8';
+import * as store from './store.js?v=9';
+import { loadGloss } from './gloss.js?v=9';
+import { initCards } from './cards.js?v=9';
+import { cardsView, customView, studyView, unitPanel, unitCount, dueCount, sprintCount } from './cards-ui.js?v=9';
+import { examView } from './exam.js?v=9';
 import { getJson } from './lib/load.js';
 
 const app = document.getElementById('app');
@@ -41,8 +41,8 @@ const plain = (s) => { const d = document.createElement('div'); d.innerHTML = s 
 async function boot() {
   const [grammar, vocab, tests] = await Promise.all([
     loadTopics(),
-    getJson('data/vocab.json?v=8', []),
-    getJson('data/tests.json?v=8', []),
+    getJson('data/vocab.json?v=9', []),
+    getJson('data/tests.json?v=9', []),
   ]);
   await loadGloss();
   TOPICS = [...grammar, ...makeVocabTopics(vocab, UNITS)];
@@ -162,7 +162,7 @@ function homeView() {
   setNav('home');
   const all = overall(inFinal), exam = overall(isExam);
   const open = store.mistakes().filter((m) => !m.resolved).length;
-  const left = countdown(), due = dueCount();
+  const left = countdown(), due = dueCount(), words = sprintCount();
   const btn = (cls, href, text) => h('a', { class: `${cls} big`, href, style: 'text-align:center' }, text);
   app.innerHTML = '';
   app.append(
@@ -179,7 +179,7 @@ function homeView() {
       btn('secondary', '#/practice/exam', 'Sadece hocanın konuları'),
       btn('secondary', '#/tests', 'Final provası ve testler'),
       btn('secondary', '#/practice/new', 'Sadece L18–24'),
-      btn('secondary', '#/cards', due ? `🃏 Kelime kartları (${due} tekrar)` : '🃏 Kelime kartları'),
+      btn('secondary', '#/cards', words ? `⚡ Son kelime tekrarı (${words} kaldı)` : due ? `🃏 Kelime kartları (${due} tekrar)` : '🃏 Kelime kartları'),
       btn('secondary', '#/practice/mix-vocab', 'Kelime pratiği'),
       btn('secondary', '#/practice/mix', 'Gramer pratiği'),
       btn('secondary', open ? '#/review' : '#/mistakes', `Yanlışlarım (${open})`)),
@@ -440,7 +440,7 @@ async function fixesView() {
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'), h('h1', {}, 'Defterindeki hatalar'));
   const box = h('div', { class: 'card explain-box fixes' }, 'Yükleniyor…');
   app.append(box);
-  try { box.innerHTML = (await (await fetch('data/corrections.json?v=8')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
+  try { box.innerHTML = (await (await fetch('data/corrections.json?v=9')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
 }
 
 // ---------------------------------------------------------------- tests

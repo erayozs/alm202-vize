@@ -1,12 +1,12 @@
 // Flashcard screens: deck list, custom study builder, study session, and the card panel inside Wortschatz topics.
-import { h } from './render.js?v=8';
-import * as store from './store.js?v=8';
-import * as cards from './cards.js?v=8';
-import { headword } from './vocab.js?v=8';
-import { UNITS, VIZE_UNITS } from './topics/index.js?v=8';
-import { translationOf } from './gloss.js?v=8';
+import { h } from './render.js?v=9';
+import * as store from './store.js?v=9';
+import * as cards from './cards.js?v=9';
+import { headword } from './vocab.js?v=9';
+import { UNITS, VIZE_UNITS } from './topics/index.js?v=9';
+import { translationOf } from './gloss.js?v=9';
 import { makeRng } from './lib/rng.js';
-import { NEW, preview, dayOf, intervalLabel } from './lib/fsrs.js';
+import { NEW, dayOf, intervalLabel } from './lib/fsrs.js';
 import { checkAnswer, allowedGrades } from './lib/check.js';
 
 const rng = makeRng();
@@ -16,7 +16,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<'
 const GRADES = { 1: 'Tekrar', 2: 'Zor', 3: 'İyi', 4: 'Kolay' };
 const STATUS_TR = { new: 'Yeni', learn: 'Öğreniliyor', due: 'Tekrarı geldi', known: 'Öğrenildi', susp: 'Askıda' };
 const POS_TR = { Nomen: 'isim', Verb: 'fiil', Adjektiv: 'sıfat', Adverb: 'zarf', Ausdruck: 'ifade', Konjunktion: 'bağlaç', Pronomen: 'zamir', Präposition: 'edat' };
-const newLimit = () => store.deckGet('newLimit', 20);
+const ROUND = 50; // cards per round of the last run-through
+const newLimit = () => store.deckGet('newLimit', cards.isFast() ? 0 : 20);
 const cardType = () => store.deckGet('type', 'auto');
 
 // ---------------------------------------------------------------- one word
@@ -73,6 +74,9 @@ const bar = (n) => h('div', { class: 'meter seg' }, ...share(n));
 
 export const unitCount = (unit) => cards.countCards(cards.unitCards(unit));
 export const dueCount = () => cards.countCards(cards.allCards()).ready;
+const coreCards = (units) => cards.allCards().filter((c) => !c.extra && units.includes(c.unit));
+/** Final words still to go through before the exam; 0 outside the last 24 hours. */
+export const sprintCount = () => (cards.isLastDay() ? cards.sprintLeft(coreCards(NEW_UNITS)).length : 0);
 
 /** Card block at the top of a Wortschatz topic: counts, start button; and the word list below it. */
 export function unitPanel(unit) {
@@ -90,6 +94,19 @@ export function unitPanel(unit) {
   const words = h('details', { class: 'card' }, h('summary', {}, `Kelimeler (${list.length})`),
     h('div', { class: 'small muted' }, 'Ayrıntı için kelimeye dokun. Askıya aldığın kelime kartlarda çıkmaz.'), h('div', { class: 'words' }, ...list.map((c) => wordRow(c, draw))));
   return [box, words];
+}
+
+// ---------------------------------------------------------------- last 24 hours: every word once more
+function sprintCard() {
+  const progress = (units) => { const all = cards.countCards(coreCards(units)), total = all.total - all.susp, left = cards.sprintLeft(coreCards(units)).length; return { total, left, done: total - left }; };
+  const main = progress(NEW_UNITS), old = progress(VIZE_UNITS);
+  return h('div', { class: 'card', style: 'margin-bottom:12px' },
+    h('div', { class: 'row' }, h('b', {}, '⚡ Son tekrar · L18–24'), h('span', { class: 'spacer' }), h('b', {}, `${main.done} / ${main.total}`)),
+    h('div', { class: 'meter seg' }, h('i', { class: 'b-known', style: `width:${(main.done / (main.total || 1)) * 100}%` })),
+    h('p', { class: 'small muted', style: 'margin:8px 0 0' }, main.left ? `${ROUND} kartlık turlar, önemli kelimeler önce. Yazmak yok: kelimeyi gör, anlamını hatırla.` : 'Final kelimelerinin hepsini tekrar ettin 🎉 Takıldıkların aşağıda “Tekrarı gelenler”e düşer.'),
+    h('div', { class: 'actions' },
+      main.left ? h('a', { class: 'primary big', href: '#/study/sprint' }, `▶ ${main.done ? 'Devam et' : 'Başla'} (${main.left} kelime kaldı)`) : null,
+      old.left ? h('a', { class: 'secondary big', href: '#/study/sprint:vize' }, `Vize kelimeleri (${old.left} kaldı)`) : null));
 }
 
 // ---------------------------------------------------------------- deck list
@@ -115,13 +132,14 @@ export function cardsView(app) {
     h('a', { class: 'deck-main', href: `#/study/saved:${s.id}` }, h('div', { class: 'row' }, h('span', { class: 't' }, s.name), h('span', { class: 'spacer' }), h('span', { class: 'pill' }, `${cards.matchCards(s.cfg).length} kart`))),
     h('button', { class: 'ghost small', type: 'button', onclick: () => { store.deckSet('last', s.cfg); location.hash = '#/cards/custom'; } }, 'Düzenle'),
     h('button', { class: 'ghost small', type: 'button', onclick: () => { if (confirm(`“${s.name}” silinsin mi? Kartların ilerlemesi silinmez.`)) { store.deckSet('saved', saved.filter((x) => x.id !== s.id)); cardsView(app); } } }, 'Sil'));
+  const sprint = sprintCount(), lead = sprint ? 'secondary' : 'primary', fast = cards.isFast();
   app.innerHTML = '';
-  app.append(h('h1', {}, 'Kelime kartları'),
+  app.append(h('h1', {}, 'Kelime kartları'), ...(cards.isLastDay() ? [sprintCard()] : []),
     h('div', { class: 'card' },
       h('div', { class: 'row' }, h('b', {}, `${n.known + n.due} / ${n.total - n.susp} kelime öğrenildi`), h('span', { class: 'spacer' }), h('span', { class: 'small muted' }, today ? `Bugün ${today} cevap` : 'Bugün henüz çalışmadın')),
       bar(n), legend(),
       h('div', { class: 'actions' },
-        n.ready ? h('a', { class: 'primary big', href: '#/study/due' }, `▶ Tekrarı gelenler (${n.ready})`) : h('a', { class: 'primary big', href: '#/study/new' }, '▶ Final kelimelerini öğren (L18–24)'),
+        n.ready ? h('a', { class: `${lead} big`, href: '#/study/due' }, `▶ Tekrarı gelenler (${n.ready})`) : sprint ? null : h('a', { class: 'primary big', href: '#/study/new' }, '▶ Final kelimelerini öğren (L18–24)'),
         h('a', { class: 'secondary big', href: '#/cards/custom' }, '＋ Özel çalışma oluştur'))));
   if (saved.length) app.append(h('h2', {}, 'Kayıtlı çalışmalarım'), h('div', { class: 'card decks' }, ...saved.map(savedRow)));
   app.append(
@@ -129,12 +147,14 @@ export function cardsView(app) {
     h('h2', {}, 'Vize konuları · L13–17 (finalde yok)'), h('div', { class: 'card decks' }, ...VIZE_UNITS.map(unitDeck)),
     h('h2', {}, 'Ayarlar'),
     h('div', { class: 'card' },
+      ...(cards.isLastDay() ? [h('div', { class: 'lbl' }, 'Tempo'),
+        choice([['fast', '⚡ Hızlı (sınava kadar)'], ['normal', 'Normal']], store.deckGet('pace', 'fast'), (k) => { store.deckSet('pace', k); cardsView(app); })] : []),
       h('div', { class: 'lbl' }, 'Ünite destesinde bir oturumda kaç yeni kart gelsin?'),
       choice([[10, '10'], [20, '20'], [40, '40'], [0, 'Hepsi']], newLimit(), (k) => store.deckSet('newLimit', k)),
       h('div', { class: 'lbl' }, 'Kartlar nasıl sorulsun?'),
       choice(Object.entries(cards.TYPES), cardType(), (k) => store.deckSet('type', k)),
-      h('p', { class: 'small muted' }, 'Otomatik: yeni kelimede anlamını hatırlarsın, oturan kelimeyi Almanca yazarsın, iyice yerleşince cümledeki boşluğu doldurursun.'),
-      h('p', { class: 'small muted', style: 'margin-bottom:0' }, 'Tekrar aralığını verdiğin cevap belirler. Tekrarı finalden sonraya düşen kart sınav sabahına çekilir; “Kolay” dediklerin finalden önce bir daha gelmez.')));
+      h('p', { class: 'small muted' }, fast ? 'Otomatik: hızlı tempoda her kartta yalnızca anlamı hatırlarsın, yazmak yok.' : 'Otomatik: yeni kelimede anlamını hatırlarsın, oturan kelimeyi Almanca yazarsın, iyice yerleşince cümledeki boşluğu doldurursun.'),
+      h('p', { class: 'small muted', style: 'margin-bottom:0' }, fast ? 'Hızlı tempo: ilk görüşte “İyi” ya da “Kolay” dediğin kelime sınava kadar biter. “Tekrar” ya da “Zor” dediğin birkaç kart sonra döner, bilince de 5 saat sonra bir kez daha gelir.' : 'Tekrar aralığını verdiğin cevap belirler. Tekrarı finalden sonraya düşen kart sınav sabahına çekilir; “Kolay” dediklerin finalden önce bir daha gelmez.')));
 }
 
 // ---------------------------------------------------------------- custom study builder
@@ -203,6 +223,10 @@ function resolve(spec) {
   const deck = (title, list, limit = newLimit()) => ({ title, list, type: cardType(), plan: true, queue: () => (limit === null ? cards.deckQueue(list, 0).filter((c) => cards.statusOf(c) !== 'new') : cards.deckQueue(list, limit)) });
   const custom = (title, cfg) => ({ title, cfg, type: cfg.type, plan: cfg.plan, queue: () => cards.customQueue(cfg, rng) });
   const core = cards.allCards().filter((c) => !c.extra);
+  if (spec === 'sprint' || spec === 'sprint:vize') {
+    const list = coreCards(spec === 'sprint' ? NEW_UNITS : VIZE_UNITS);
+    return { title: `Son tekrar ${spec === 'sprint' ? 'L18–24' : 'L13–17'}`, list, type: 'recog', plan: true, queue: () => cards.sprintQueue(list, ROUND), left: () => cards.sprintLeft(list).length };
+  }
   if (spec === 'due') return deck('Tekrarı gelenler', cards.allCards(), null);
   if (spec === 'all') return deck('Tüm üniteler', core);
   if (spec === 'new') return deck('Final kelimeleri L18–24', core.filter((c) => NEW_UNITS.includes(c.unit)));
@@ -267,7 +291,7 @@ function run(app, job, queue, back) {
     if (!c) return finish();
     const now = Date.now();
     const state = store.cardState(c.key) ?? NEW;
-    const next = preview(state, now, cards.examDay());
+    const next = cards.nextStates(state, now), fast = cards.isFast(now);
     const kind = cards.presentation(c, job.type);
     const face = h('div', { class: 'qcard fc' }), foot = h('div', { class: 'fc-foot' });
     const tag = h('div', { class: 'fc-tag small muted' }, h('span', {}, c.unit), state.st === 0 ? h('span', { class: 'pill today' }, 'yeni') : state.st !== 2 ? h('span', { class: 'pill' }, 'öğreniliyor') : null);
@@ -277,7 +301,7 @@ function run(app, job, queue, back) {
       const names = job.plan ? GRADES : { 1: 'Bilemedim', 3: 'Bildim' };
       keys = (k) => { const g = k === ' ' ? 3 : Number(k); if (!allowed.includes(g)) return k === ' '; grade(c, g, next); return true; };
       foot.append(h('div', { class: 'grades', style: `grid-template-columns:repeat(${allowed.length},1fr)` }, ...allowed.map((g) => h('button', { type: 'button', class: `grade g${g}`, onclick: () => grade(c, g, next) },
-        names[g], job.plan ? h('small', {}, intervalLabel(next[g], now)) : null))));
+        names[g], job.plan ? h('small', {}, fast && cards.isDone(next[g]) ? 'bitti' : intervalLabel(next[g], now)) : null))));
     };
     const showBack = (...extra) => { face.innerHTML = ''; face.append(tag, ...[...extra, ...wordSide(c), h('hr'), ...meaningSide(c)].filter(Boolean)); foot.innerHTML = ''; };
     const revealButton = () => {
@@ -357,7 +381,7 @@ function run(app, job, queue, back) {
       if (missed.size) box.append(h('div', { class: 'lbl' }, `Takıldığın kelimeler (${missed.size})`), h('div', { class: 'words' }, ...[...missed.values()].map((c) => wordRow(c))));
     }
     const more = job.queue();
-    if (job.list && more.length) acts.append(restart(`▶ Devam et (${more.length} kart)`, job.queue));
+    if (job.list && more.length) acts.append(restart(job.left ? `▶ Sıradaki tur (${job.left()} kelime kaldı)` : `▶ Devam et (${more.length} kart)`, job.queue));
     else if (job.list && left.known) acts.append(restart(`Yine de tekrar et (${Math.min(left.known, 30)} kart)`, () => cards.aheadQueue(job.list, 30), 'secondary'));
     if (job.cfg && total) acts.append(restart('Aynı çalışmayı yeniden başlat', job.queue));
     if (job.cfg) acts.append(h('a', { class: 'secondary big', href: '#/cards/custom' }, 'Seçimi değiştir'));

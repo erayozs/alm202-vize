@@ -1,7 +1,7 @@
 // "Finalde ne çıkacak?": the exam as the teacher announced it (lesson 13, 29.12.2026), linked to the matching practice,
 // plus writing tasks with model texts, because "Teil 4: 2 metin" may mean writing.
-import { h } from './render.js?v=8';
-import { EXAM_GRAMMAR } from './topics/index.js?v=8';
+import { h } from './render.js?v=9';
+import { EXAM_GRAMMAR } from './topics/index.js?v=9';
 
 const EXAMPLES = {
   Relativpronomen: 'Ich kenne einen Mann, <b>der</b> in Istanbul wohnt. · … <b>den</b> ich jeden Morgen treffe. · … mit <b>dem</b> ich nicht spreche.',
