@@ -108,6 +108,8 @@ details > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .feedback.ok .fbhead { color: var(--ok); } .feedback.bad .fbhead { color: var(--bad); } .feedback.part .fbhead { color: var(--part); }
 .fbrow span { color: var(--muted); }
 .explain { margin-top: 6px; font-size: 15px; }
+.accept { border: 1.5px solid var(--ok); background: var(--card); color: var(--ok); border-radius: 9px; padding: 6px 12px; margin: 2px 0 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.accept.mini { padding: 0 9px; height: 30px; margin: 0 6px 0 2px; font-size: 13px; line-height: 1; vertical-align: middle; justify-self: start; }
 .next { margin-top: 12px; }
 .shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }

@@ -51,7 +51,7 @@ function extraWords(q) {
 let GLOSS = {}, TM = {};
 export async function loadGloss() {
   const get = (u) => getJson(u, {});
-  [GLOSS, TM] = await Promise.all([get('data/gloss.json?v=9'), get('data/tm.json?v=9')]);
+  [GLOSS, TM] = await Promise.all([get('data/gloss.json?v=10'), get('data/tm.json?v=10')]);
 }
 
 /** Turkish translation of a whole German sentence, '' if there is none. */

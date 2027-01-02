@@ -1,13 +1,13 @@
 // Every file that imports one of these must use the same ?v=, otherwise the browser loads it twice.
-import { loadTopics, UNITS, VIZE_UNITS, EXAM_UNIT, EXAM_GRAMMAR, EXAM_TOPICS, unitTitle } from './topics/index.js?v=9';
-import { makeVocabTopics } from './vocab.js?v=9';
-import { mountQuestion, h } from './render.js?v=9';
+import { loadTopics, UNITS, VIZE_UNITS, EXAM_UNIT, EXAM_GRAMMAR, EXAM_TOPICS, unitTitle } from './topics/index.js?v=10';
+import { makeVocabTopics } from './vocab.js?v=10';
+import { mountQuestion, h } from './render.js?v=10';
 import { makeRng } from './lib/rng.js';
-import * as store from './store.js?v=9';
-import { loadGloss } from './gloss.js?v=9';
-import { initCards } from './cards.js?v=9';
-import { cardsView, customView, studyView, unitPanel, unitCount, dueCount, sprintCount } from './cards-ui.js?v=9';
-import { examView } from './exam.js?v=9';
+import * as store from './store.js?v=10';
+import { loadGloss } from './gloss.js?v=10';
+import { initCards } from './cards.js?v=10';
+import { cardsView, customView, studyView, unitPanel, unitCount, dueCount, sprintCount } from './cards-ui.js?v=10';
+import { examView } from './exam.js?v=10';
 import { getJson } from './lib/load.js';
 
 const app = document.getElementById('app');
@@ -41,8 +41,8 @@ const plain = (s) => { const d = document.createElement('div'); d.innerHTML = s 
 async function boot() {
   const [grammar, vocab, tests] = await Promise.all([
     loadTopics(),
-    getJson('data/vocab.json?v=9', []),
-    getJson('data/tests.json?v=9', []),
+    getJson('data/vocab.json?v=10', []),
+    getJson('data/tests.json?v=10', []),
   ]);
   await loadGloss();
   TOPICS = [...grammar, ...makeVocabTopics(vocab, UNITS)];
@@ -314,16 +314,23 @@ function practiceView(scope) {
       t.kind === 'grammar' ? h('a', { href: 'javascript:void 0', onclick: () => sheet(t.title, explanationNode(t)) }, 'Konu anlatımı') : null);
     const qroot = h('div');
     area.append(meta, qroot);
+    let rec, nextBtn, counted = 0;
+    const count = (r) => { right += (r.ok ? 1 : 0) - counted; counted = r.ok ? 1 : 0; score.textContent = `${right} / ${total}`; };
     mountQuestion(qroot, q, {
-      onAnswered(r) {
-        total += 1; right += r.ok ? 1 : 0;
-        score.textContent = `${right} / ${total}`;
-        store.record(t.id, g.id, r.ok ? 1 : 0, r.ok ? null : { q, user: r.user, correct: r.correct, title: t.title, gen: g.label });
+      onChanged(r) {
+        count(r);
+        store.amend(rec, counted);
         setNav('home');
-        const nextBtn = h('button', { class: 'primary big next', type: 'button', onclick: show }, 'Sonraki →');
+        if (r.ok) nextBtn.focus({ preventScroll: true });
+      },
+      onAnswered(r) {
+        total += 1; count(r);
+        rec = store.record(t.id, g.id, r.ok ? 1 : 0, r.ok ? null : { q, user: r.user, correct: r.correct, title: t.title, gen: g.label });
+        setNav('home');
+        nextBtn = h('button', { class: 'primary big next', type: 'button', onclick: show }, 'Sonraki →');
         area.append(nextBtn);
         nextBtn.focus({ preventScroll: true });
-        nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        if (r.ok) nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // after a mistake the answers stay in view
       },
     });
   };
@@ -387,11 +394,14 @@ function reviewView() {
     area.innerHTML = '';
     const qroot = h('div');
     area.append(h('div', { class: 'qmeta' }, `${m.title} · ${m.gen}`), qroot);
+    let rec, counted = 0;
+    const count = (r) => { right += (r.ok ? 1 : 0) - counted; counted = r.ok ? 1 : 0; score.textContent = `${right} / ${queue.length}`; };
     mountQuestion(qroot, m.q, {
+      onChanged(r) { count(r); store.amend(rec, counted); store.resolveMistake(m.id, r.ok); },
       onAnswered(r) {
-        i += 1; if (r.ok) { right += 1; store.resolveMistake(m.id); }
-        store.record(m.topicId, m.genId, r.ok ? 1 : 0, null);
-        score.textContent = `${right} / ${queue.length}`;
+        i += 1; count(r);
+        if (r.ok) store.resolveMistake(m.id);
+        rec = store.record(m.topicId, m.genId, counted, null);
         area.append(h('button', { class: 'primary big next', type: 'button', onclick: show }, i < queue.length ? 'Sonraki →' : 'Sonucu gör'));
       },
     });
@@ -440,7 +450,7 @@ async function fixesView() {
   app.append(h('a', { href: '#/', class: 'small' }, '← Konular'), h('h1', {}, 'Defterindeki hatalar'));
   const box = h('div', { class: 'card explain-box fixes' }, 'Yükleniyor…');
   app.append(box);
-  try { box.innerHTML = (await (await fetch('data/corrections.json?v=9')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
+  try { box.innerHTML = (await (await fetch('data/corrections.json?v=10')).json()).html; } catch { box.textContent = 'Yüklenemedi.'; }
 }
 
 // ---------------------------------------------------------------- tests
@@ -491,32 +501,40 @@ function testView(id) {
       n += 1;
       const root = h('div');
       app.append(h('div', { class: 'test-q' }, h('div', { class: 'num' }, `${n}.`), root));
-      const ctl = mountQuestion(root, q, { autoCheck: false, hideCheck: true, allowEmpty: true, noAutofocus: true, onAnswered: (r) => { ctl._r = r; } });
+      const ctl = mountQuestion(root, q, { autoCheck: false, hideCheck: true, allowEmpty: true, noAutofocus: true, onAnswered: (r) => { ctl._r = r; }, onChanged: (r) => regrade(ctl, r) });
       ctl._q = q; ctl._sec = sec.title;
       mounted.push(ctl);
     }
   }
   const result = h('div');
-  const finish = h('button', { class: 'primary big', type: 'button', onclick: () => {
-    finish.remove();
-    const perSec = {};
-    let score = 0, max = 0;
-    mounted.forEach((c) => {
-      c.check();
-      const r = c._r;
-      perSec[c._sec] ??= { s: 0, m: 0 };
-      perSec[c._sec].s += r.score; perSec[c._sec].m += r.max;
-      score += r.score; max += r.max;
-      if (!r.ok) store.record(`test:${t.unit}`, t.id, 0, { q: c._q, user: r.user, correct: r.correct, title: t.title, gen: c._sec });
-    });
-    store.recordTest(t.id, score, max);
-    const ratio = score / max;
+  const sum = (ctls) => ctls.reduce((a, { _r }) => [a[0] + _r.score, a[1] + _r.max], [0, 0]);
+  let bestBefore = 0;
+  const showResult = () => {
+    const [score, max] = sum(mounted), ratio = score / max;
+    result.innerHTML = '';
     result.append(h('div', { class: 'card', style: 'margin-top:16px' },
       h('h2', { style: 'margin-top:0' }, `Puan: ${score} / ${max} (%${pct(ratio)})`),
-      h('div', {}, ...Object.entries(perSec).map(([k, v]) => h('div', { class: 'stat-row' }, h('div', {}, k), h('div', {}, `${v.s}/${v.m}`), h('div', {}), h('span', {})))),
+      h('div', {}, ...t.sections.map(({ title }) => h('div', { class: 'stat-row' }, h('div', {}, title), h('div', {}, sum(mounted.filter((c) => c._sec === title)).join('/')), h('div', {}), h('span', {})))),
       h('p', {}, ratio >= 0.85 ? '😀 Çok iyi!' : ratio >= 0.6 ? '🙂 İyi, yanlışlarına bak.' : '😐 Bu üniteyi tekrar et: konu anlatımı + pratik.'),
       h('div', { class: 'row' }, h('a', { class: 'secondary', href: '#/mistakes' }, 'Yanlışlarım'), h('button', { class: 'ghost', onclick: () => testView(id) }, 'Testi tekrar başlat'))));
     setNav('tests');
+  };
+  // an answer was accepted by hand after the test was graded
+  const regrade = (ctl, r) => {
+    ctl._r = r;
+    if (ctl._rec) store.amend(ctl._rec, r.ok ? 1 : 0);
+    store.amendTest(t.id, sum(mounted)[0], bestBefore);
+    showResult();
+  };
+  const finish = h('button', { class: 'primary big', type: 'button', onclick: () => {
+    finish.remove();
+    mounted.forEach((c) => {
+      c.check();
+      const r = c._r;
+      if (!r.ok) c._rec = store.record(`test:${t.unit}`, t.id, 0, { q: c._q, user: r.user, correct: r.correct, title: t.title, gen: c._sec });
+    });
+    bestBefore = store.recordTest(t.id, ...sum(mounted));
+    showResult();
     result.scrollIntoView({ behavior: 'smooth' });
   } }, 'Testi bitir ve puanla');
   app.append(finish, result);

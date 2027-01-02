@@ -2,7 +2,7 @@
 // Question kinds: 'mc' | 'gaps' | 'order' | 'match' | 'rf'  (schema documented in js/topics/README.md)
 import { norm, cap } from './lib/de.js';
 import { makeRng } from './lib/rng.js';
-import { turkishBlock } from './gloss.js?v=9';
+import { turkishBlock } from './gloss.js?v=10';
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -24,6 +24,9 @@ const gapOk = (val, answers) => answers.some((a) => norm(a) === norm(val));
 
 /**
  * Mount a question. opts.onAnswered({ ok, score, max, user, correct }) is called once after checking.
+ * opts.onChanged(result) is called when the learner accepts a wrong answer by hand (a typo, a slip), or takes that back;
+ * without it the buttons for that are not shown.
+ * grade() returns items: [{ ok, given, paint(on), anchor }], one per point; anchor is where the accept button goes.
  * Returns { check() } so callers (e.g. test mode) can grade programmatically.
  */
 export function mountQuestion(root, q, opts = {}) {
@@ -52,7 +55,8 @@ export function mountQuestion(root, q, opts = {}) {
     grade = () => {
       const ok = chosen === q.answer;
       btns.forEach((b, i) => { b.disabled = true; if (i === q.answer) b.classList.add('right'); else if (i === chosen) b.classList.add('wrong'); });
-      return { ok, score: ok ? 1 : 0, max: 1, user: chosen == null ? '—' : stripHtml(q.choices[chosen]), correct: stripHtml(q.choices[q.answer]), answered: chosen != null };
+      return { ok, score: ok ? 1 : 0, max: 1, user: chosen == null ? '—' : stripHtml(q.choices[chosen]), correct: stripHtml(q.choices[q.answer]), answered: chosen != null,
+        items: [{ ok, given: chosen != null, paint: (on) => btns[chosen].classList.toggle('wrong', !on) }] };
     };
   }
 
@@ -95,16 +99,18 @@ export function mountQuestion(root, q, opts = {}) {
     setTimeout(() => { if (!opts.noAutofocus && matchMedia('(pointer:fine)').matches) inputs[0]?.focus(); }, 30);
     grade = () => {
       let score = 0;
-      const user = [], correct = [];
+      const user = [], correct = [], items = [];
       inputs.forEach((inp) => {
         const ok = gapOk(inp.value, inp._seg.answers);
         score += ok ? 1 : 0;
         inp.disabled = true;
         inp.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) inp.after(h('span', { class: 'fix' }, inp._seg.answers[0]));
+        const fix = ok ? null : h('span', { class: 'fix' }, inp._seg.answers[0]);
+        if (fix) inp.after(fix);
+        items.push({ ok, given: !!inp.value.trim(), anchor: fix, paint: (on) => mark(inp, on) });
         user.push(inp.value.trim() || '—'); correct.push(inp._seg.answers[0]);
       });
-      return { ok: score === inputs.length, score, max: inputs.length, user: user.join(' | '), correct: correct.join(' | '), answered: inputs.some((i) => i.value.trim()) };
+      return { ok: score === inputs.length, score, max: inputs.length, user: user.join(' | '), correct: correct.join(' | '), answered: inputs.some((i) => i.value.trim()), items };
     };
   }
 
@@ -138,7 +144,8 @@ export function mountQuestion(root, q, opts = {}) {
       const ok = userSeq.length === q.tokens.length && q.accept.some((a) => norm(a.join(' ')) === norm(userSeq.join(' ')));
       line.classList.add(ok ? 'right' : 'wrong');
       const full = (seq) => [q.prefix, seq.map((t, k) => displayTok(t, k === 0 && !q.prefix)).join(' '), q.suffix].filter(Boolean).join(' ');
-      return { ok, score: ok ? 1 : 0, max: 1, user: full(userSeq), correct: q.answerText ?? full(q.accept[0]), answered: userSeq.length > 0 };
+      return { ok, score: ok ? 1 : 0, max: 1, user: full(userSeq), correct: q.answerText ?? full(q.accept[0]), answered: userSeq.length > 0,
+        items: [{ ok, given: userSeq.length > 0, paint: (on) => mark(line, on) }] };
     };
   }
 
@@ -153,12 +160,15 @@ export function mountQuestion(root, q, opts = {}) {
     isAnswered = () => sels.some((s) => s.value !== '');
     grade = () => {
       let score = 0;
+      const items = [];
       sels.forEach((s, i) => {
         const ok = Number(s.value) === q.pairs[i] && s.value !== '';
         score += ok ? 1 : 0; s.disabled = true; s.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) s.after(h('span', { class: 'fix' }, `${String.fromCharCode(97 + q.pairs[i])}) ${stripHtml(q.right[q.pairs[i]])}`));
+        const fix = ok ? null : h('span', { class: 'fix' }, `${String.fromCharCode(97 + q.pairs[i])}) ${stripHtml(q.right[q.pairs[i]])}`);
+        if (fix) s.after(fix);
+        items.push({ ok, given: s.value !== '', anchor: fix, paint: (on) => mark(s, on) });
       });
-      return { ok: score === sels.length, score, max: sels.length, user: sels.map((s) => s.value === '' ? '—' : String.fromCharCode(97 + Number(s.value))).join(' '), correct: q.pairs.map((p) => String.fromCharCode(97 + p)).join(' '), answered: sels.some((s) => s.value !== '') };
+      return { ok: score === sels.length, score, max: sels.length, user: sels.map((s) => s.value === '' ? '—' : String.fromCharCode(97 + Number(s.value))).join(' '), correct: q.pairs.map((p) => String.fromCharCode(97 + p)).join(' '), answered: sels.some((s) => s.value !== ''), items };
     };
   }
 
@@ -182,14 +192,19 @@ export function mountQuestion(root, q, opts = {}) {
     isAnswered = () => picked.some((v) => v != null);
     grade = () => {
       let score = 0;
+      const items = [];
       rows.forEach(({ row, btns }, i) => {
         const { ok: truth, why } = q.items[i];
         const ok = picked[i] === truth;
         score += ok ? 1 : 0;
         btns.forEach((b, k) => { b.disabled = true; if ((k === 0) === truth) b.classList.add('right'); else if (picked[i] != null && !ok) b.classList.add('wrong'); });
-        row.append(h('div', { class: `rfwhy ${ok ? 'ok' : 'bad'}` }, `${ok ? '✓' : '✗'} ${truth ? 'Richtig' : 'Falsch'}: ${why}`));
+        const note = h('span', {}), line = h('div', {}, note);
+        const paint = (on) => { line.className = `rfwhy ${on ? 'ok' : 'bad'}`; note.textContent = `${on ? '✓' : '✗'} ${truth ? 'Richtig' : 'Falsch'}: ${why}`; };
+        paint(ok);
+        row.append(line);
+        items.push({ ok, given: picked[i] != null, anchor: note, paint: (on) => { paint(on); btns[picked[i] ? 0 : 1].classList.toggle('wrong', !on); } });
       });
-      return { ok: score === q.items.length, score, max: q.items.length, user: picked.map(LETTER).join(' '), correct: q.items.map((x) => LETTER(x.ok)).join(' '), answered: picked.some((v) => v != null) };
+      return { ok: score === q.items.length, score, max: q.items.length, user: picked.map(LETTER).join(' '), correct: q.items.map((x) => LETTER(x.ok)).join(' '), answered: picked.some((v) => v != null), items };
     };
   }
 
@@ -202,11 +217,15 @@ export function mountQuestion(root, q, opts = {}) {
     const r = grade();
     done = true;
     fb.hidden = false;
-    fb.className = 'feedback ' + (r.ok ? 'ok' : r.score > 0 ? 'part' : 'bad');
-    const head = r.ok ? '✓ Doğru!' : r.score > 0 ? `◐ Kısmen doğru (${r.score}/${r.max})` : '✗ Yanlış';
-    fb.innerHTML = `<div class="fbhead">${head}</div>` +
+    const paintHead = (x) => {
+      fb.className = 'feedback ' + (x.ok ? 'ok' : x.score > 0 ? 'part' : 'bad');
+      fb.querySelector('.fbhead').textContent = x.ok ? (r.ok ? '✓ Doğru!' : '✓ Doğru sayıldı') : x.score > 0 ? `◐ Kısmen doğru (${x.score}/${x.max})` : '✗ Yanlış';
+    };
+    fb.innerHTML = '<div class="fbhead"></div>' +
       (!r.ok ? `<div class="fbrow"><span>Doğrusu:</span> <b>${esc(r.correct)}</b></div>` : '') +
       (q.explain ? `<div class="explain">${q.explain}</div>` : '') + turkishBlock(q);
+    paintHead(r);
+    if (opts.onChanged) acceptButtons(r, fb, (x) => { paintHead(x); opts.onChanged(x); });
     opts.onAnswered?.(r);
     return r;
   }
@@ -215,6 +234,25 @@ export function mountQuestion(root, q, opts = {}) {
     if (!opts.hideCheck) card.insertBefore(btn, fb);
   }
   return { check: doCheck, get done() { return done; } };
+}
+
+const mark = (el, on) => { el.classList.toggle('right', on); el.classList.toggle('wrong', !on); };
+
+/** Let the learner count a wrong answer as right (and undo it): next to each wrong item, or in the feedback if there is only one. */
+function acceptButtons(r, fb, onChange) {
+  const wrong = r.items.filter((x) => !x.ok && x.given), single = r.max === 1;
+  for (const item of wrong) {
+    let on = false;
+    const btn = h('button', { class: single ? 'accept' : 'accept mini', type: 'button', onclick: () => {
+      on = !on; item.on = on;
+      item.paint(on); label();
+      const score = r.score + wrong.filter((x) => x.on).length;
+      onChange({ ...r, score, ok: score === r.max });
+    } });
+    const label = () => { btn.textContent = on ? '↩ geri al' : single ? 'Aslında doğruydu' : 'doğru say'; };
+    label();
+    if (single) fb.querySelector('.fbhead').after(btn); else item.anchor.after(btn);
+  }
 }
 
 function displayTok(t, first) { return first ? cap(t) : t; }

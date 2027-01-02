@@ -20,7 +20,7 @@ export function topicStats(id) {
   return state.topics[id] ?? { n: 0, ok: 0, hist: [], byGen: {} };
 }
 
-/** Record one answer. result: 1 (correct) | 0 (wrong). */
+/** Record one answer. result: 1 (correct) | 0 (wrong). Returns a handle for amend(). */
 export function record(topicId, genId, result, mistake = null) {
   const t = state.topics[topicId] ?? { n: 0, ok: 0, hist: [], byGen: {} };
   t.n += 1; t.ok += result;
@@ -29,10 +29,29 @@ export function record(topicId, genId, result, mistake = null) {
   const g = t.byGen[genId] ?? { n: 0, ok: 0 };
   g.n += 1; g.ok += result; t.byGen[genId] = g;
   state.topics[topicId] = t;
+  let entry = null;
   if (mistake) {
-    state.mistakes.unshift({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, topicId, genId, at: Date.now(), ...mistake });
+    entry = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, topicId, genId, at: Date.now(), ...mistake };
+    state.mistakes.unshift(entry);
     state.mistakes = state.mistakes.slice(0, 300);
   }
+  save();
+  return { topicId, genId, result, nth: t.n, entry };
+}
+
+/** Change a recorded result: the learner accepted the answer by hand, or took that back. Its mistake entry goes or returns. */
+export function amend(rec, result) {
+  const t = state.topics[rec.topicId];
+  if (!t || rec.result === result) return;
+  const g = t.byGen[rec.genId], i = t.hist.length - 1 - (t.n - rec.nth);
+  t.ok += result - rec.result;
+  if (g) g.ok += result - rec.result;
+  if (i >= 0 && i < t.hist.length) t.hist[i] = result;
+  if (rec.entry) {
+    state.mistakes = state.mistakes.filter((m) => m.id !== rec.entry.id);
+    if (!result) state.mistakes = [rec.entry, ...state.mistakes].sort((a, b) => b.at - a.at);
+  }
+  rec.result = result;
   save();
 }
 
@@ -58,9 +77,9 @@ export function level(m, n) {
 }
 
 export const mistakes = () => state.mistakes;
-export function resolveMistake(id) {
+export function resolveMistake(id, on = true) {
   const m = state.mistakes.find((x) => x.id === id);
-  if (m) { m.resolved = Date.now(); save(); }
+  if (m) { if (on) m.resolved = Date.now(); else delete m.resolved; save(); }
 }
 export function clearResolved() {
   state.mistakes = state.mistakes.filter((m) => !m.resolved);
@@ -89,11 +108,17 @@ export function setCard(key, card, day = null, count = 0) {
 export const deckGet = (name, fallback) => state.deck[name] ?? fallback;
 export function deckSet(name, value) { state.deck[name] = value; save(); }
 
-// Unit test results (curated tests): best score per test id.
+// Unit test results (curated tests): best score per test id. recordTest returns the best score before this try, for amendTest.
 export function recordTest(testId, score, max) {
   state.tests ??= {};
   const prev = state.tests[testId];
   state.tests[testId] = { score, max, at: Date.now(), best: Math.max(score, prev?.best ?? 0), tries: (prev?.tries ?? 0) + 1 };
   save();
+  return prev?.best ?? 0;
+}
+/** The last try got another score because answers were accepted by hand. */
+export function amendTest(testId, score, bestBefore) {
+  const t = state.tests?.[testId];
+  if (t) { t.score = score; t.best = Math.max(score, bestBefore); save(); }
 }
 export const testStats = (id) => (state.tests ?? {})[id];

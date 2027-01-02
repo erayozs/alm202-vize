@@ -1,8 +1,8 @@
 // Flashcard decks: which cards exist, how a card is asked, and which cards a study session gets.
 // No DOM here (tools/check_cards.mjs runs it in Node); the screens are in cards-ui.js.
-import * as store from './store.js?v=9';
-import { findCloze, headword } from './vocab.js?v=9';
-import { VIZE_UNITS } from './topics/index.js?v=9';
+import * as store from './store.js?v=10';
+import { findCloze, headword } from './vocab.js?v=10';
+import { VIZE_UNITS } from './topics/index.js?v=10';
 import { NEW, dayOf, preview, retrievability } from './lib/fsrs.js';
 import { tidy } from './lib/check.js';
 
